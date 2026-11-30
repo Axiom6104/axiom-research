@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Full validation of the computational baseline.  Usage: scripts/run_validation.sh [N]
+# Default N = 10^8 (needs ~600 MB RAM peak, ~20 s on Apple M1).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+N="${1:-100000000}"
+PY=".venv/bin/python"
+
+echo "== integrity of external data"
+(cd data/external && shasum -a 256 -c sha256sums.txt)
+echo "== build"
+mkdir -p build
+c++ -O2 -std=c++17 -Wall -Wextra -o build/complexity experiments/cpp/complexity.cpp
+echo "== unit tests (Python reference implementations, OEIS n<=10^4)"
+"$PY" -m pytest -q tests
+echo "== C++ vs Python cross-check (n <= 3e6)"
+"$PY" scripts/crosscheck_cpp.py build/complexity 3000000
+echo "== C++ table vs OEIS A005245/A005520/A000792 (n <= $N)"
+"$PY" verification/verify_cpp_against_oeis.py build/complexity "$N"
+echo "== C++ table vs Altman-Zelinsky Thm 1.6 (n <= $N)"
+"$PY" verification/verify_defect_below_one.py build/complexity "$N"
+echo "== ALL VALIDATION PASSED"
