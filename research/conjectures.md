@@ -13,20 +13,24 @@ reduction shows that the finite check suffices.
 - **Proposed:** literature (Guy 1986 attributes the question to Selfridge; He 2023 attributes the conjecture to Rawsthorne). Registered 2026-11-30.
 - **Motivation:** 2ⁿ = (1+1)ⁿ gives C(2ⁿ) ≤ 2n. Equality would mean that no representation does better than repeated doubling. A proof would also give a lower bound on stable complexity (see the sniffnoy summary, [SEC]).
 - **Evidence:**
-  - Proved for n ≤ 48 (Altman 2018, [ABS]).
-  - No counterexample for 2ⁿ ≤ 2^126 (He 2023).
+  - Proved for n ≤ 48: Altman 2018, Thm 1.6 [FT]. This is a computer-assisted proof via Algorithm 10 (2⁴⁸ is stable).
+  - No counterexample for 2ⁿ ≤ 2^126 (He 2023, App. A.1). He describes the search as an exact computation with lower-bound pruning, but does not state it as a theorem.
   - Our table confirms it for 2ⁿ ≤ 10⁸, that is n ≤ 26. This adds nothing new.
 - **Tested domain (ours):** n ≤ 26.
 - **Counterexample search (ours):** none beyond the table.
 - **Dependencies:** ER-1, ER-2.
-- **Status:** **Previously established for n ≤ 48; open in general.**
-- **Next action:** read Altman 2018 and identify why the method stops at a = 48 (RD-1).
+- **Status:** **Previously established for n ≤ 48** (and probably, though not formally claimed, for n ≤ 126); **open in general.**
+- **Assessment (2026-11-30):** extending the proved range is not a good use of this hardware.
+  - Altman's k = 48 run took about 20 h on a laptop, and each +1 in k roughly doubles the time. With his algorithm, k = 60 would take on the order of years.
+  - For pure powers of 2, He's search already goes far beyond 48.
+  - The anchor is kept, but it is not an active direction (see roadmap reassessment).
+- **Next action:** none active.
 
 ## AX-IC-0002: the 3-smooth conjecture
 - **Statement:** for all a, k ≥ 0 with a + k ≥ 1, C(2^a 3^k) = 2a + 3k.
-- **Status:** previously established for a ≤ 48 and all k (Altman 2018, [ABS]); open in general.
+- **Status:** previously established for a ≤ 48 and all k (Altman 2018, Thm 1.6 [FT]); open in general.
 - **Tested domain (ours):** 2^a 3^k ≤ 10⁸ (243 values; all agree).
-- **Next action:** as for AX-IC-0001.
+- **Next action:** none active (see AX-IC-0001 assessment).
 
 ## AX-IC-0003: pruning slack (observation; *not* yet a precise conjecture)
 - **Observation (2026-11-30):** we tightened the exact pruning condition in
@@ -35,3 +39,41 @@ reduction shows that the finite check suffices.
 - **Status:** Proposed. The evidence is weak: the test covers only n ≤ 10⁴, and only indirectly through the mutation run.
 - **Significance:** low by itself. It may be a corollary of known solidity results (Altman–Zelinsky "solid" addends). Do not pursue beyond a cheap check.
 - **Next action:** measure it directly to 10⁸ in C++, then compare with Altman–Zelinsky §4.
+
+## AX-IC-0004: exact 2-complexity of 2^m·6^r (r ≤ 9) and 2^m·10^r (r ≤ 5)
+- **Statement:** Let p be an odd prime and c = ‖2p‖₂ − 1. Define L_p(r) by: ‖2^s p^r‖₂ ≥ s + cr for all s ≥ 1. Then L₃(r) holds for r ≤ 9 and L₅(r) holds for r ≤ 5. Hence, for all m ≥ 0:
+  - ‖2^m 6^r‖₂ = m + 3r for 1 ≤ r ≤ 9;
+  - ‖2^m 10^r‖₂ = m + 4r for 1 ≤ r ≤ 5.
+- **Proposed / proved:** 2026-11-30.
+- **Motivation:** Zhang (2024, Thm 2) proved these values only for r ≤ 7 and r ≤ 4. For r = 8, 9 and r = 5 he gave bounds differing by 1. Zhang's lower bound is a single binary-weight step (Cor. 4). Ours adds an induction over the factorization structure.
+- **Proof:** `proofs/informal/AX-IC-0004_0005_two_complexity.md` §2. Every finite case is machine-checked (`verification/check_ax_ic_0004.py`).
+- **Dependencies:** Zhang Thm 1 (level ≤ 2 ⇒ binary weight ≤ 4; level 1 ⇒ weight ≤ 2), and the elementary facts F1–F3, F5.
+- **Falsification:** the exact table to 2·10⁸ shows no violation in range. L₃(16) and L₅(10), L₅(11) fail numerically, just outside the proved range, so the theorem's boundary is real.
+- **Status:** **Informally proved, pending review.** Self-reviewed only; not formalized.
+- **Novelty:** not found in the sources reviewed (Zhang v1; atlas-lean wanted statements and PR #13699; trureturing #19862; web search).
+- **Next action:**
+  - Lean formalization, with Zhang Thm 1 as an explicit hypothesis.
+  - Independent review.
+
+## AX-IC-0005: Zhang's Conjecture 2 is false
+- **Statement (Zhang, Conj. 2):** ‖2^m 6^r‖₂ = m + 3r and ‖2^m 10^r‖₂ = m + 4r for all m ≥ 0 and r ≥ 1.
+- **Result:**
+  - ‖2^m 6^r‖₂ ≤ m + 3r − 1 for all r ≥ 16 and m ≥ 0.
+  - ‖2^m 10^r‖₂ ≤ m + 4r − 1 for all r ≥ 10 and m ≥ 0.
+  - lim ‖6^r‖₂/r ≤ 47/16, and lim ‖10^r‖₂/r ≤ 39/10.
+- **Certificates:** explicit expressions in `results/AX-IC-0005-certificates.json`:
+  - 6^16 with 47 twos;
+  - 10^10 with 39 twos.
+
+  They are verified by the self-contained `verification/verify_certificates.py`.
+- **Mechanism:** 2·3^16 = 2 + 2(3^16 − 1), using the cyclotomic factorization of 3^16 − 1.
+- **Status:** **Disproved** (rigorous: explicit certificate plus submultiplicativity). Self-reviewed only.
+- **Novelty:** as for AX-IC-0004.
+
+## AX-IC-0006: the remaining gap in Conjecture 2
+- **Question:** does ‖2^m 6^r‖₂ = m + 3r hold for all m when 10 ≤ r ≤ 15? Does ‖2^m 10^r‖₂ = m + 4r hold for all m when 6 ≤ r ≤ 9? What is the least r at which each fails?
+- **Evidence:** no saving appears in the exact table (2^s p^r ≤ 2·10⁸), but s is small there.
+- **Obstacles:**
+  - Lower bounds need a level-3 classification. Level 3 contains odd parts of binary weight up to 8, and w(3^10 − 1) = 8, so a weight criterion alone fails.
+  - Upper bounds need a better construction, for example a structured search over the 2 + 2(p^r − 1) pattern for larger s.
+- **Status:** Proposed (open question).

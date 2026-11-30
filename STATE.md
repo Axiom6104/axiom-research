@@ -1,70 +1,84 @@
 # STATE: Axiom working memory
 
-**Last updated:** 2026-11-30 (end of session 1).
+**Last updated:** 2026-11-30 (end of session 2).
 **Read this file after `CLAUDE.md` at the start of every session.**
 
 ## Current research objective
-Phase 1 (initialization) is complete. Pending the supervisor's decision, the next
-objective is **RD-1**: rebuild the defect-classification machinery of Altman–Zelinsky
-and Altman, with the goal of extending the rigorous range of C(2^a 3^k) = 2a + 3k
-beyond a ≤ 48. Run **RD-2** (Lean foundations) in parallel once the toolchain is
-approved. See `research/roadmap.md` for the ranked portfolio of 12 directions.
+**Active direction: RD-6, 2-complexity (Zhang 2024).** This session produced:
+- **AX-IC-0004** (informally proved, pending review): ‖2^m 6^r‖₂ = m+3r for r ≤ 9 and ‖2^m 10^r‖₂ = m+4r for r ≤ 5, for all m. This settles Zhang's open cases r = 8, 9 and r = 5.
+- **AX-IC-0005** (rigorous, by certificate): Zhang's Conjecture 2 is **false** for every r ≥ 16 (6^r) and every r ≥ 10 (10^r). Also lim ‖6^r‖₂/r ≤ 47/16.
+
+The anchor conjecture C(2ⁿ) = 2n is kept but **not active**. RD-1 was assessed as poor value (FA-3).
 
 ## Milestones
 | Milestone | Status |
 |---|---|
-| M0: lab initialized | ✅ reached |
-| M1: literature mapped | ◐ partial (first pass; key full texts outstanding) |
-| M2: trusted computational baseline | ✅ reached (n ≤ 10⁸, validated) |
-| M3: formal definitions | ⛔ blocked on Lean install approval |
-| M4–M10 | not started |
+| M0 | ✅ |
+| M1 (literature) | ✅ for the active direction. Key full texts read: Altman 2018, Altman–Zelinsky, Zhang 2024 statements, parts of He and Zelinsky |
+| M2 (baseline) | ✅ (C(n) for n ≤ 10⁸; ‖·‖_ℓ engine validated) |
+| M3 (formal definitions) | ✅ (Lean: Expr, C, PO-1 formally verified) |
+| M4 (research gap) | ✅ (Zhang's open cases and Conj. 2) |
+| M5 (precise conjecture) | ✅ (AX-IC-0004, -0006) |
+| M6 (falsification) | ✅ (it disproved Conj. 2 and fixed the theorem's boundary) |
+| M7 (analytical proof) | ✅ for AX-IC-0004 (informal; depends on Zhang Thm 1) |
+| M8 (formal proof) | ✅ for PO-1 only; ⬜ for AX-IC-0004 |
+| M9 (independent review) | ⬜ **needed** |
+| M10 (manuscript) | ⬜ |
 
-## Active hypotheses
-- **AX-IC-0001** C(2ⁿ) = 2n: established for n ≤ 48 (literature); open in general.
-- **AX-IC-0002** C(2^a 3^k) = 2a + 3k: established for a ≤ 48; open in general.
-- **AX-IC-0003** pruning slack: Proposed, weak evidence, low priority.
-
-## Established results we rely on
-- **ER-1, the recurrence:** proved informally in `proofs/informal/recurrence.md`.
-- **ER-2, the E(k) closed form (Selfridge bound):** validated numerically, **not proved here**.
-- **ER-6, Altman–Zelinsky Thm 1.6 (δ < 1):** reproduced exactly for n ≤ 10⁸.
-
-Full table: `research/established_results.md`.
+## Active hypotheses / registry
+- **AX-IC-0004:** informally proved, pending review.
+- **AX-IC-0005:** Disproved (Zhang Conj. 2).
+- **AX-IC-0006:** open; the least failing r lies in [10, 16] for 6^r and in [6, 10] for 10^r.
+- **AX-IC-0001/0002:** previously established for a ≤ 48; inactive.
+- **AX-IC-0003:** low priority.
 
 ## Pending proof obligations
-- **PO-1:** write a complete informal proof of the E(k) closed form, i.e. the largest n with C(n) ≤ k. It is the first Lean target.
-- **PO-2:** formalize the recurrence in Lean (after approval).
+- **PO-2:** formalize the recurrence for C (Lean). Low priority.
+- **PO-3:** Lean formalization of AX-IC-0004, with Zhang Thm 1 ("level ≤ 2 ⇒ weight ≤ 4", "level 1 ⇒ weight ≤ 2") as explicit hypotheses. A possible alternative is to import atlas-lean's formal Prop 3/Cor 3; check its license and toolchain compatibility first.
+- **PO-4:** read Zhang's *proofs* of Props 3–4, to confirm that the statements we depend on are exactly as used (including the M ≥ 3 condition and forms with coinciding exponents).
 
 ## Computational findings
-- **Table:** exact C(n) for n ≤ 10⁸ in 4.6 s and 200 MB with the C++ engine. Record: `results/2026-11-30-baseline-validation.md`.
-- **Reproduce:** run `scripts/run_validation.sh` (about 17 s).
-- **Not stored:** the table itself (100 MB, gitignored `*.bin`). Regenerate it with `build/complexity N out.bin`.
+- `results/2026-11-30-baseline-validation.md`: C(n) for n ≤ 10⁸.
+- `results/2026-11-30-two-complexity.md`: ‖·‖₂ for n ≤ 2·10⁸ (7 s, 200 MB). Conj. 2 data, Q4 data (740 cases, no deviation), and the level-3 census (7664 odd parts).
+- `results/AX-IC-0005-certificates.json`: explicit counterexample expressions.
 
 ## Failed approaches / obstacles
-- **FA-1:** arXiv PDFs can't be read here (no poppler). Use the ar5iv or arXiv HTML renderings instead.
-- **FA-2:** brute-force extension of the C(2ⁿ) check is pointless, since the literature already reaches 2^126.
+- **FA-1:** PDFs can't be read; use ar5iv HTML.
+- **FA-2:** brute-force extension of 2ⁿ checks.
+- **FA-3:** extending Altman's a ≤ 48 (cost doubles per step).
+- **FA-4:**
+  - the L_p induction stops at level 3;
+  - L₇ fails;
+  - weight alone does not characterize level 3.
 
-## Unresolved verification and environment issues
-1. **No Lean toolchain or Mathlib.** elan 4.5.0 is present. An accidental auto-download of Lean v4.36.0 was stopped, leaving about 256 MB in `~/.elan/tmp/` and a lock file in `~/.elan/toolchains/`. **The supervisor must decide** whether to install a pinned toolchain and Mathlib (several GB; about 31 GB of disk is free) and whether to clean up those leftovers.
-2. **No LaTeX** (`pdflatex`, `latexmk`) and **no poppler**. Neither is needed yet.
-3. **Repo location.** The original working directory `.../axiom-research-mac/axiom-research` no longer exists. The git repo (remote `Axiom6104/axiom-research`) is `/Users/chase/Desktop/axiom-research-mac`, and all work is there.
-4. **Nothing pushed.** Local commits only. Pushing needs approval.
+## Environment
+- **Lean:** Lean 4.36.0 plus Mathlib v4.36.0 in `proofs/lean` (7.3 GB `.lake`, gitignored).
+  - Build: `cd proofs/lean && lake build` (about 1.5 GB RSS).
+  - Audit: `lake env lean Verify.lean`.
+- **Disk:** about 21 GB free after installation. The supervisor's floor is 15 GB.
+- **No LaTeX or poppler.**
+- **Push** to origin/main is authorized for reviewed, non-sensitive progress. Force-pushes are prohibited.
 
 ## Key file locations
-- **Engine:** `experiments/python/complexity.py`, `experiments/cpp/complexity.cpp`.
-- **Validation:** `tests/`, `verification/`, `scripts/run_validation.sh`.
-- **Literature:** `research/literature/README.md`, `research/bibliography.bib`.
-- **Portfolio and recommendation:** `research/roadmap.md`.
+- **Proofs:**
+  - `proofs/informal/AX-IC-0004_0005_two_complexity.md` (main write-up, with self-review §5);
+  - `proofs/informal/PO-1_max_value_selfridge.md`;
+  - `proofs/informal/recurrence.md`.
+- **Lean:** `proofs/lean/AxiomIC/{Basic,MaxValue}.lean`.
+- **2-complexity code:**
+  - `experiments/python/lcomplexity.py`, `experiments/cpp/lcomplexity.cpp`;
+  - `experiments/python/{zhang_conj2,level_explore,certificates}.py`;
+  - `verification/{check_ax_ic_0004,verify_certificates}.py`.
+- **Pipeline:** `scripts/run_validation.sh` runs everything, including the Lean build (set `SKIP_LEAN=1` to skip it).
 
 ## Unresolved questions
-- **Q1 (RD-1):** why does Altman's verification stop at a = 48? Read arXiv:1606.03635 in full (ar5iv HTML) and record its algorithm, theorem number and bottleneck.
-- **Q2:** what exactly are Zhang's (2024) open questions on 2-complexity? This could re-rank RD-6.
-- **Q3:** what is Zelinsky's 2022 method? This would let us assess RD-5's tractability.
-- **Q4:** has anything since 2023 extended a ≤ 48? None found so far.
+1. AX-IC-0006 / OP-8: what is the least r?
+2. OP-9: what does level 3 look like in 2-complexity?
+3. Zhang Q2 and Q4: do the same cyclotomic certificates refute them? Q4 shows no deviation up to 2·10⁸.
+4. Does the published INTEGERS version of Zhang differ from arXiv v1?
 
-## Recommended next actions (in order)
-1. Read Altman 2018 (arXiv:1606.03635) in full and answer Q1. Then re-assess RD-1.
-2. Write the proof of PO-1 (the E(k) / Selfridge bound) in `proofs/informal/`.
-3. If Lean is approved: pin the toolchain, create the `proofs/lean` Lake project, and formalize `Expr`, `val`, `ones` and C.
-4. Read Zhang 2024 and Zelinsky 2022 (answering Q2 and Q3), and update the roadmap scores.
-5. Start RD-1 stage 1: compute B_r (Altman–Zelinsky leaders) for r up to 12δ(2), and compare with Thm 5.1 and with the table to 10⁸.
+## Recommended next actions
+1. **Supervisor decision:** independent review of AX-IC-0004/0005. The packet is `proofs/informal/AX-IC-0004_0005_two_complexity.md`, plus `verification/`. Possibly also notify the author or the atlas-lean maintainers, but **Axiom does not contact anyone without approval.**
+2. RD-6d: a cheap certificate search on Zhang Q2 and Q4 (structured 2 + 2(N−1) constructions for large exponents).
+3. PO-4, then PO-3 (Lean formalization of AX-IC-0004).
+4. RD-6b: a structured upper-bound search for 6^r, r = 10..15, and 10^r, r = 6..9.

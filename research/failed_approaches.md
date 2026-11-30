@@ -10,3 +10,14 @@ Record each failure with the precise obstacle, so that it is not repeated.
 ## FA-2: brute-force finite checks of C(2ⁿ) = 2n beyond the literature (assessment, not attempted)
 - A full table to N costs about N bytes of memory and roughly N^1.3 time with our engine (10⁸ takes 4.6 s and 200 MB). Even 2⁴⁰ would need about 1 TB of memory.
 - The literature is already at 2^126 (He 2023). Brute force cannot contribute here, so it is not a direction.
+
+## FA-3: extending the proved range of C(2^a 3^k) = 2a+3k beyond a = 48 (RD-1), assessment only
+- **Obstacle:** Altman's Algorithm 10 roughly doubles in running time with each step in a, and a = 48 took about 20 h (2016 laptop).
+  - A ten-fold faster reimplementation would gain only about 3 steps.
+  - For k = 0, He's exact search to 2^126 already supersedes it.
+- **Not attempted.**
+
+## FA-4: naive generalization of the L_p(r) induction (2026-11-30)
+- **The induction does not go further.** It stops at L₃(10) and L₅(6), where the sum case y = 2 needs a level-3 classification. The statement itself *fails* at L₃(16) and L₅(10) (see AX-IC-0005).
+- **It does not extend to p = 7.** L₇(2) is already false: ‖98‖₂ = 8 < 1 + 2·4. This is the 2-complexity analogue of ‖5⁶‖ < 6‖5‖ in integer complexity.
+- **Binary weight alone cannot characterize level 3.** Odd parts at level ≤ 3 have weights up to 8 (`level_explore.py`), while w(3^10 − 1) = 8.

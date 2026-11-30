@@ -12,4 +12,6 @@ problems are open. Re-check before claiming novelty.
 | OP-4 | limsup C(n)/log₃ n and the structure of the set of values of C(n)/log₃ n in [3, 4.755] | Čerņenoks et al. 2014 | Conjectured value 3.37 (Iraids et al., per search snippet [SEC]) |
 | OP-5 | Can C(n) be computed in time polylogarithmic in n? Are there any hardness results? | He 2023 conclusion | O(n^0.6154) |
 | OP-6 | Effective bounds on the stabilization exponent K(n) | Altman 2018 abstract (an algorithm exists) | **Unverified** whether an explicit bound in terms of δ(n) is open |
-| OP-7 | Questions on 2-complexity and ℓ-complexity | Zhang 2024 abstract | Paper not yet read |
+| OP-7 | Zhang's Questions 1–5 on ℓ-complexity (Q3 reportedly answered by a third party, trureturing #19862; not peer-reviewed) | Zhang 2024 [FT] | Conj. 2 disproved (AX-IC-0005); Q4 has no counterexample in 740 cases ≤ 2·10⁸ |
+| OP-8 | Least r at which ‖2^m 6^r‖₂ < m+3r for some m (now known to lie in [10, 16]); likewise for 10^r (in [6, 10]); the values of lim ‖6^r‖₂/r and lim ‖10^r‖₂/r | AX-IC-0006 (ours) | Upper bounds 47/16 and 39/10 |
+| OP-9 | Classification of even n at 2-complexity level 3 (‖n‖₂ = ⌈log₂ n⌉ + 2) | Natural next step after Zhang Thm 1; it would settle part of OP-8 | Data: 7664 odd parts ≤ 2·10⁸ at level ≤ 3 |

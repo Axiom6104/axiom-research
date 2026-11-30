@@ -93,3 +93,31 @@ says not to choose a direction just because it is easy to formalize.
 - M2 (trusted computational baseline): **reached** 2026-11-30. Validated to n ≤ 10⁸ against OEIS and against Altman–Zelinsky Thm 1.6.
 - M3 (definitions formalized): blocked until the Lean toolchain is approved.
 - M4–M10: not started.
+
+---
+
+## Reassessment, 2026-11-30 (session 2)
+
+**What changed:**
+- **RD-1 is downgraded** (FA-3, F-6).
+  - Altman's a ≤ 48 is a computer-assisted proof whose cost doubles with each step in a.
+  - He's exact search reaches 2^126 for k = 0.
+  - New scores: G 4, T 3, F 3 (S, V, X unchanged), giving **4.25**.
+- **RD-6 is upgraded and pursued.** Reading Zhang 2024 in full showed concrete open cases. This produced:
+  - **AX-IC-0004:** the exact values for r = 8, 9 and r = 5;
+  - **AX-IC-0005:** Conjecture 2 disproved.
+
+**Updated active portfolio:**
+
+| Rank | ID | Direction | Why now |
+|---|---|---|---|
+| 1 | RD-6a | Lean formalization of AX-IC-0004/0005, with Zhang Thm 1 as an explicit hypothesis (or reusing atlas-lean's formal Prop 3/Cor 3) | Machine-checks the new induction; independent of self-review |
+| 2 | RD-6b | Close the gaps: least r in [10, 16] for 6^r and in [6, 10] for 10^r (AX-IC-0006 / OP-8). Structured upper-bound search; level-3 analysis for lower bounds | Precise, open, computational, and directly tied to the disproof |
+| 3 | RD-6c | Level-3 classification for 2-complexity (OP-9) | A natural theorem; the main obstacle for RD-6b |
+| 4 | RD-6d | Zhang Q2 and Q4 (ℓ-complexity of (2ℓ)^r and (3ℓ)^r; the (2^u+2)^r family): falsify computationally first | Cheap tests; the same certificate technique may refute them |
+| 5 | RD-5 | Zelinsky upper bound | Method now understood (base-switching gadgets); heavy |
+| — | RD-2 | Lean foundations for integer complexity | PO-1 done; recurrence (PO-2) next, at low priority |
+
+**Recommendation:**
+1. Prepare an independent-review packet for AX-IC-0004/0005 (the supervisor decides who reviews).
+2. In parallel, run the cheap falsification tests in RD-6d, then RD-6a.

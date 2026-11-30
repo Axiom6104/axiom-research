@@ -63,7 +63,9 @@ Append to `RESEARCH_LOG.md`. Never rely on conversational memory.
 - `experiments/python/complexity.py`: the trusted reference, the pruned recurrence and the expression enumeration.
 - `experiments/cpp/complexity.cpp`: the fast engine, tested against the Python implementations.
 - `tests/`: pytest. `verification/`: checks against external oracles. `scripts/run_validation.sh`: the full pipeline.
-- `proofs/informal/`: written proofs. `proofs/lean/`: Lean 4 (not set up yet; see STATE.md).
+- `proofs/informal/`: written proofs. `proofs/lean/`: Lean 4.36.0 + Mathlib v4.36.0 (pinned).
+  - Build: `cd proofs/lean && lake build`. Audit: `lake env lean Verify.lean`.
+  - After a fresh clone, run `lake exe cache get` first. Never build Mathlib from source.
 - `data/external/`: OEIS b-files with SHA-256 sums (untrusted data). `results/`: dated records of computational claims.
 
 ## Literature rules

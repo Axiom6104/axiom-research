@@ -13,7 +13,12 @@ C(2ⁿ) = 2n. It is proved for n ≤ 48 (Altman 2018) and checked by computer up
 - **Validated exact table of C(n) for n ≤ 10⁸**, checked against OEIS A005245, A005520 and A000792 and against Altman–Zelinsky (2012) Thm 1.6.
 - **Literature survey:** first pass done (`research/literature/README.md`).
 - **Research portfolio:** see `research/roadmap.md`.
-- **No original results yet.**
+- **Lean 4 + Mathlib:** PO-1 is formally verified (the Selfridge bound C(n) ≥ 3 log₃ n and the max value E(k)). This is a classical result; the contribution is formalization only.
+- **2-complexity** (Zhang, INTEGERS 2024). These are potentially original results, **pending independent review**:
+  - *AX-IC-0004:* the exact values ‖2^m·6^r‖₂ = m+3r for r ≤ 9 and ‖2^m·10^r‖₂ = m+4r for r ≤ 5, closing the open cases of Zhang's Theorem 2;
+  - *AX-IC-0005:* Zhang's Conjecture 2 is false for all r ≥ 16 (6^r) and all r ≥ 10 (10^r), by explicit certificates.
+
+  See `proofs/informal/AX-IC-0004_0005_two_complexity.md`.
 
 ## Reproduce
 ```sh
