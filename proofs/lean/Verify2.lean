@@ -53,3 +53,15 @@ example : 4 ≤ C2 14 := C2_ge_of_lt (k := 3) (by norm_num) (by norm_num) (by no
 #check @C2_ten_pow_30k
 #print axioms C2_six_pow_48k
 #print axioms C2_ten_pow_30k
+
+-- AX-IC-0004, UNCONDITIONAL (no Zhang hypotheses at all)
+#check @C2_two_pow_mul_six_pow_eq
+#check @C2_two_pow_mul_ten_pow_eq
+#check @L3U
+#check @L5U
+#print axioms C2_two_pow_mul_six_pow_eq
+#print axioms C2_two_pow_mul_ten_pow_eq
+-- the specific lower bounds used for s = 1
+#check @lb_13120
+#check @lb_39364
+#check @lb_6248
