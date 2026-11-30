@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/0EGTc/SYbnkq0vkv+Oxlv7Nu5bw</id>
+  <title>arXiv Query: search_query=abs:"integer complexity"&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-11-30T22:40:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22integer+complexity%22&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>14</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.02985v2</id>
+    <title>Cellular $\mathbb{A}^1$-Homology from Bruhat Boundary Matrices of Split Semisimple Flag Varieties</title>
+    <updated>2026-11-03T08:05:50Z</updated>
+    <link href="https://arxiv.org/abs/2607.02985v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.02985v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We determine the cellular $\mathbb{A}^1$-chain complex of full and partial flag varieties of split semisimple simply connected groups over a perfect field of characteristic different from 2. With compatible integral normal orientations and reindexing by opposite Bruhat cells, the differential in each degree at least two is represented by the motivic Hopf map $η$ times one half of the signed cellular boundary matrix of the corresponding real flag manifold. Consequently, the Smith data of the resulting integer complex give all positive-degree cellular homology sheaves in terms of Milnor--Witt $K$-theory and the kernels and cokernels of integer multiples of $η$. We obtain a uniform computation of the second cellular $\mathbb{A}^1$-homology of $SL_n/B$ for $n\geq3$, together with complete calculations for $SL_3/B$ and the full flags of types $F_4$ and $G_2$.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-03T05:45:47Z</published>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Haoyang Liu</name>
+    </author>
+    <author>
+      <name>Tianle Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.15293v1</id>
+    <title>Borel--Bernstein and Hirst-type Theorems for Nearest-Integer Complex Continued Fractions over Euclidean Imaginary Quadratic Fields</title>
+    <updated>2026-04-16T17:54:59Z</updated>
+    <link href="https://arxiv.org/abs/2604.15293v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.15293v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For each $d \in {1,2,3,7,11}$, let $T_d$ be the nearest-integer complex continued fraction map associated with the Euclidean ring $\mathcal{O}*d$, and let $(a_n)$ be its digit sequence. We prove two metric results for this five-system family. First, for every sequence $(u_n)*{n\ge 1}$ with $u_n \ge 1$, the set of points for which $|a_n| \ge u_n$ for infinitely many $n$ has full or zero normalized Lebesgue measure according as $\sum_{n=1}^\infty u_n^{-2}$ diverges or converges. This gives a unified Borel--Bernstein theorem, extending the Hurwitz case $d=1$ to all five Euclidean imaginary quadratic fields. Second, for any infinite set $S \subset \mathcal{O}_d$, if $τ(S)$ denotes its convergence exponent, then the digit-restricted set $F_d(S)={z:\ a_n(z)\in S\ \text{for all } n,\ |a_n(z)|\to\infty}$ satisfies $\dim_H F_d(S)=τ(S)/2$. More generally, for any cutoff function $f(n)\to\infty$, the set $F_d(S,f)={z\in F_d(S):\ |a_n(z)|\le f(n)\ \text{for all } n}$ is either empty or has the same Hausdorff dimension $τ(S)/2$. The proof combines quantitative ergodic properties of the nearest-integer systems with a large-digit conformal iterated function subsystem that is $2$-decaying. We also obtain applications to sparse patterns, shrinking targets, and almost-sure $L'evy$- and Khinchine-type laws.</summary>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-16T17:54:59Z</published>
+    <arxiv:comment>28 pages</arxiv:comment>
+    <arxiv:primary_category term="math.DS"/>
+    <author>
+      <name>Kangrae Park</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.20876v2</id>
+    <title>Upper and lower estimates for integer complexity</title>
+    <updated>2026-04-29T20:16:19Z</updated>
+    <link href="https://arxiv.org/abs/2603.20876v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.20876v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $\|n\|$ stand for the integer complexity of the number $n$, i.e. for the least number of $1$'s needed to write $n$ using arbitrary many additions, multiplications, and parentheses. The two-sided inequality $3\log_3 n\leq\|n\|\leq 3\log_2 n$ for all $n$ is well known and reveals the logarithmic behaviour of the complexity function $\|n\|$. While the lower bound $3\log_3 n$ is attained infinitely many times at powers of $3$, the best upper estimate is still unknown, although there are some improvements of the trivial bound $3\log_2 n$. Besides, for $``$typical$"$ numbers, i.e. for almost all numbers $n$, the better inequality $\|n\|\leq C_{avg}\log n$ holds, where, importantly, $C_{avg}\approx 3.236&lt;\sup_{n} \frac{\|n\|}{\log n}$.
+  We show that in fact $\|n\|\leq C_{avg}\log n+o(\log n)$ as $n\to\infty$, which, in particular, yields that $\limsup\limits_{n\to\infty}\frac{\|n\|}{\log n}\leq C_{avg}$. We also obtain the first nontrivial lower bound $\|n\|\geq 3.06\log_3 n$ for almost all numbers $n$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-21T16:42:27Z</published>
+    <arxiv:comment>14 pages. The value of $C_{avg}$ is changed and several inaccuracies are corrected</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Sergei Konyagin</name>
+    </author>
+    <author>
+      <name>Kristina Oganesyan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.19364v1</id>
+    <title>The 2-complexity of even positive integers</title>
+    <updated>2024-11-28T20:28:53Z</updated>
+    <link href="https://arxiv.org/abs/2411.19364v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.19364v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The question of integer complexity asks about the minimal number of $1$'s that are needed to express a positive integer using only addition and multiplication (and parentheses). In this paper, we propose the notion of $l$-complexity of multiples of $l$, which specializes to integer complexity when $l=1$, prove several elementary results on $2$-complexity of even positive integers, and raise some interesting questions on $2$-complexity and in general $l$-complexity.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-28T20:28:53Z</published>
+    <arxiv:comment>To appear in Integers</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Pengcheng Zhang</name>
+    </author>
+    <arxiv:doi>10.5281/zenodo.14340011</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.5281/zenodo.14340011" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.00734v3</id>
+    <title>Euclidean algorithms are Gaussian over imaginary quadratic fields</title>
+    <updated>2025-10-24T14:44:24Z</updated>
+    <link href="https://arxiv.org/abs/2401.00734v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.00734v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The distributional analysis of Euclidean algorithms was carried out by Baladi and Vallée. They showed the asymptotic normality of the number of division steps and associated costs in the Euclidean algorithm as a random variable on the set of rational numbers with bounded denominator based on the transfer operator methods. We extend their result to the Euclidean algorithm over appropriate imaginary quadratic fields by studying dynamics of the nearest integer complex continued fraction map, which is piecewise analytic and expanding but not a full branch map. By observing a finite Markov partition with a regular CW-structure, which enables us to associate the transfer operator acting on a direct sum of spaces of $C^1$-functions, we obtain the limit Gaussian distribution as well as residual equidistribution.</summary>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-01T12:14:08Z</published>
+    <arxiv:comment>40 pages</arxiv:comment>
+    <arxiv:primary_category term="math.DS"/>
+    <author>
+      <name>Dohyeong Kim</name>
+    </author>
+    <author>
+      <name>Jungwon Lee</name>
+    </author>
+    <author>
+      <name>Seonhee Lim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.10301v2</id>
+    <title>Improved Algorithms for Integer Complexity</title>
+    <updated>2023-09-13T11:18:58Z</updated>
+    <link href="https://arxiv.org/abs/2308.10301v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.10301v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integer complexity $f(n)$ of a positive integer $n$ is defined as the minimum number of 1's needed to represent $n$, using additions, multiplications and parentheses. We present two simple and faster algorithms for computing the integer complexity:
+  1) A near-optimal $O(N\mathop{\mathrm{polylog}} N)$-time algorithm for computing the integer complexity of all $n\leq N$, improving the previous $O(N^{1.223})$ one [Cordwell et al., 2017].
+  2) The first sublinear-time algorithm for computing the integer complexity of a single $n$, with running time $O(n^{0.6154})$. The previous algorithms for computing a single $f(n)$ require computing all $f(1),\dots,f(n)$.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-20T15:52:44Z</published>
+    <arxiv:comment>include the code and add more experiments</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Qizheng He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.04379v1</id>
+    <title>Integer Complexity Generalizations in Various Rings</title>
+    <updated>2022-11-08T17:10:50Z</updated>
+    <link href="https://arxiv.org/abs/2211.04379v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.04379v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we investigate generalizations of the Mahler-Popkens complexity of integers. Specifically, we generalize to $k$-th roots of unity, polynomials over the naturals, and the integers mod $m$. In cyclotomic rings, we establish upper and lower bounds for integer complexity, investigate the complexity of roots of unity using cyclotomic polynomials, and introduce a concept of "minimality.'' In polynomials over the naturals, we establish bounds on the sizes of complexity classes and establish a trivial but useful upper bound. In the integers mod $m$, we introduce the concepts of "inefficiency'', "resilience'', and "modified complexity.'' In hopes of improving the upper bound on the complexity of the most complex element mod $m$, we also use graphs to visualize complexity in these finite rings.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-08T17:10:50Z</published>
+    <arxiv:comment>44 pages, 11 figures, Research Lab from PROMYS</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Aarya Kumar</name>
+    </author>
+    <author>
+      <name>Siyu Peng</name>
+    </author>
+    <author>
+      <name>Vincent Tran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.03345v1</id>
+    <title>Complexity of natural numbers</title>
+    <updated>2021-11-05T09:32:08Z</updated>
+    <link href="https://arxiv.org/abs/2111.03345v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.03345v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This is the English version of the paper: "Complejidad de los números naturales", Gaceta de la Real Sociedad Matemática Española 3 (2000) 230--250. In this paper, several conjectures about the complexity of natural numbers are proposed. In a recent joint paper with H. Altman "Integer Complexity, stability, and self-similarity" arXiv:2111.00671, we resolve the last of these conjectures. This is why I consider its translation useful now as a reference.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-05T09:32:08Z</published>
+    <arxiv:comment>21 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Translation of Complejidad de los números naturales, Gaceta R. S. Mat. Española 3 (2000) 230--250</arxiv:journal_ref>
+    <author>
+      <name>J. Arias de Reyna</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.08424v4</id>
+    <title>On algorithms to calculate integer complexity</title>
+    <updated>2018-12-18T18:00:01Z</updated>
+    <link href="https://arxiv.org/abs/1706.08424v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.08424v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a problem first proposed by Mahler and Popken in 1953 and later developed by Coppersmith, Erdős, Guy, Isbell, Selfridge, and others. Let $f(n)$ be the complexity of $n \in \mathbb{Z^{+}}$, where $f(n)$ is defined as the least number of $1$'s needed to represent $n$ in conjunction with an arbitrary number of $+$'s, $*$'s, and parentheses. Several algorithms have been developed to calculate the complexity of all integers up to $n$. Currently, the fastest known algorithm runs in time $\mathcal{O}(n^{1.230175})$ and was given by J. Arias de Reyna and J. van de Lune in 2014. This algorithm makes use of a recursive definition given by Guy and iterates through products, $f(d) + f\left(\frac{n}{d}\right)$, for $d \ |\ n$, and sums, $f(a) + f(n - a)$, for $a$ up to some function of $n$. The rate-limiting factor is iterating through the sums. We discuss potential improvements to this algorithm via a method that provides a strong uniform bound on the number of summands that must be calculated for almost all $n$. We also develop code to run J. Arias de Reyna and J. van de Lune's analysis in higher bases and thus reduce their runtime of $\mathcal{O}(n^{1.230175})$ to $\mathcal{O}(n^{1.222911236})$. All of our code can be found online at: https://github.com/kcordwel/Integer-Complexity.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-26T15:02:26Z</published>
+    <arxiv:comment>8 pages; more details were added for the complexity analysis and a link added to the code on GitHub; minor typos corrected</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Katherine Cordwell</name>
+    </author>
+    <author>
+      <name>Alyssa Epstein</name>
+    </author>
+    <author>
+      <name>Anand Hemmady</name>
+    </author>
+    <author>
+      <name>Steven J. Miller</name>
+    </author>
+    <author>
+      <name>Eyvindur A. Palsson</name>
+    </author>
+    <author>
+      <name>Aaditya Sharma</name>
+    </author>
+    <author>
+      <name>Stefan Steinerberger</name>
+    </author>
+    <author>
+      <name>Yen Nhi Truong Vu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1610.08299v1</id>
+    <title>Minimal digit sets for parallel addition in non-standard numeration systems</title>
+    <updated>2016-10-26T12:31:01Z</updated>
+    <link href="https://arxiv.org/abs/1610.08299v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1610.08299v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study parallel algorithms for addition of numbers having finite representation in a positional numeration system defined by a base $β$ in $\mathbb{C}$ and a finite digit set $\mathcal{A}$ of contiguous integers containing $0$. For a fixed base $β$, we focus on the question of the size of the alphabet allowing to perform addition in constant time independently of the length of representation of the summands. We produce lower bounds on the size of such alphabet $\mathcal{A}$. For several types of well studied bases (negative integer, complex numbers $ -1 + \imath$, $2 \imath$, and $\imath \sqrt{2}$, quadratic Pisot unit, and the non-integer rational base), we give explicit parallel algorithms performing addition in constant time. Moreover we show that digit sets used by these algorithms are the smallest possible.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-10-26T12:31:01Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Journal of Integer Sequences, 16 (2013), Article 13.2.17</arxiv:journal_ref>
+    <author>
+      <name>Christiane Frougny</name>
+    </author>
+    <author>
+      <name>Edita Pelantova</name>
+    </author>
+    <author>
+      <name>Milena Svobodova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1409.1627v2</id>
+    <title>Internal Structure of Addition Chains: Well-Ordering</title>
+    <updated>2015-08-26T22:37:59Z</updated>
+    <link href="https://arxiv.org/abs/1409.1627v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1409.1627v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An addition chain for $n$ is defined to be a sequence $(a_0,a_1,\ldots,a_r)$ such that $a_0=1$, $a_r=n$, and, for any $1\le k\le r$, there exist $0\le i, j&lt;k$ such that $a_k = a_i + a_j$; the number $r$ is called the length of the addition chain. The shortest length among addition chains for $n$, called the addition chain length of $n$, is denoted $\ell(n)$. The number $\ell(n)$ is always at least $\log_2 n$; in this paper we consider the difference $δ^\ell(n):=\ell(n)-\log_2 n$, which we call the addition chain defect. First we use this notion to show that for any $n$, there exists $K$ such that for any $k\ge K$, we have $\ell(2^k n)=\ell(2^K n)+(k-K)$. The main result is that the set of values of $δ^\ell$ is a well-ordered subset of $[0,\infty)$, with order type $ω^ω$. The results obtained here are analogous to the results for integer complexity obtained in [1] and [3]. We also prove similar well-ordering results for restricted forms of addition chain length, such as star chain length and Hansen chain length.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-09-04T23:00:11Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>Theoret. Comput. Sci. 721 (2018), 54--69</arxiv:journal_ref>
+    <author>
+      <name>Harry Altman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1407.0373v3</id>
+    <title>Representation theory in complex rank, II</title>
+    <updated>2020-05-13T15:45:43Z</updated>
+    <link href="https://arxiv.org/abs/1407.0373v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1407.0373v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper is a sequel to arXiv:1401.6321. We define and study representation categories based on Deligne categories Rep(GL_t), Rep(O_t), Rep(Sp_2t), where t is any (non-integer) complex number. Namely, we define complex rank analogs of the parabolic category O and the representation categories of real reductive Lie groups and supergroups, affine Lie algebras, and Yangians. We develop a framework and language for studying these categories, prove basic results about them, and outline a number of directions of further research.</summary>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-07-01T19:33:26Z</published>
+    <arxiv:comment>33 pages, latex</arxiv:comment>
+    <arxiv:primary_category term="math.RT"/>
+    <author>
+      <name>Pavel Etingof</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1203.6462v1</id>
+    <title>Integer Complexity: Experimental and Analytical Results</title>
+    <updated>2012-03-29T08:11:30Z</updated>
+    <link href="https://arxiv.org/abs/1203.6462v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1203.6462v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider representing of natural numbers by arithmetical expressions using ones, addition, multiplication and parentheses. The (integer) complexity of n -- denoted by ||n|| -- is defined as the number of ones in the shortest expressions representing n. We arrive here very soon at the problems that are easy to formulate, but (it seems) extremely hard to solve. In this paper we represent our attempts to explore the field by means of experimental mathematics. Having computed the values of ||n|| up to 10^12 we present our observations. One of them (if true) implies that there is an infinite number of Sophie Germain primes, and even that there is an infinite number of Cunningham chains of length 4 (at least). We prove also some analytical results about integer complexity.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-03-29T08:11:30Z</published>
+    <arxiv:comment>26 pages, 4 figures (included), submitted to Scientific Papers, University of Latvia (http://www.lu.lv/apgads/izdevumi/lu-raksti-pdf/) in 23.03.2012</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jānis Iraids</name>
+    </author>
+    <author>
+      <name>Kaspars Balodis</name>
+    </author>
+    <author>
+      <name>Juris Čerņenoks</name>
+    </author>
+    <author>
+      <name>Mārtiņš Opmanis</name>
+    </author>
+    <author>
+      <name>Rihards Opmanis</name>
+    </author>
+    <author>
+      <name>Kārlis Podnieks</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1111.5379v2</id>
+    <title>Self-Avoiding Random Dynamics on Integer Complex Systems</title>
+    <updated>2011-11-25T23:20:54Z</updated>
+    <link href="https://arxiv.org/abs/1111.5379v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1111.5379v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper introduces a new specialized algorithm for equilibrium Monte Carlo sampling of binary-valued systems, which allows for large moves in the state space. This is achieved by constructing self-avoiding walks (SAWs) in the state space. As a consequence, many bits are flipped in a single MCMC step. We name the algorithm SARDONICS, an acronym for Self-Avoiding Random Dynamics on Integer Complex Systems. The algorithm has several free parameters, but we show that Bayesian optimization can be used to automatically tune them. SARDONICS performs remarkably well in a broad number of sampling tasks: toroidal ferromagnetic and frustrated Ising models, 3D Ising models, restricted Boltzmann machines and chimera graphs arising in the design of quantum computers.</summary>
+    <category term="stat.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-11-23T00:50:15Z</published>
+    <arxiv:comment>22 pages. 9 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.CO"/>
+    <author>
+      <name>Firas Hamze</name>
+    </author>
+    <author>
+      <name>Ziyu Wang</name>
+    </author>
+    <author>
+      <name>Nando de Freitas</name>
+    </author>
+  </entry>
+</feed>

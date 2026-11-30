@@ -44,3 +44,13 @@ Only what this project actually produced. Each finding is labelled for novelty.
   - The k = 48 run took about 20 h on a laptop, and each +1 roughly doubles it (Altman 2018, §6.4 and App. A, [FT]).
   - For pure powers of 2, He (2023) reports an exact search to 2^126.
 - **Conclusion:** RD-1 as framed offers little marginal value on this hardware. Redirected to RD-6 (2-complexity), which produced F-4 and F-5.
+
+## F-7: Zhang's Corollary 2 formally re-proved (2026-11-30, session 3)
+- **Statement** (`zhangCor2_holds`): an expression with k twos and value v > 2^{k−1} has v = 2^k or v = 2^{k−1} + 2^c.
+- **Consequence:** AX-IC-0004 now depends only on Zhang's Cor 4.
+- **Novelty:** none mathematically, since it is Zhang's result. The formalization is independent.
+
+## F-8: improved asymptotic bounds (2026-11-30, session 3)
+- **Result:** λ₆ := lim ‖6^r‖₂/r ≤ 139/48 ≈ 2.8958 (was 47/16) and λ₁₀ ≤ 19/5 (was 39/10).
+- **Method:** certificates for 2·3^48 and 2·5^30, found by heuristic search and verified independently and in Lean.
+- **Novelty:** potentially original (follows from D1).

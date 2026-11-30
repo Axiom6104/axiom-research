@@ -1,0 +1,65 @@
+# DISCOVERY REPORT: strongest potentially original results
+
+This file is maintained by Axiom. Each entry carries its exact verification status.
+**Self-review and AI review are not independent expert review.**
+
+Last updated: 2026-11-30.
+
+---
+
+## D1: Zhang's Conjecture 2 is false (AX-IC-0005)
+
+**Statement.** For all m ≥ 0:
+- ‖2^m·6^r‖₂ ≤ m + 3r − 1 for every r ≥ 16;
+- ‖2^m·10^r‖₂ ≤ m + 4r − 1 for every r ≥ 10.
+
+**Asymptotic bounds (strengthened):** lim ‖6^r‖₂/r ≤ 139/48 ≈ 2.8958 and lim ‖10^r‖₂/r ≤ 19/5. Certificates for 2·3^48 (92 twos) and 2·5^30 (85 twos) were found by a heuristic search and verified independently and in Lean (`AxiomIC/Two/Asymptotic.lean`). Earlier bounds were 47/16 and 39/10.
+
+**Witnesses** (hand-checkable):
+- 2·3^16 = 2 + 2^5·(2 + 2^3(2 + 2^3))·(2 + 2^2(2 + 2^2(2 + 2^11))), using 32 twos;
+- 2^4·5^10 = 2^3·(2 + 2·(2+2^2)·(2 + 2^3(2+2^7))·(2 + 2(2+2^2)(2+2^7))), using 33 twos.
+
+**Verification status:**
+
+| Check | Status |
+|---|---|
+| Explicit certificate, independent evaluator (`verification/verify_certificates.py`) | ✅ |
+| **Lean 4 / Mathlib, unconditional** (`AxiomIC/Two/Conj2Disproof.lean`: `zhang_conj2_six_false`, `zhang_conj2_ten_false`, `C2_two_pow_mul_six_pow_le`, `C2_six_pow_16k`, …) | ✅ standard axioms only |
+| Human expert review | ⬜ |
+
+**Novelty:** not found in any source reviewed (`research/novelty/NOVELTY_REPORT.md`).
+- Zero citing works of Zhang (OpenAlex, Semantic Scholar).
+- atlas-lean formalizes only Zhang's stated bounds.
+- **The mechanism is classical** (cf. ‖5^6‖ = 29 in integer complexity); the application is what appears new.
+
+**Significance:** modest. It refutes a recent published conjecture, which the author himself flagged as uncertain.
+
+## D2: Exact values in Zhang's open cases (AX-IC-0004)
+
+**Statement.** For all m ≥ 0:
+- ‖2^m·6^r‖₂ = m + 3r for r ≤ 9 (new: r = 8, 9);
+- ‖2^m·10^r‖₂ = m + 4r for r ≤ 5 (new: r = 5).
+
+**Proof:** an induction over the factorization structure, plus a sum-case analysis. It uses Zhang's Corollaries 2 and 4 (weight ≥ 3 ⇒ ‖n‖₂ ≥ log₂ n + 1; weight ≥ 5 ⇒ ‖n‖₂ ≥ log₂ n + 2).
+
+**Verification status:**
+
+| Check | Status |
+|---|---|
+| Informal proof (`proofs/informal/AX-IC-0004_0005_two_complexity.md`; manuscript §3) | ✅ self-reviewed |
+| Finite case table, exact (`verification/check_ax_ic_0004.py`) | ✅ |
+| **Lean 4, conditional only on `ZhangCor4`** (`C2_two_pow_mul_six_pow_cor4`, `C2_two_pow_mul_ten_pow_cor4`). **Zhang's Cor 2 is now formally proved** from scratch (`AxiomIC/Two/ZhangCor2.lean`, `zhangCor2_holds`) | ✅ standard axioms only |
+| Hypotheses checked numerically, exactly as formalized, for all even n ≤ 2·10⁹ (`verification/check_zhang_hypotheses.py`) | ✅ 0 violations (not a proof) |
+| Lean proof of Zhang Cor 4 (would make D2 fully unconditional) | ⬜ planned (PO-5); needs Zhang's level-2 classification (Prop 4) |
+| Human expert review | ⬜ |
+
+**Novelty:** as for D1.
+
+## D3: Location of the first failure (partial, computational)
+
+- **Bracket:** the least failing exponent lies in [10, 16] for 6^r and in [6, 10] for 10^r. The lower ends come from D2 (proved); the upper ends from D1 (proved).
+- **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
+
+## Not discoveries (recorded for honesty)
+- **PO-1** (Selfridge bound) was formalized in Lean. It is classical; the contribution is formalization only.
+- **L_p(r) for p = 7** fails at r = 2. This is a routine analogue of ‖5^6‖ < 30.

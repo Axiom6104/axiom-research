@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/+jk/vwtL4jw7/Ql4GrPG+Ee5OeQ</id>
+  <title>arXiv Query: search_query=all:"2-complexity" OR all:"l-complexity" OR ti:"complexity of powers"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-11-30T22:40:38Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%222-complexity%22+OR+(all:%22l-complexity%22+OR+ti:%22complexity+of+powers%22)&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>603</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.37485v1</id>
+    <title>Non-hyperbolic intersection forms on doubles of 2-complexes</title>
+    <updated>2026-11-27T14:02:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.37485v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.37485v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The boundary of a regular neighbourhood of a finite 2-complex $X$ in $\mathbb R^5$ is a closed spin 4-manifold, called its double. Its equivariant intersection form is metabolic, and was shown to be hyperbolic in many cases in the 1992 PhD thesis of the second author. We give here the first examples where this is not the case. The proof uses a congruence modulo four that any even equivariant form on the second homotopy group of $X$ must satisfy.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-27T14:02:01Z</published>
+    <arxiv:comment>9 pages</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>John Nicholson</name>
+    </author>
+    <author>
+      <name>Peter Teichner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36633v1</id>
+    <title>What the flatness constraint of EPRL really constrains</title>
+    <updated>2026-11-26T20:39:45Z</updated>
+    <link href="https://arxiv.org/abs/2611.36633v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36633v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On a fixed 2-complex the EPRL model seems to allow only flat geometries, or accidentally curved ones with deficit angles $4π/γ$ apart. We do the spin sum exactly and find that the model is BF theory with two constraints, one imposed by a delta on the labels and the other by an exponential on the gluing. The delta turns the two flatness equations of a face into one, on a combination of its curvature and its twist; the exponential makes that one equation sharp, and fixes the curvature only to the width of the gluing. The Barbero-Immirzi parameter sets that width. The small-$γ$ regime of the literature is this width at work, and it comes with a scale: lowering $γ$ allows the same geometry on a coarser triangulation.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T20:39:45Z</published>
+    <arxiv:comment>9 pages</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Claudio Perini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31642v1</id>
+    <title>Second homotopy modules and infinite homotopy stable classes of four-manifolds</title>
+    <updated>2026-11-23T22:32:13Z</updated>
+    <link href="https://arxiv.org/abs/2611.31642v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31642v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct infinitely many closed oriented smooth 4-manifolds which are all stably diffeomorphic but pairwise not homotopy equivalent. Our examples are distinguished by their second homotopy modules, and provide the first examples which demonstrate that stable diffeomorphism does not determine the second homotopy module. They have fundamental group $(\mathbb{Z}/4)^4*\mathbb{Z}$ and arise as doubles of presentation 2-complexes. In contrast, we give criteria for isomorphism of second homotopy modules of doubles of 2-complexes, covering finite abelian, quaternion, dihedral and symmetric fundamental groups. We also establish non-injectivity of the doubling construction by showing that there exist homotopically distinct presentation 2-complexes over $Q_{28}$ whose doubles are homotopy equivalent.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T22:32:13Z</published>
+    <arxiv:comment>24 pages</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>Tommy Hofmann</name>
+    </author>
+    <author>
+      <name>John Nicholson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31420v1</id>
+    <title>Fake surfaces for some potential Andrews-Curtis counterexamples</title>
+    <updated>2026-11-23T19:09:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.31420v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31420v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Andrews and Curtis famously conjectured that every contractible $2$-complex $3$-deforms to a point and, in fact, it suffices to consider contractible closed fake surfaces. The traditional potential counterexamples are given as balanced presentations of the trivial group. In this article, we construct closed fake surfaces for the Akbulut-Kirby family of potential counterexamples using geodesic loops in a metric classifying space for the $3$-strand braid group. Concretely we construct a $(2n+1)$-vertex fake surface for $\mathrm{AK}_n$ with a cyclically symmetric $1$-skeleton. Our $7$-vertex fake surface for $\mathrm{AK}_3$ is the simplest fake surface whose Andrews-Curtis status is unknown.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T19:09:51Z</published>
+    <arxiv:comment>15 pages, 8 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>Lucas Fagan</name>
+    </author>
+    <author>
+      <name>Jon McCammond</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23521v1</id>
+    <title>Twisting and foam inequalities for the upsilon invariant</title>
+    <updated>2026-11-17T21:19:40Z</updated>
+    <link href="https://arxiv.org/abs/2611.23521v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23521v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We describe two families of bounds on the Ozsváth-Stipsicz-Szabó invariant $Υ_K(t)$, one controlling its behavior under inserting full twists into a knot and one controlling a limited class of foams, or singular cobordisms between knots. By constructing certain explicit foams, we show that these two formal properties of $Υ$ together exactly determine $Υ_K(t)$ for all torus knots. This generalizes previously observed behavior at $t = 0$, Livingston's slice-torus invariants, and at $t=1$, Sato's unoriented analogue. Our foam bounds on $Υ$ make significant use of Alishahi's generalization of $Υ$ to knotted graphs. Along the way we compute Alishahi's invariant for all theta-graphs lying on the Heegaard torus in $S^3$. We also relate the evaluations of $Υ$ for torus theta-graphs to a distinguished family of properly embedded 2-complexes in the 4-ball sharing many properties with Batson's surfaces.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T21:19:40Z</published>
+    <arxiv:comment>40 pages, 25 figures, comments welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>William Ballinger</name>
+    </author>
+    <author>
+      <name>Gary Dunkerley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22947v1</id>
+    <title>The Kernel Reality Check: Benchmarking and Distilling Efficient Attention at Scale</title>
+    <updated>2026-11-17T15:38:48Z</updated>
+    <link href="https://arxiv.org/abs/2611.22947v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22947v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Kernelized attention methods, which aim to replace the $O(N^2)$ complexity of softmax attention with $O(N)$ alternatives, have been the focus of intense research in the last five years. Despite growing interest, systematic evaluations and fair comparisons across approaches and scales are still missing. We analyze kernelized attention in two halves and highlight prominent limitations on each. On efficiency, FlashAttention achieves lower memory consumption and faster wall-clock time than SOTA kernelized methods during training and in vision transformers across most sequence lengths (with inference-time memory in causal language models the only clear exception), contradicting the core assumption for pure kernelized attention used as a drop-in replacement for softmax. We also discover that reported efficiency gains often fail to reproduce against modern baselines. On quality, current kernelized methods leave gaps of 2-10 points relative to softmax under a unified distillation protocol, and model scala alone does not close these gaps. We show this gap is not intrinsic to kernelization: LARA++, a principled extension of LARA that approximates softmax via importance sampling with adaptive proposal distributions, recovers up to 99% of softmax accuracy. We establish that the gap is closable; however, the computational overhead remains substantial, leaving the efficiency wall intact. Code is available at https://github.com/firatoncel/KernelRealityCheckNeurIPS2026</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T15:38:48Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026. 20 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Fırat Öncel</name>
+    </author>
+    <author>
+      <name>Cem Subakan</name>
+    </author>
+    <author>
+      <name>Mirco Ravanelli</name>
+    </author>
+    <author>
+      <name>Çağatay Yıldız</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18376v1</id>
+    <title>Physical Prior Mismatch in Variational Dual-Polarization Quantum SATCOM Channel Estimation</title>
+    <updated>2026-11-13T16:19:44Z</updated>
+    <link href="https://arxiv.org/abs/2611.18376v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18376v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dual-polarization quantum satellite communications require accurate estimation of complex polarization channels. We investigate physical latent-prior mismatch in variational estimation of a $2\times 2$ complex channel, using eight Cartesian latent coordinates and a fixed latent-to-channel mapping. Gaussian, matched and sharpened Rician, Laplace, and Cauchy priors are compared under a fixed neural architecture and forward Kullback-Leibler objective. Models are trained for 300,000 updates with $ζ=1/(2N_{\mathrm{est}})$ and evaluated using three training seeds and 10,000 shared held-out blocks per operating point. The Gaussian and Rician priors coincide at the Rayleigh limit. At higher Rician factors, the matched prior improves estimation accuracy, especially with fewer pilots. At $K=100$ and $N_{\mathrm{est}}=32$, the matched Rician variational estimator reduces mean squared Frobenius error by 2.50% relative to linear minimum mean-square error (LMMSE). We also derive a joint Rician Bayesian posterior-mean estimator that incorporates the complete least-squares noise covariance and reduces posterior integration to one-dimensional quadrature. It improves on LMMSE by 3.33% at the same operating point and achieves lower observed error than the scalar Rician and both neural estimators at all 12 operating points. Additional Rician prior sharpening increases error, while Laplace and Cauchy controls remain near the Gaussian baseline.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T16:19:44Z</published>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Anders M. Buvarp</name>
+    </author>
+    <author>
+      <name>Stefan Werner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04279v2</id>
+    <title>Bidirectional Centered Score Matching for Discrete Diffusion Distillation</title>
+    <updated>2026-11-04T03:21:50Z</updated>
+    <link href="https://arxiv.org/abs/2611.04279v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04279v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete diffusion models with parallel decoding are often distilled using token-wise KL objectives. Although token-wise KL exactly matches the corresponding product-form block distributions, its probability-space optimization geometry and teacher-only candidate truncation may provide insufficient supervision under aggressive few-step distillation. Concrete Score Matching (CSM) provides an alternative within-position objective by aligning relative logit geometry, but its complete pairwise form incurs \mathcal{O}(|\mathcal{V}|^2) complexity. We propose Bidirectional Centered Score Matching (BCSM), an efficient within-position distillation objective that constructs an \mathcal{O}(K) bidirectional active set, reduces pairwise comparisons to \mathcal{O}(K^2), and factorizes them into an \mathcal{O}(K) objective. We further introduce cross-timestep transition alignment. Experiments demonstrate strong quality--efficiency trade-offs, including up to 6\times NFE reduction with a 16.9\% relative HumanEval gain and a 15.1\% relative MMMU gain at single-step inference.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T04:05:41Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Peng Tu</name>
+    </author>
+    <author>
+      <name>Baoyou Chen</name>
+    </author>
+    <author>
+      <name>Haoyuan Xia</name>
+    </author>
+    <author>
+      <name>Zilong Dong</name>
+    </author>
+    <author>
+      <name>Weihao Yuan</name>
+    </author>
+    <author>
+      <name>Siyu Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01841v1</id>
+    <title>Graphic matroids with connectivity constraints</title>
+    <updated>2026-11-01T12:21:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.01841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.01841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In 1959, Tutte proved that a matroid can be realised by a graph if and only if it does not have a minor isomorphic to $U_{2,4}$, $F_7$, $F_7^*$, $M^*(K_5)$ or $M^*(K_{3,3})$. In this paper, we extend this theorem to determine when it is possible to find a graphic realisation $G$ of a matroid $M$, subject to a list of additional constraints of the following form: a subset $F$ of the elements of $M$ must induce a connected subgraph of $G$. We prove that a connected matroid with such constraints---called a `constraint matroid'---is realisable as a graph satisfying those constraints if and only if it does not contain as a minor one of the constraint matroids from a given list: that is, the original $5$ matroids of Tutte, a further $9$ sporadic constraint matroids, and two well-behaved infinite families.
+  Matroids realisable as graphs appear famously in Whitney's planarity criterion: Carmesin proved an extension of Whitney's planarity criterion to the embeddability of local simply connected $2$-complexes into $\mathbb{R}^3$. An application of our theorem is an extension of this theorem beyond the simply connected regime.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-01T12:21:01Z</published>
+    <arxiv:comment>49 pages, 15 figures</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Will J. Turner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.41396v1</id>
+    <title>ProSearch: Benchmarking Multi-Constraint Protocol Retrieval in Experimental Science</title>
+    <updated>2026-10-30T08:06:24Z</updated>
+    <link href="https://arxiv.org/abs/2610.41396v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.41396v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In AI for Science scenarios, experimental design and method reproduction require retrieving protocols that satisfy multiple interdependent constraints, yet existing benchmarks lack systematic evaluation of this capability. To address this gap, we introduce ProSearch, a benchmark for multi-constraint protocol retrieval in experimental science. ProSearch has three key features: (1) realism, with queries grounded in real experimental records and expert-defined templates; (2) complexity, with 60 experimental fields and their dependencies; and (3) diagnosticity, with 3-5 explicit constraints per query, including numerical and negation constraints. We construct ProSearch through LLM-based extraction, data-driven constraint selection, controlled query generation, and evidence-based relevance validation. The resulting benchmark contains 1,515 queries across six experimental science domains. We conduct extensive experiments on ProSearch with 19 representative retrievers and complementary analyses. The best-performing retriever achieves an average nDCG@10 of only 0.290, which improves to 0.474 with reranking. Structured diagnostic analysis shows that explicit constraint matching provides a strong ranking signal, while manual error analysis identifies joint constraint binding as a key bottleneck. ProSearch provides a testbed for systematically evaluating scientific retrieval systems.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-30T08:06:24Z</published>
+    <arxiv:comment>Accepted to NeurIPS 2026 (Evaluations and Datasets Track). 48 pages, 4 figures. Wenliang Liang and Zhiyuan Ning contributed equally. Code: https://github.com/kg4sci/ProSearch. Data: https://huggingface.co/datasets/kg4sci/ProSearch</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Wenliang Liang</name>
+    </author>
+    <author>
+      <name>Zhiyuan Ning</name>
+    </author>
+    <author>
+      <name>Haolin Chen</name>
+    </author>
+    <author>
+      <name>Yuanchun Zhou</name>
+    </author>
+    <author>
+      <name>Wenjuan Cui</name>
+    </author>
+    <author>
+      <name>Yi Du</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.29779v1</id>
+    <title>Mamba Quantum Eigensolver (MQE): A Selective State Space Model for Scalable Ground State Simulations in Quantum Chemistry</title>
+    <updated>2026-10-21T14:07:45Z</updated>
+    <link href="https://arxiv.org/abs/2610.29779v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.29779v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Predicting molecular electronic structure using Quantum Computing approaches is a challenge in Computational Chemistry. Traditional Variational Quantum Eigensolvers (VQEs) are typically hindered by optimization challenges. The alternative Generative Quantum Eigensolver (GQE) mitigates this by reformulating ground-state search as discrete sequence generation, but its Transformer backbone suffers from quadratic computational complexity, bottlenecking scalability for larger molecules. To address this, we introduce the Mamba Quantum Eigensolver (Mamba-QE), which replaces the Transformer with a Selective State Space Model (SSM) to process operator sequences with linear $\mathcal{O}(L)$ complexity. Additionally, we integrate a distance-conditioned mechanism enabling the direct prediction of complete potential energy surfaces (PES). Evaluated on the $H_2$ molecule, Mamba-QE reproduces Full Configuration Interaction (FCI) reference energies well within chemical accuracy, achieving an energy error below $3\times10^{-6}$ Ha across 16 geometries with zero variational violations. Mamba-QE maintains high expressive power while establishing a robust, scalable foundation for quantum simulations of complex molecular systems.</summary>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-21T14:07:45Z</published>
+    <arxiv:primary_category term="physics.chem-ph"/>
+    <author>
+      <name>G. X. A. Petronilo</name>
+    </author>
+    <author>
+      <name>M. R. Araújo</name>
+    </author>
+    <author>
+      <name>Erico S. Teixeira</name>
+    </author>
+    <author>
+      <name>Clebson Cruz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.23637v1</id>
+    <title>Two-generator presentations with a relation gap</title>
+    <updated>2026-10-16T15:40:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.23637v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.23637v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We exhibit two-generator two-relator group presentations that have cyclic relation modules but do not present one-relator groups; this resolves the relation gap problem. By attaching a single 3-cell to each of the corresponding presentation 2-complexes, one obtains counterexamples to Wall's D2 problem.</summary>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T15:40:10Z</published>
+    <arxiv:comment>3 pages</arxiv:comment>
+    <arxiv:primary_category term="math.GR"/>
+    <author>
+      <name>Laurent Bartholdi</name>
+    </author>
+    <author>
+      <name>Martin R. Bridson</name>
+    </author>
+    <author>
+      <name>Roman Mikhailov</name>
+    </author>
+    <author>
+      <name>John Nicholson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.22916v1</id>
+    <title>Signed dual graphs and face spectral gaps of Cayley 2-complexes</title>
+    <updated>2026-10-16T04:26:14Z</updated>
+    <link href="https://arxiv.org/abs/2610.22916v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.22916v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct a weighted signed dual multigraph for the Cayley $2$-complex of a finite presentation and represent its $\ell^2$ face Laplacian as a signed graph Laplacian with a diagonal potential. We prove that the face spectral gap above the kernel vanishes for the Baumslag--Solitar groups $\operatorname{BS}(1,m)$, $m\ge2$, using explicit finitely supported face chains. Our main vanishing theorem gives the same conclusion for every finitely presented amenable group with ordinary first Betti number at least two.</summary>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T04:26:14Z</published>
+    <arxiv:primary_category term="math.SP"/>
+    <author>
+      <name>Bobo Hua</name>
+    </author>
+    <author>
+      <name>Yong Lin</name>
+    </author>
+    <author>
+      <name>Tao Wang</name>
+    </author>
+    <author>
+      <name>Haohang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13013v1</id>
+    <title>Evidential Multimodal Transformers with Dempster-Shafer Fusion for Emotion Recognition</title>
+    <updated>2026-10-09T05:16:44Z</updated>
+    <link href="https://arxiv.org/abs/2610.13013v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13013v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Softmax-based multimodal emotion recognition methods often assign high confidence even when sensor data are corrupted or contradictory, for example when facial expressions suggest positive valence while vocal prosody indicates negative arousal. We present an Evidential Multimodal Transformer with Dempster-Shafer Fusion (EMT-DS) that addresses this problem through formal uncertainty quantification. EMT-DS models predictions as Subjective Opinions (Dirichlet distributions), separating epistemic uncertainty (lack of evidence) from aleatoric uncertainty (sensor noise). Modality-specific transformer encoders produce belief mass distributions that are fused with Dempster's Rule of Combination, which normalizes the joint belief mass by a conflict coefficient 1/(1-c), so that contradictory evidence is explicitly quantified as conflict and the fused prediction becomes diffuse rather than being forced into an unjustified consensus. Under subject-independent and speaker-independent evaluation on four benchmarks, EMT-DS achieves 84.3% accuracy on IEMOCAP versus 81.7% for the best baseline (p &lt; 0.01), 82.4% on DEAP under leave-one-subject-out evaluation versus 78.1%, and 96.8% on the highly imbalanced KEMDy20, and it improves accuracy on CMU-MOSEI by 2.4 points over the strongest evidential baseline. In controlled ablation, it reduces Expected Calibration Error from 0.153 (softmax transformer) to 0.042. It maintains 71.2% accuracy under severe Gaussian noise on audio features (sigma = 1.0), where attention baselines drop to 45.3%, and degrades gracefully when entire modalities are absent. The fusion step has O(MK^2) complexity, compared with O(M^2 d^2) for cross-modal attention. The learned conflict metric also flags likely errors: reviewing 20% of samples captures 80% of misclassifications, which supports selective prediction in clinical and safety-critical systems.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T05:16:44Z</published>
+    <arxiv:comment>Accepted in IEEE Transactions on Affective Computing. 18 pages, 9 figures, plus 5 pages of supplementary material</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>IEEE Transactions on Affective Computing (2026)</arxiv:journal_ref>
+    <author>
+      <name>Muhammad Usama</name>
+    </author>
+    <author>
+      <name>Yeoreum Jung</name>
+    </author>
+    <arxiv:doi>10.1109/TAFFC.2026.3742820</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TAFFC.2026.3742820" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.03608v1</id>
+    <title>The Squire complex and its extensions revisited</title>
+    <updated>2026-10-02T17:08:18Z</updated>
+    <link href="https://arxiv.org/abs/2610.03608v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.03608v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Squier complex $\mathcal{D}(\cP)$ has been defined in \cite{LDHM1} as a combinatorial 2-complex. Also several extensions of $\mathcal{D}(\cP)$ are defined and used extensively in \cite{LDHM2}, \cite{SES} and \cite{EP}. Since the results obtained in those papers rely on the assumption that $\mathcal{D}(\cP)$ and its extensions in \cite{LDHM2} and \cite{SES} are CW-complexes of dimensions 2 and 3, respectively, and no proofs are given to support these preconditions, we provide the respective proofs in the present paper.</summary>
+    <category term="math.AT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T17:08:18Z</published>
+    <arxiv:primary_category term="math.AT"/>
+    <author>
+      <name>Elton Pasku</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.03567v1</id>
+    <title>Writerslogic at the CLEF 2026 SimpleText Track: Multi-Candidate LLM Simplification and Stacked Complexity Spotting</title>
+    <updated>2026-10-02T16:44:53Z</updated>
+    <link href="https://arxiv.org/abs/2610.03567v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.03567v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We describe the Writerslogic team's participation in the CLEF 2026 SimpleText shared task, addressing Task 1 (text simplification) and Task 2 (complexity spotting). For Task 1, we develop a multi-candidate generation pipeline using GPT-4o-mini that produces five simplification candidates per sentence at varying temperatures, then selects the best candidate using a reference-free scoring heuristic that rewards compression, source word retention, Cochrane Plain Language Summary vocabulary usage, and lexical simplicity. On Task 1.1 (sentence-level simplification), our Claude Sonnet 4 submission achieves SARI 47.43 and BLEU 14.21, the top-ranked sentence-level system (3rd on the combined Task 1 leaderboard, behind two document-level submissions). For Task 2, we fine-tune a DeBERTa-v3-large NLI model on 350K labeled (source, sentence) pairs, framing hallucination detection as natural language inference. The model reads the most relevant source sentence as premise and the candidate as hypothesis, directly learning to distinguish grounded from hallucinated content. On Task 2.1 (binary overgeneration identification), our fine-tuned DeBERTa system achieves 0.8081 document-level macro F1 (0.8085 in our best ensemble), the top-ranked entry within the identification track and 2nd among teams overall, behind AIIR Lab (0.8197). On Task 2.2 (multi-class error classification), our best submission reaches 0.804 multiclass accuracy, ranking 2nd among unique teams behind AIIR Lab (0.827). We evaluate both tasks on English and multilingual biomedical text from Cochrane systematic reviews.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T16:44:53Z</published>
+    <arxiv:comment>11 pages, 3 tables. Notebook for the SimpleText Lab at CLEF 2026. Code: https://github.com/dcondrey/simpletext-clef2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <arxiv:journal_ref>CLEF 2026 Working Notes, CEUR Workshop Proceedings, pp. 6068-6078</arxiv:journal_ref>
+    <author>
+      <name>David L. Condrey</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.36033v1</id>
+    <title>Dual-Anchor Acceleration Is Near-Optimal for Stochastic Monotone Root-Finding</title>
+    <updated>2026-09-28T18:04:25Z</updated>
+    <link href="https://arxiv.org/abs/2609.36033v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.36033v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Among distinct optimal acceleration mechanisms for deterministic monotone root-finding problems and fixed-point problems, dual-anchoring has recently been shown to admit a more robust direct stochastic extension than standard anchor acceleration. However, without additional strong monotonicity, the existing stochastic dual-anchoring guarantee has two limitations: first, it requires cocoercivity in expectation, and second, it attains only $O(ε^{-3})$ oracle complexity, leaving a gap to the near-optimal $\tilde{O}(ε^{-2})$ complexity achieved by other methods. In this work, we address both of these limitations by combining dual-anchoring with stochastic resolvent approximation and optimized variance control. For unbiased stochastic oracles with variance bounded by $σ^2$, where sample operators are monotone and uniformly $L$-Lipschitz, our algorithm finds a point with $ε$-residual with a near-optimal oracle complexity of $O ( (LD / ε) \ell + (σ^2 / ε^2) \ell^2)$, where $\ell = \log (1 + LD / ε)$ and $D$ is the initial distance to a solution. This result improves the best known oracle complexity in the noise-dominated regime under these samplewise assumptions, reducing the poly-logarithmic factor from cubic to quadratic.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T18:04:25Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>TaeHo Yoon</name>
+    </author>
+    <author>
+      <name>Nicolas Loizou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.33848v2</id>
+    <title>QwenGyre: An Elastic Reinforcement Learning Framework for Training xLong-Horizon Agents</title>
+    <updated>2026-10-20T10:09:15Z</updated>
+    <link href="https://arxiv.org/abs/2609.33848v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.33848v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents increasingly undertake extreme-long (xlong) horizon tasks, where a single execution can span hours, hundreds of model--environment interactions, and nearly 1M tokens per rollout. Applying online reinforcement learning (RL) to such executions poses two fundamental challenges: (1) severe execution variance and prolonged rollout delays cause massive GPU idling; and (2) complex non-linear branching generates massive trajectory redundancy, crippling training efficiency. To address these, we presents QwenGyre, an end-to-end framework for xlong-horizon online RL. QwenGyre elastically reallocates GPUs between rollout and training without interrupting live executions, while its trajectory processor reconstructs branching histories, scores partial progress, and deduplicates redundant paths to bound training costs. Scaled to our flagship model, Qwen~3.8 2.4T, with 700K tokens per rollout, QwenGyre yields a 6.0% absolute gain on NL2RepoBench (52.5% $\to$ 58.5%) in 48 steps. Across our evaluations on diverse domains of training datasets, QwenGyre delivers up to $1.85\times$ and $1.78\times$ speedups over Colocate and Async, respectively.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-27T19:02:03Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Weiqi Wang</name>
+    </author>
+    <author>
+      <name>Yuxin Zhou</name>
+    </author>
+    <author>
+      <name>Mouxiang Chen</name>
+    </author>
+    <author>
+      <name>Siyuan Zhang</name>
+    </author>
+    <author>
+      <name>Yi Zhang</name>
+    </author>
+    <author>
+      <name>Yuyan Luo</name>
+    </author>
+    <author>
+      <name>Zhiyu Yin</name>
+    </author>
+    <author>
+      <name>Chencan Wu</name>
+    </author>
+    <author>
+      <name>Jiemin Jiang</name>
+    </author>
+    <author>
+      <name>Wentao Yao</name>
+    </author>
+    <author>
+      <name>Chujie Zheng</name>
+    </author>
+    <author>
+      <name>JianWei Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.19275v2</id>
+    <title>Sphere path integrals for fermionic gauge fields</title>
+    <updated>2026-09-21T15:21:04Z</updated>
+    <link href="https://arxiv.org/abs/2609.19275v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.19275v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider spin-$s \geq \frac{3}{2}$ complex, strictly massless fermionic gauge fields on the four-sphere, $S^4$, which is the Euclidean continuation of de Sitter spacetime, dS$_4$. For $s=\frac{5}{2}$, after briefly discussing different options for the quantisation of the theory on dS$_4$, we compute the one-loop sphere path integral. We explain how it can be expressed in terms of functional determinants, generalising previous results for $s=\frac{3}{2}$. We proceed to rewrite the result in terms of `bulk' unitary Harish-Chandra characters in the discrete series of the de Sitter isometry group, $Spin(4,1)$, and `edge' characters. We then generalise the character expression of the sphere path integral for any complex, strictly massless spin-$s\geq\frac{3}{2}$ fermionic gauge potential. Additionally, we compute the coefficient of the logarithmic divergence of the $S^4$ path integral for all spin-$s \geq \frac{3}{2}$, and we show that it is fully encoded by bulk and edge characters. We further show that at one loop no imaginary phase appears for strictly massless fermionic gauge potentials, contrary to the case of bosons. Lastly, we confirm the exact one-loop cancellation between bulk and edge contributions for the case of an infinite tower of complex massless fermions of spins $s=\frac{1}{2}, \frac{3}{2},\dots$, observed recently.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-16T18:00:06Z</published>
+    <arxiv:comment>28 pages plus appendices, v2: different explanation of the value of M_s in section 4</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Chiara Baracco</name>
+    </author>
+    <author>
+      <name>Vasileios A. Letsios</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.08185v1</id>
+    <title>Cassette: Case-to-Case Structural Distillation for Efficient Legal Case Retrieval</title>
+    <updated>2026-09-08T03:16:20Z</updated>
+    <link href="https://arxiv.org/abs/2609.08185v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.08185v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Legal case retrieval (LCR) is an essential tool for not only assisting legal practitioners to efficiently retrieve precedents but also enabling ordinary individuals to find valuable legal case information without relying on expensive professional legal services. Our previous work CaseLink demonstrated the effectiveness of using case to case graph structures to improve retrieval accuracy. However, its high computational cost during inference on large-scale legal databases limits its practical use in real-world settings. The main inefficiency comes from constructing test time graphs and computing pairwise term frequency similarities of cases. This process has O(n^2) complexity for n legal cases, making the runtime prohibitive as the number of candidates grows. For example, the retrieval time for one query on a database (COLIEE2022) with 1,563 candidate cases is more than 500 milliseconds, while the runtime would increase drastically to more than 3,500 seconds for a database (LeCaRDv2) with 55,192 candidate cases. To further enhance the retrieval performance while achieving a significant speed-up, in this extension paper, Cassette framework is proposed with a distillation strategy involving ranking objective and eigen-matching objective for an effective transfer of knowledge from a powerful and well-trained heavy teacher retriever to a lightweight and efficient hybrid student dual encoder. Specifically, the student query encoder is implemented as a multilayer perceptron model designed for fast online processing, whereas the student candidate encoder adopts a GNN architecture, suitable for an offline manner within the case database. Extensive experiments are conducted on three benchmark datasets, and the results verify the effectiveness of the ranking distillation while achieving high efficiency. The code has been released on https://github.com/yanran-tang/Cassette/.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-08T03:16:20Z</published>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Yanran Tang</name>
+    </author>
+    <author>
+      <name>Ruihong Qiu</name>
+    </author>
+    <author>
+      <name>Hongzhi Yin</name>
+    </author>
+    <author>
+      <name>Xue Li</name>
+    </author>
+    <author>
+      <name>Zi Huang</name>
+    </author>
+  </entry>
+</feed>

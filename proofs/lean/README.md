@@ -14,15 +14,26 @@
 cd proofs/lean
 lake exe cache get        # once, after cloning (downloads prebuilt Mathlib)
 lake build                # builds AxiomIC (~2 min, ~1.5 GB peak RSS on M1 8 GB)
-lake env lean Verify.lean # prints statements + `#print axioms` audit
+lake env lean Verify.lean  # PO-1 audit
+lake env lean Verify2.lean # 2-complexity audit (statements + #print axioms)
 ```
 
 ## Contents and status
 | File | Content | Status |
 |---|---|---|
-| `AxiomIC/Basic.lean` | `Expr` (1, +, ×), `val`, `ones`, `C n := sInf {k \| ∃ e, val e = n ∧ ones e = k}`, `C_spec`, `C_le_ones`, `C_le_self` | ✅ compiles |
-| `AxiomIC/MaxValue.lean` | **PO-1:** `E` (recursive), `E_closed`, `val_le_E`, `eE_spec`, `E_isGreatest`, **`selfridge : 1 ≤ n → n^3 ≤ 3^C n`**, `C_pow_three : C (3^m) = 3m` | ✅ **formally verified** |
-| `Verify.lean` | Prints the statements, the axiom audit, and `decide` sanity checks against A000792 | audit file |
+| `AxiomIC/Basic.lean` | `Expr` (1, +, ×), `val`, `ones`, `C n := sInf {k \| ∃ e, val e = n ∧ ones e = k}` | ✅ |
+| `AxiomIC/MaxValue.lean` | **PO-1:** `E`, `E_isGreatest`, **`selfridge`**, `C_pow_three` | ✅ formally verified |
+| `AxiomIC/Two/Basic.lean` | 2-complexity `C2` (leaves = 2), plus (F1) `le_pow_C2`, (F2) `C2_two_pow`, (F3) `C2_mul_le`, (F5) `decompose` | ✅ |
+| `AxiomIC/Two/Weight.lean` | binary weight `wt` (kernel-computable `wtF`), `wt_shift_add`, `wt_lower` | ✅ |
+| `AxiomIC/Two/Induction.lean` | hypotheses `ZhangCor2`, `ZhangCor4` (definitions, **not axioms**); `y_bound`, `x_range`, `factor`, the general induction `step` | ✅ |
+| `AxiomIC/Two/SumCases.lean` | 14 sum-case proofs, **generated** by `scripts/gen_lean_sumcases.py` and checked by Lean | ✅ |
+| `AxiomIC/Two/Thm2Ext.lean` | **AX-IC-0004:** `L3`, `L5`, `C2_two_pow_mul_six_pow`, `C2_two_pow_mul_ten_pow` | ✅ conditional on Cor 2 and Cor 4 |
+| `AxiomIC/Two/ZhangCor2.lean` | **Zhang's Cor 2 proved** (`zhangCor2_holds`, via `top_band`); `…_cor4` versions of AX-IC-0004 | ✅ conditional **only on Cor 4** |
+| `AxiomIC/Two/Conj2Disproof.lean` | **AX-IC-0005:** certificates (`decide`), `zhang_conj2_six_false`, `zhang_conj2_ten_false`, bounds for all r ≥ 16 / r ≥ 10, `C2_six_pow_16k` | ✅ **unconditional** |
+| `AxiomIC/Two/Asymptotic.lean` | `C2_six_pow_48k` (≤ 139k), `C2_ten_pow_30k` (≤ 114k) | ✅ unconditional |
+| `Verify.lean`, `Verify2.lean` | statement printouts, `#print axioms`, sanity checks | audit files |
+
+**Remaining formal obligation (PO-5):** prove `ZhangCor4`, which needs Zhang's level-2 classification (Prop 4). atlas-lean has a formalization (PR #8828, about 470 lines), but its licence is unasserted (`NOASSERTION`), so no code is reused. An independent formalization is planned.
 
 **Axiom audit:** every main theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. There is no `sorry`, `admit`, `native_decide` or custom axiom.

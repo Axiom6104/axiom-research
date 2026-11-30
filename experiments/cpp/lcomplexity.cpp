@@ -12,22 +12,29 @@ int main(int argc, char** argv) {
     const long long l = std::atoll(argv[1]);
     const long long T = std::atoll(argv[2]);
     if (l < 2 || T < 1 || T > 2000000000LL) { std::fprintf(stderr, "bad args\n"); return 2; }
-    std::vector<uint8_t> lb(T + 1, 0), f(T + 1, 255);
-    {
+    // lb(t) = min{k >= 1 : l^(k-1) >= t}.  For l = 2 it is computed from the bit
+    // length (no table: halves memory, allowing T ~ 1e9 within 1 GB); otherwise tabulated.
+    const bool two = (l == 2);
+    std::vector<uint8_t> lbtab(two ? 0 : T + 1, 0), f(T + 1, 255);
+    if (!two) {
         int k = 1; long long cap = 1;  // cap = l^(k-1)
         for (long long t = 1; t <= T; ++t) {
             while (cap < t) { ++k; cap *= l; }
-            lb[t] = (uint8_t)k;
+            lbtab[t] = (uint8_t)k;
         }
     }
+    auto LB = [&](long long t) -> int {
+        if (!two) return lbtab[t];
+        return t == 1 ? 1 : 65 - __builtin_clzll((unsigned long long)(t - 1));
+    };
     f[1] = 1;
     unsigned long long checks = 0;
     for (long long t = 1; t <= T; ++t) {
         if (t >= 2) {
             int best = f[t];
             if (best > t) best = (int)t;
-            const int lbh = lb[(t + 1) / 2];
-            for (long long a = 1; a <= t / 2 && lb[a] + lbh < best; ++a) {
+            const int lbh = LB((t + 1) / 2);
+            for (long long a = 1; a <= t / 2 && LB(a) + lbh < best; ++a) {
                 int v = f[a] + f[t - a];
                 if (v < best) best = v;
                 ++checks;

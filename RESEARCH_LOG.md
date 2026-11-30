@@ -69,3 +69,37 @@ Chronological. Newest entries last.
 - Details are in the proof document §5.
 - Novelty search: nothing found in the sources reviewed.
 - **Independent review is still needed.**
+
+## 2026-11-30: Session 3 (supervisor priorities: consolidate, strengthen, originality, paper, review drafts)
+
+**Lean**
+- Formalized 2-complexity (`AxiomIC/Two/`).
+- **AX-IC-0005 is formally verified, unconditionally.** The certificates are checked by `decide`, and `zhang_conj2_six_false` / `zhang_conj2_ten_false` are proved.
+- **AX-IC-0004 is formally verified, conditional on Zhang's Cor 2 and Cor 4 as explicit hypotheses.** The 14 sum cases are generated as Lean proofs.
+- **Zhang's Cor 2 was then proved formally from scratch** (`top_band` invariant), so AX-IC-0004 now depends only on Cor 4.
+- Audit: standard axioms only; no sorry or native_decide.
+- The hypotheses, exactly as formalized, were checked numerically on all even n ≤ 2·10⁹: 0 violations.
+
+**Computation**
+- Memory-reduced engine. Exact ‖·‖₂ table to 2·10⁹ (124 s, 1 GB).
+- First deficits: 6^r at r = 16, 10^r at r = 10. Nothing earlier within range.
+- A heuristic upper-bound search (factor plus small additive steps) found certified bounds ‖6^48‖₂ ≤ 139 and ‖10^30‖₂ ≤ 114. Hence λ₆ ≤ 139/48 and λ₁₀ ≤ 19/5 (also in Lean).
+
+**Novelty**
+- OpenAlex and Semantic Scholar show 0 citations of Zhang.
+- arXiv, zbMATH, OEIS and GitHub show no prior result.
+- **Prior art for the mechanism** (‖5^6‖ = 29) is acknowledged.
+- Campbell 2024 uses the same notation for a different function.
+- New integer-complexity literature: Konyagin–Oganesyan 2026.
+
+**Paper and outreach**
+- Manuscript drafted at `papers/2complexity/main.tex`. Not compiled: no LaTeX.
+- Letters to Zhang and Altman drafted. **Not sent.**
+- `DISCOVERY_REPORT.md` created.
+
+**Errors caught by self-checking**
+- Manuscript weights wt(13118) and wt(39362) were wrong, and the claim "equality for all s" was overstated (it holds only for s ≥ r).
+- In the novelty report, the first difference from A056792 was misstated.
+- One run went over the memory budget.
+
+All were corrected before commit.

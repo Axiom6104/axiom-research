@@ -1,0 +1,388 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nt}[1]{\lVert #1\rVert_2}
+\newcommand{\wt}{\operatorname{w}}
+\newcommand{\lev}{\operatorname{lev}}
+
+\title[2-complexity of powers of six and ten]{On the 2-Complexity of Powers of Six and Ten:\\
+Counterexamples to Zhang's Conjecture and Extensions of Known Bounds}
+
+\author{[Author list to be determined by the supervising researcher]}
+\thanks{DRAFT of \today. Prepared with substantial AI assistance; see the disclosure in Section~\ref{sec:ai}.
+Not yet independently reviewed.}
+
+\begin{document}
+
+\begin{abstract}
+For a multiple $n$ of $2$, the $2$-complexity $\nt{n}$ is the least number of copies of $2$
+needed to write $n$ using only addition, multiplication and parentheses. Zhang (2024)
+proved $\nt{2^m6^r}=m+3r$ for $r\le 7$ and $\nt{2^m10^r}=m+4r$ for $r\le 4$, gave bounds
+differing by one for $6^r$, $r\in\{8,9\}$, and for $10^5$, and conjectured
+$\nt{2^m6^r}=m+3r$ and $\nt{2^m10^r}=m+4r$ for all $m\ge 0$, $r\ge 1$.
+We prove the equalities for $r\le 9$ and $r\le 5$ respectively, settling the three open cases,
+by an induction over the multiplicative structure combined with Zhang's classification of
+numbers of small $2$-complexity. We also show that the conjecture is false: explicit
+expressions give $\nt{6^{16}}\le 47$ and $\nt{10^{10}}\le 39$, so the conjectured formulas fail
+for every $r\ge 16$ and every $r\ge 10$ respectively. Further certificates give
+$\lim_{r\to\infty}\nt{6^r}/r\le 139/48<2.896$ and $\lim_{r\to\infty}\nt{10^r}/r\le 19/5$.
+The counterexamples and asymptotic bounds are formally verified in Lean~4 with Mathlib;
+the extension is formally verified assuming one published result of Zhang (his Corollary~4),
+another of his results used in the proof (Corollary~2) having been re-proved formally.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The \emph{integer complexity} $\lVert n\rVert$ of a positive integer $n$ is the least number of
+$1$'s needed to write $n$ using $+$, $\times$ and parentheses. It was introduced implicitly by
+Mahler and Popken~\cite{MP53} and popularized by Guy~\cite{Guy86}; see
+Altman--Zelinsky~\cite{AZ12}, Altman~\cite{Alt18} and the references there. A classical open
+problem asks whether $\lVert 2^a3^b\rVert=2a+3b$ whenever $a+b\ge 1$.
+
+Zhang~\cite{Zha24} introduced, for an integer $\ell\ge 2$, the \emph{$\ell$-complexity}
+$\lVert n\rVert_\ell$ of a positive multiple $n$ of $\ell$: the least number of copies of $\ell$
+needed to write $n$ using $+$, $\times$ and parentheses. (Campbell~\cite{Cam24} independently
+used the same notation $\lVert n\rVert_2$ for a \emph{different} function, in which both $1$
+and $2$ may be used; we do not consider that function here.) For $\ell=2$ Zhang classified the
+even $n$ whose $2$-complexity is within $2$ of the trivial lower bound $\log_2 n$, and used
+this to prove:
+
+\begin{theorem}[Zhang {\cite[Thm.~2]{Zha24}}]\label{thm:zhang2}
+For all $m\ge 0$:
+\begin{enumerate}
+\item $\nt{2^m6^r}=m+3r$ for $1\le r\le 7$, and $m+3r-1\le \nt{2^m6^r}\le m+3r$ for $r\in\{8,9\}$;
+\item $\nt{2^m10^r}=m+4r$ for $1\le r\le 4$, and $m+19\le \nt{2^m10^5}\le m+20$.
+\end{enumerate}
+\end{theorem}
+
+\begin{conjecture}[Zhang {\cite[Conj.~2]{Zha24}}]\label{conj:zhang}
+For all $m\ge 0$ and $r\ge 1$: $\nt{2^m6^r}=m+3r$ and $\nt{2^m10^r}=m+4r$.
+\end{conjecture}
+
+Zhang cautioned that the conjecture ``may well be entirely wrong for large $r$''.
+Our results are as follows.
+
+\begin{theorem}\label{thm:A}
+For all $m\ge 0$: $\nt{2^m6^r}=m+3r$ for $1\le r\le 9$, and $\nt{2^m10^r}=m+4r$ for $1\le r\le 5$.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+$\nt{6^{16}}\le 47$ and $\nt{10^{10}}\le 39$. Consequently, for all $m\ge 0$,
+\[
+\nt{2^m6^r}\le m+3r-1\ \ (r\ge 16),\qquad \nt{2^m10^r}\le m+4r-1\ \ (r\ge 10),
+\]
+so both parts of Conjecture~\ref{conj:zhang} fail for all sufficiently large $r$. Moreover the
+limits $\lim_r \nt{6^r}/r$ and $\lim_r\nt{10^r}/r$ exist and satisfy
+\[
+\log_2 6\le \lim_{r\to\infty}\frac{\nt{6^r}}{r}\le \frac{139}{48}<2.8959,\qquad
+\log_2 10\le \lim_{r\to\infty}\frac{\nt{10^r}}{r}\le \frac{19}{5}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:A} determines the three values left open in Theorem~\ref{thm:zhang2}, and
+together with Theorem~\ref{thm:B} it confines the first failure of each part of the conjecture:
+the least $r$ for which $\nt{2^m6^r}<m+3r$ for some $m$ lies in $[10,16]$, and for $10^r$ in
+$[6,10]$ (Section~\ref{sec:open}).
+
+\emph{The mechanism} behind Theorem~\ref{thm:B} is the familiar one from integer complexity,
+where $\lVert 5^6\rVert=29<6\lVert 5\rVert$ because $5^6-1$ has many small factors (see e.g.\
+Zelinsky's review of~\cite{Zha24} and~\cite{Zel22}): we write $2\cdot 3^{16}=2+2(3^{16}-1)$ and
+exploit $3^{16}-1=(3-1)(3+1)(3^2+1)(3^4+1)(3^8+1)$. The point of this note is that this
+mechanism refutes Zhang's conjecture, while a short inductive argument confirms it up to the
+first exponents where the needed classification of low-complexity numbers runs out.
+
+\section{Preliminaries}
+
+Throughout, $n,x,y$ denote positive even integers. An \emph{expression} is a finite binary
+tree whose leaves are $2$ and whose internal nodes are $+$ or $\times$; $\operatorname{val}(e)$
+is its value and $|e|$ its number of leaves. Every value is even and at least $2$. Thus
+$\nt{n}=\min\{|e|:\operatorname{val}(e)=n\}$, and by the usual argument (an optimal expression
+for $n\ne 2$ has a root $+$ or $\times$ whose two subtrees are optimal for their values)
+\begin{equation}\label{eq:rec}
+\nt{n}=\min\Bigl(\min_{\substack{x+y=n}}\bigl(\nt{x}+\nt{y}\bigr),\ \min_{xy=n}\bigl(\nt{x}+\nt{y}\bigr)\Bigr)\qquad(n\ne 2),
+\end{equation}
+over even $x,y\ge 2$; moreover the minimum is attained by the root split of any optimal
+expression. We write $M(n)=\lceil\log_2 n\rceil-1$, so $2^{M(n)}<n\le 2^{M(n)+1}$, and
+$\wt(n)$ for the number of $1$'s in the binary expansion of $n$.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(F1)] $n\le 2^{\nt{n}}$; hence $\nt{n}\ge M(n)+1$.
+\item[(F2)] $\nt{2^a}=a$ for $a\ge 1$.
+\item[(F3)] $\nt{xy}\le\nt{x}+\nt{y}$ and $\nt{x+y}\le \nt{x}+\nt{y}$; in particular $\nt{2x}\le \nt{x}+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(F1): by induction on expressions, $\operatorname{val}(e)\le 2^{|e|}$, since $u+v\le uv$ for $u,v\ge 2$.
+(F2): (F1) gives $\ge$, and $2\cdot 2\cdots 2$ gives $\le$. (F3): combine optimal expressions.
+\end{proof}
+
+We use two consequences of Zhang's classification~\cite[Thm.~1, Cor.~2, Cor.~4]{Zha24}.
+
+\begin{theorem}[Zhang]\label{thm:zhangcor}
+Let $n$ be even.
+\begin{enumerate}
+\item (Cor.~2) If $\wt(n)\ge 3$, then $\nt{n}\ge \log_2 n+1$, i.e.\ $2n\le 2^{\nt{n}}$.
+\item (Cor.~4) If $\wt(n)\ge 5$, then $\nt{n}\ge \log_2 n+2$, i.e.\ $4n\le 2^{\nt{n}}$.
+\end{enumerate}
+\end{theorem}
+
+In the terminology of levels, $\lev(n):=\nt{n}-M(n)\ge 1$, and Theorem~\ref{thm:zhangcor}
+says that $\lev(n)=1$ forces $\wt(n)\le 2$ and $\lev(n)\le 2$ forces $\wt(n)\le 4$.
+
+\begin{lemma}\label{lem:weight}
+If $x+2^j=2^sq$ with $j\le s$ and $q\ge 1$, then $\wt(x)\ge\wt(q-1)$.
+\end{lemma}
+\begin{proof}
+With $t=s-j$ we have $x=2^j\bigl(2^t(q-1)+(2^t-1)\bigr)$, and $0\le 2^t-1<2^t$, so the binary
+digits of $2^t(q-1)$ and of $2^t-1$ do not overlap: $\wt(x)=\wt(q-1)+t\ge\wt(q-1)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}
+
+For an odd prime $p$ put $c_p=\nt{2p}-1$; thus $c_3=2$ ($6=2+2\cdot 2$) and $c_5=3$
+($10=2+2(2+2)$), the lower bounds following from (F1). Consider the statement
+\[
+L_p(r):\qquad \nt{2^sp^r}\ \ge\ s+c_pr\quad\text{for every } s\ge 1 .
+\]
+
+\begin{proposition}\label{prop:L}
+$L_3(r)$ holds for $1\le r\le 9$ and $L_5(r)$ holds for $1\le r\le 5$.
+\end{proposition}
+
+Theorem~\ref{thm:A} follows: since $2^m6^r=2^{m+r}3^r$, $L_3(r)$ with $s=m+r$ gives
+$\nt{2^m6^r}\ge m+3r$, and (F2), (F3) give $\nt{2^m6^r}\le m+r\nt{6}=m+3r$; similarly for $10$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:L}]
+Write $c=c_p$ and $q=p^r$. We argue by induction on $r$; fix $r$ and assume $L_p(i)$ for
+$1\le i<r$. Suppose $L_p(r)$ fails and let $s\ge 1$ be minimal with $\nt{n}\le s+cr-1$, where
+$n=2^sq$. Take the root split of an optimal expression for $n$, as in~\eqref{eq:rec}.
+
+\smallskip\noindent\emph{Product case}, $n=xy$, $\nt{n}=\nt{x}+\nt{y}$. As $p$ is prime and $x,y$
+are even, $x=2^ap^i$, $y=2^bp^{r-i}$ with $a,b\ge 1$, $a+b=s$, $0\le i\le r$. If $1\le i\le r-1$
+the induction hypothesis gives $\nt{n}\ge (a+ci)+(b+c(r-i))=s+cr$, a contradiction. If $i=0$
+then $\nt{x}=a$ by (F2) and $\nt{2^bq}=\nt{n}-a\le b+cr-1$ with $1\le b<s$, contradicting the
+minimality of $s$; the case $i=r$ is symmetric.
+
+\smallskip\noindent\emph{Sum case}, $n=x+y$, $y\le x$, $\nt{n}=\nt{x}+\nt{y}$. By (F1),
+$xy\le 2^{\nt{x}+\nt{y}}\le 2^{s+cr-1}$, and $x\ge n/2=2^{s-1}q$, hence
+\begin{equation}\label{eq:ybound}
+y\,q\le 2^{cr}.
+\end{equation}
+Let $K=\lfloor\log_2 q\rfloor$. In every case below $2(q-2^K)>y$, whence
+$2^{s+K}<2^sq-y=x$ for all $s\ge 1$, i.e.\ $M(x)\ge s+K$. Therefore
+\[
+\nt{x}\le s+cr-1-\nt{y}\le s+K+\Lambda(y),\qquad \Lambda(y):=cr-1-\lceil\log_2 y\rceil-K,
+\]
+using $\nt{y}\ge\lceil\log_2 y\rceil$ from (F1). If $\Lambda(y)\le 0$ then $\nt{x}\le s+K<\log_2x$,
+contradicting (F1). If $\Lambda(y)=1$ then $2x>2^{s+K+1}\ge 2^{\nt{x}}$, so by
+Theorem~\ref{thm:zhangcor}(1) $\wt(x)\le 2$; if $\Lambda(y)=2$ then similarly
+$\wt(x)\le 4$ by Theorem~\ref{thm:zhangcor}(2). It remains to check that these weight bounds
+fail. In all cases with $\Lambda(y)\ge 1$ we have $y=2^j$ with $j\in\{1,2\}$; for $s\ge j$
+Lemma~\ref{lem:weight} gives $\wt(x)\ge\wt(q-1)$, and the single remaining case $s=1$, $y=4$ is
+checked directly. The complete list of cases is in Table~\ref{tab:cases}; all are closed.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$p$ & $r$ & $\lfloor 2^{cr}/p^r\rfloor$ & even $y$ allowed by~\eqref{eq:ybound}:\ $\Lambda(y)$ \ [weight needed / weight available]\\
+\midrule
+3 & 1, 2 & 1 & none\\
+3 & 3, 4 & 2, 3 & $y=2$: $0$\\
+3 & 5 & 4 & $2$: $1$ [$\ge3$ / $\wt(242)=5$];\ $4$: $0$\\
+3 & 6 & 5 & $2$: $1$ [$\ge3$ / $\wt(728)=5$];\ $4$: $0$\\
+3 & 7 & 7 & $2$: $1$ [$\ge3$ / $\wt(2186)=4$];\ $4$: $0$;\ $6$: $-1$\\
+3 & 8 & 9 & $2$: $2$ [$\ge5$ / $\wt(6560)=5$];\ $4$: $1$ [$\ge 3$ / $\wt(6560)=5$; $s=1$: $\wt(13118)=9$];\ $6,8$: $0$\\
+3 & 9 & 13 & $2$: $2$ [$\ge5$ / $\wt(19682)=7$];\ $4$: $1$ [$\ge3$];\ $6,8$: $0$;\ $10,12$: $-1$\\
+5 & 1 & 1 & none\\
+5 & 2 & 2 & $y=2$: $0$\\
+5 & 3 & 4 & $2$: $1$ [$\ge3$ / $\wt(124)=5$];\ $4$: $0$\\
+5 & 4 & 6 & $2$: $1$ [$\ge3$ / $\wt(624)=4$];\ $4$: $0$;\ $6$: $-1$\\
+5 & 5 & 10 & $2$: $2$ [$\ge5$ / $\wt(3124)=5$];\ $4$: $1$ [$\ge3$];\ $6,8$: $0$;\ $10$: $-1$\\
+\bottomrule
+\end{tabular}
+\caption{The sum cases in the proof of Proposition~\ref{prop:L}. Here $c=2$ for $p=3$ and $c=3$
+for $p=5$, and $\wt(q-1)$ is listed as ``weight available''. For $y=4$, $s=1$ the number
+$x=2q-4$ is checked directly ($\wt(13118)=9$, $\wt(39362)=7$ for $p=3$, $r=8,9$;
+$\wt(6246)=6$ for $p=5$, $r=5$).}
+\label{tab:cases}
+\end{table}
+
+\begin{remark}
+The method stops exactly where it should: for $p=3$, $r=10$ (and $p=5$, $r=6$) the case $y=2$ has
+$\Lambda=3$, requiring a classification of level-$3$ numbers, which is not available. Moreover
+$L_3(16)$ and $L_5(10)$ are \emph{false} (Theorem~\ref{thm:B} and the computations in
+Section~\ref{sec:comp}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}}
+
+\begin{proposition}\label{prop:cert}
+$\nt{2\cdot 3^{16}}\le 32$ and $\nt{2^4\cdot 5^{10}}\le 33$, as witnessed by
+\begin{align*}
+2\cdot 3^{16}&=2+2^5\cdot\bigl(2+2^3(2+2^3)\bigr)\cdot\bigl(2+2^2(2+2^2(2+2^{11}))\bigr),\\
+2^4\cdot5^{10}&=2^3\cdot\Bigl(2+2\cdot(2+2^2)\cdot\bigl(2+2^3(2+2^7)\bigr)\cdot\bigl(2+2(2+2^2)(2+2^7)\bigr)\Bigr),
+\end{align*}
+where $2^k$ abbreviates the product of $k$ copies of $2$.
+\end{proposition}
+\begin{proof}
+In the first expression, $2+2^3(2+2^3)=82=3^4+1$ and
+$2+2^2(2+2^2(2+2^{11}))=32810=(3^2+1)(3^8+1)/2$, so the right side equals
+$2+2^5\cdot 82\cdot 32810=2+2(3^{16}-1)$, using
+$3^{16}-1=(3-1)(3+1)(3^2+1)(3^4+1)(3^8+1)$. The numbers of $2$'s are $1+5+8+18=32$.
+In the second, $(2+2^2)=6$, $2+2^3(2+2^7)=1042$ and $2+2(2+2^2)(2+2^7)=1562$, and
+$2+2\cdot6\cdot1042\cdot1562=2+2(5^{10}-1)=2\cdot5^{10}$; the count is $3+1+1+3+12+13=33$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By (F3), $\nt{6^{16}}=\nt{2^{15}\cdot 2\cdot3^{16}}\le 15+32=47$ and
+$\nt{10^{10}}=\nt{2^6\cdot2^4\cdot5^{10}}\le 6+33=39$. For $r\ge 16$, (F3) gives
+$\nt{2^m6^r}\le m+\nt{6^{16}}+(r-16)\nt{6}\le m+47+3(r-16)=m+3r-1$; similarly for $10$.
+The sequence $a_r=\nt{6^r}$ is subadditive by (F3), so $\lim a_r/r=\inf a_r/r$ exists (Fekete)
+and is at least $\log_26$ by (F1). By Proposition~\ref{prop:cert2} and (F3),
+$\nt{6^{48}}\le 47+92=139$, so the limit is at most $139/48$. Likewise
+$\nt{10^{30}}\le 29+85=114$ gives $\lim\nt{10^r}/r\le 114/30=19/5$.
+\end{proof}
+
+\begin{proposition}\label{prop:cert2}
+$\nt{2\cdot3^{48}}\le 92$ and $\nt{2\cdot5^{30}}\le 85$, as witnessed by the expressions
+\begin{align*}
+2\cdot3^{48}={}&2^{3}\cdot (2 + 2^{8}\cdot (2 + 2^{2}))\cdot (2 + 2^{6}\cdot (2 + 2^{2}))\cdot (2 + (2 + 2^{3})\cdot (2 + 2^{11}\cdot (2 + 2^{3})\cdot (2 + 2^{8})))\\
+&\cdot (2 + 2\cdot (2 + 2^{8})\cdot (2 + 2^{3}\cdot (2 + 2^{2}\cdot (2 + 2^{3}\cdot (2 + 2^{2}))\cdot (2 + 2^{7}\cdot (2 + 2^{2}))))) + 2,\\
+2\cdot5^{30}={}&2^{2}\cdot \bigl((2 + 2^{5}\cdot (2 + 2^{2}\cdot (2 + 2^{3})))\cdot (2 + 2^{4})\cdot (2 + 2^{8}\cdot (2 + 2^{7}\cdot (2 + 2\cdot (2 + 2^{3})))) + 2\bigr)\\
+&\cdot \bigl(2^{4}\cdot (2 + 2^{5}\cdot (2 + 2^{16}\cdot (2 + 2\cdot (2 + 2^{2})\cdot (2 + 2^{6})))) + 2\bigr) + 2,
+\end{align*}
+which contain $92$ and $85$ copies of $2$ respectively (counting $2^k$ as $k$ copies).
+\end{proposition}
+\begin{proof}
+Direct evaluation (by hand or with any arbitrary-precision calculator); both identities are
+also checked by the Lean kernel (Section~\ref{sec:lean}). These expressions were found by the
+heuristic search of Section~\ref{sec:comp}; they follow the same pattern
+$2q=2+2(q-1)$ applied recursively to cyclotomic factors.
+\end{proof}
+
+\section{Computations}\label{sec:comp}
+
+We computed $\nt{n}$ exactly for all even $n\le 2\cdot10^9$ by the recurrence~\eqref{eq:rec},
+pruning additive splits with the exact bound $\nt{t}\ge\lceil\log_2 t\rceil$ from (F1).
+The implementation (C++, with an independent Python reference) was validated against
+enumeration of all expressions for small $n$ and reproduces Zhang's classification
+\cite[Thm.~1]{Zha24} exactly for every even $n\le 2^{17}$. We record:
+\begin{itemize}
+\item For every $2^s3^r\le 2\cdot10^9$ with $r\le 15$: $\nt{2^s3^r}\ge s+2r$, with equality
+whenever $s\ge r$ (the case $2^m6^r$). This covers $m\le 5$ for $r=10$, $m\le 2$ for $r=11$,
+and no $m$ for $r\ge 12$. The first deficits $\min_s(\nt{2^s3^r}-s)<2r$ occur at
+$r=16,17,18$, each by exactly one.
+\item For every $2^s5^r\le 2\cdot10^9$ with $r\le 9$: $\nt{2^s5^r}\ge s+3r$, with equality
+whenever $s\ge r$; the first deficits occur at $r=10,11,12$, each by exactly one.
+\item For comparison, $L_7$ fails already at $r=2$ ($\nt{98}=8$), the $2$-complexity analogue of
+$\lVert 5^6\rVert<6\lVert 5\rVert$.
+\item A heuristic search for upper bounds on larger numbers (factorizations into even
+factors and additive steps $n=y+(n-y)$ with small $y$, starting from the exact table) found
+the expressions of Proposition~\ref{prop:cert2}, and e.g.\ $\nt{2\cdot3^{40}}\le 77<81$ and
+$\nt{2\cdot5^{20}}\le 59<61$; the deficit relative to the conjectured value grows with $r$.
+\end{itemize}
+These computations play no role in the proofs of Theorems~\ref{thm:A} and~\ref{thm:B}, except
+that they \emph{found} the certificates, which are then checked independently.
+
+\section{Formal verification}\label{sec:lean}
+
+All results were formalized in Lean~4 (v4.36.0) with Mathlib (tag v4.36.0) \cite{Lean4,mathlib}.
+Expressions are an inductive type; $\nt{n}$ is defined as the infimum of $|e|$ over
+expressions $e$ with value $n$, with no reference to~\eqref{eq:rec}.
+\begin{itemize}
+\item Theorem~\ref{thm:B} is verified \emph{unconditionally}: the two expressions of
+Proposition~\ref{prop:cert} are checked by the kernel (\texttt{decide}), and the formal
+statements include
+$\neg\,\forall m\,r,\ 1\le r\to \texttt{C2}(2^m6^r)=m+3r$ (and its analogue for $10$),
+the bounds for all $r\ge16$ (resp.\ $r\ge 10$) and all $m$, and
+$\nt{6^{16k}}\le 47k$, $\nt{10^{10k}}\le 39k$.
+\item Theorem~\ref{thm:zhangcor}(1) (Zhang's Corollary~2) is re-proved formally, from scratch:
+an expression with $k$ copies of $2$ and value $v>2^{k-1}$ has $v=2^k$ or
+$v=2^{k-1}+2^c$ ($1\le c\le k-2$), by structural induction.
+\item Theorem~\ref{thm:A} is verified \emph{conditionally} on Theorem~\ref{thm:zhangcor}(2)
+(Zhang's Corollary~4), stated as an explicit hypothesis (not an axiom); the induction, the
+factorization step, the bound~\eqref{eq:ybound}, Lemma~\ref{lem:weight} and all cases of
+Table~\ref{tab:cases} are machine-checked. Formalizing Corollary~4 (which rests on Zhang's
+classification of level-$2$ numbers) is the remaining step to an unconditional formal proof.
+\item Proposition~\ref{prop:cert2} and the bounds $\nt{6^{48k}}\le 139k$,
+$\nt{10^{30k}}\le 114k$ are verified unconditionally.
+\item The axioms used are only Lean's standard \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}; no \texttt{sorry} or native code evaluation is used.
+\end{itemize}
+As a sanity check on the hypotheses, both parts of Theorem~\ref{thm:zhangcor}, exactly as
+formalized, hold for every even $n\le 2\cdot10^9$ (about $10^9$ instances each).
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}
+What is the least $r$ for which $\nt{2^m6^r}<m+3r$ for some $m$? It lies in $[10,16]$.
+Likewise for $10^r$, where it lies in $[6,10]$.
+\end{question}
+
+\begin{question}
+Determine $\lim_r\nt{6^r}/r\in[\log_26,\,139/48]$ and $\lim_r\nt{10^r}/r\in[\log_210,\,19/5]$
+(numerically $[2.585, 2.896]$ and $[3.322, 3.8]$). Is either limit equal to its lower bound?
+\end{question}
+
+\begin{question}
+Classify the even $n$ with $\nt{n}=M(n)+3$ (``level~3''). Such a classification would extend
+Theorem~\ref{thm:A}. Numerically, level~$3$ contains numbers whose odd parts have binary weight
+up to $8$, while $\wt(3^{10}-1)=8$, so a classification by binary weight alone does not suffice.
+\end{question}
+
+\section{Reproducibility}
+The complete source (C++/Python computations, the certificate checker, and the Lean
+development) is available from the authors\footnote{Repository URL to be added upon approval.}.
+The certificates of Proposition~\ref{prop:cert} can be checked by hand or with any
+arbitrary-precision calculator.
+
+\section{Disclosure of AI assistance}\label{sec:ai}
+This work was carried out with substantial assistance from an AI system (Anthropic's Claude,
+operating as a research agent under human supervision): literature search, the computations,
+discovery of the counterexamples, the proofs, the Lean formalization, and the drafting of this
+manuscript. All mathematical claims have been checked by computation and, as described in
+Section~\ref{sec:lean}, by formal verification; the human authors take responsibility for the
+content. [To be completed by the supervising researcher before submission.]
+
+\begin{thebibliography}{99}
+\bibitem{AZ12} H.~Altman and J.~Zelinsky, Numbers with integer complexity close to the lower
+bound, \emph{Integers} \textbf{12} (2012), no.~6, 1093--1125. arXiv:1207.4841.
+\bibitem{Alt18} H.~Altman, Integer complexity: algorithms and computational results,
+\emph{Integers} \textbf{18} (2018), A45. arXiv:1606.03635.
+\bibitem{Cam24} J.~M.~Campbell, A binary version of the Mahler--Popken complexity function,
+\emph{Integers} \textbf{24} (2024), A94. arXiv:2403.20073.
+\bibitem{Guy86} R.~K.~Guy, Some suspiciously simple sequences, \emph{Amer. Math. Monthly}
+\textbf{93} (1986).
+\bibitem{MP53} K.~Mahler and J.~Popken, On a maximum problem in arithmetic,
+\emph{Nieuw Arch. Wiskd. (3)} \textbf{1} (1953), 1--15.
+\bibitem{Zel22} J.~Zelinsky, Upper bounds on integer complexity, arXiv:2211.02995 (2022).
+\bibitem{Zha24} P.~Zhang, The 2-complexity of even positive integers, \emph{Integers}
+\textbf{24} (2024), A109. arXiv:2411.19364.
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, LNCS 12699, Springer, 2021.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. CPP 2020},
+ACM, 2020.
+\end{thebibliography}
+
+\end{document}

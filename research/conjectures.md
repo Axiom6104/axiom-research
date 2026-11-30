@@ -49,7 +49,8 @@ reduction shows that the finite check suffices.
 - **Proof:** `proofs/informal/AX-IC-0004_0005_two_complexity.md` §2. Every finite case is machine-checked (`verification/check_ax_ic_0004.py`).
 - **Dependencies:** Zhang Thm 1 (level ≤ 2 ⇒ binary weight ≤ 4; level 1 ⇒ weight ≤ 2), and the elementary facts F1–F3, F5.
 - **Falsification:** the exact table to 2·10⁸ shows no violation in range. L₃(16) and L₅(10), L₅(11) fail numerically, just outside the proved range, so the theorem's boundary is real.
-- **Status:** **Informally proved, pending review.** Self-reviewed only; not formalized.
+- **Status:** **Formally verified, conditional on Zhang's Corollary 4** (Lean: `C2_two_pow_mul_six_pow_cor4`, `C2_two_pow_mul_ten_pow_cor4`). Zhang's Cor 2 was formally re-proved (`zhangCor2_holds`). Awaiting expert review.
+  - The Cor 4 hypothesis was checked numerically for every even n ≤ 2·10⁹, with 0 violations.
 - **Novelty:** not found in the sources reviewed (Zhang v1; atlas-lean wanted statements and PR #13699; trureturing #19862; web search).
 - **Next action:**
   - Lean formalization, with Zhang Thm 1 as an explicit hypothesis.
@@ -67,13 +68,23 @@ reduction shows that the finite check suffices.
 
   They are verified by the self-contained `verification/verify_certificates.py`.
 - **Mechanism:** 2·3^16 = 2 + 2(3^16 − 1), using the cyclotomic factorization of 3^16 − 1.
-- **Status:** **Disproved** (rigorous: explicit certificate plus submultiplicativity). Self-reviewed only.
+- **Status:** **Disproved, and formally verified** in Lean, unconditionally (`zhang_conj2_six_false`, `zhang_conj2_ten_false`).
+- **Asymptotics:** lim ‖6^r‖₂/r ≤ 139/48 and lim ‖10^r‖₂/r ≤ 19/5 (`AxiomIC/Two/Asymptotic.lean`).
 - **Novelty:** as for AX-IC-0004.
 
 ## AX-IC-0006: the remaining gap in Conjecture 2
 - **Question:** does ‖2^m 6^r‖₂ = m + 3r hold for all m when 10 ≤ r ≤ 15? Does ‖2^m 10^r‖₂ = m + 4r hold for all m when 6 ≤ r ≤ 9? What is the least r at which each fails?
-- **Evidence:** no saving appears in the exact table (2^s p^r ≤ 2·10⁸), but s is small there.
+- **Evidence:** exact table to 2·10⁹ shows no deficit for 6^r with r ≤ 15, or 10^r with r ≤ 9. Coverage is m ≤ 5 for r = 10 and m ≤ 2 for r = 11, and nothing for r ≥ 12 (6^r).
+  - The heuristic search found no saving below r = 16 either: for 2·3^19 it gives exactly the conjectured value 39.
 - **Obstacles:**
   - Lower bounds need a level-3 classification. Level 3 contains odd parts of binary weight up to 8, and w(3^10 − 1) = 8, so a weight criterion alone fails.
   - Upper bounds need a better construction, for example a structured search over the 2 + 2(p^r − 1) pattern for larger s.
 - **Status:** Proposed (open question).
+
+## AX-IC-0007: asymptotic constants of 2-complexity along powers
+- **Question:** what are λ₆ := lim ‖6^r‖₂/r and λ₁₀ := lim ‖10^r‖₂/r? Is λ₆ = log₂ 6?
+- **Known:**
+  - log₂ 6 ≤ λ₆ ≤ 139/48 ≈ 2.8958;
+  - log₂ 10 ≤ λ₁₀ ≤ 19/5 (proved; certificates in Lean).
+- **Evidence:** the heuristic search shows deficits growing with r (2·3^40: −4; 2·3^64: −6 with a limited search budget).
+- **Status:** Proposed (open question). No conjecture about the exact value yet.

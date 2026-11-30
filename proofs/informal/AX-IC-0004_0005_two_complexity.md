@@ -2,7 +2,11 @@
 
 **Date:** 2026-11-30.
 
-**Status:**
+**Status (updated 2026-11-30, session 3):**
+- **Lean:** AX-IC-0004 is formally verified *conditional only on Zhang's Cor 4*; Cor 2 was re-proved formally. AX-IC-0005 is formally verified unconditionally. The asymptotic bounds were improved to 139/48 and 19/5. See `proofs/lean/README.md`.
+- The manuscript version is `papers/2complexity/main.tex`.
+
+**Original status (session 2):**
 - **AX-IC-0004** (lower bounds): informally proved, pending review. The proof depends on Zhang's Theorem 1 (a published result). Every finite case is machine-checked by `verification/check_ax_ic_0004.py`. **Self-reviewed only.**
 - **AX-IC-0005** (disproof): **rigorous by explicit certificate.** The expressions are checked by `verification/verify_certificates.py`, which imports nothing from this repository. Self-reviewed only.
 

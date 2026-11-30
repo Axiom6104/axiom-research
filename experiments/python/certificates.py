@@ -31,12 +31,18 @@ def reconstruct(f, n):
             if s % a == 0 and int(f[a - 1]) + int(f[s // a - 1]) == k:
                 return f"({reconstruct(f, 2 * a)})*({reconstruct(f, 2 * (s // a))})"
             a += 1
-    # sum: n = 2a + 2(t-a)
-    a = np.arange(1, t // 2 + 1)
-    ok = np.flatnonzero(f[a - 1].astype(np.int32) + f[t - a - 1].astype(np.int32) == k)
-    assert ok.size, f"no split found for n={n}"
-    a0 = int(a[ok[0]])
-    return f"{reconstruct(f, 2 * a0)}+{reconstruct(f, 2 * (t - a0))}"
+    # sum: n = 2a + 2(t-a); search a in increasing chunks (bounded memory)
+    CH = 1 << 20
+    lo = 1
+    while lo <= t // 2:
+        hi = min(t // 2, lo + CH - 1)
+        a = np.arange(lo, hi + 1)
+        ok = np.flatnonzero(f[a - 1].astype(np.int32) + f[t - a - 1].astype(np.int32) == k)
+        if ok.size:
+            a0 = int(a[ok[0]])
+            return f"{reconstruct(f, 2 * a0)}+{reconstruct(f, 2 * (t - a0))}"
+        lo = hi + 1
+    raise AssertionError(f"no split found for n={n}")
 
 
 def evaluate(expr):
