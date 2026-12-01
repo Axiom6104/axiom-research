@@ -21,3 +21,8 @@ Record each failure with the precise obstacle, so that it is not repeated.
 - **The induction does not go further.** It stops at L₃(10) and L₅(6), where the sum case y = 2 needs a level-3 classification. The statement itself *fails* at L₃(16) and L₅(10) (see AX-IC-0005).
 - **It does not extend to p = 7.** L₇(2) is already false: ‖98‖₂ = 8 < 1 + 2·4. This is the 2-complexity analogue of ‖5⁶‖ < 6‖5‖ in integer complexity.
 - **Binary weight alone cannot characterize level 3.** Odd parts at level ≤ 3 have weights up to 8 (`level_explore.py`), while w(3^10 − 1) = 8.
+
+## FA-5: an untested "reproduction" script (2026-11-30, session 4)
+- **What happened:** `experiments/python/ub_experiments.py` was committed in session 3 as the script that reproduces the heuristic-search run. It had never been executed from the repository: the actual run used an ad-hoc scratch copy. Its repository-root computation (`parents[1]`) was wrong, so it failed on import. The same bug was in `ub_first_failure.py` (session 4).
+- **Fix:** `parents[2]`. Both scripts are re-run from the repository (see the RESEARCH_LOG).
+- **Lesson:** a reproduction script counts as verified only after it has been run from a clean checkout.

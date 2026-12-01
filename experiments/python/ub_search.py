@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import sympy
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments" / "python"))
 from certificates import reconstruct  # noqa: E402
 
