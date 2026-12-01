@@ -1,0 +1,37 @@
+/-
+Axiom Research — audit file for the 2-complexity results.
+Run:  lake env lean Audit.lean   and compare with audit.expected
+Every listed theorem must depend only on [propext, Classical.choice, Quot.sound].
+-/
+import AxiomIC
+open AxiomIC AxiomIC.Two
+
+-- Definitions (faithfulness: see AxiomIC/Two/Faithfulness.lean)
+#print AxiomIC.Two.val2
+#print AxiomIC.Two.C2
+#check @C2_two_eq
+#check @C2_isLeast_split
+
+-- Theorem A (AX-IC-0004), unconditional
+#check @C2_two_pow_mul_six_pow_eq
+#check @C2_two_pow_mul_ten_pow_eq
+#print axioms C2_two_pow_mul_six_pow_eq
+#print axioms C2_two_pow_mul_ten_pow_eq
+
+-- Theorem B (AX-IC-0005): Zhang's Conjecture 2 is false; bounds; limits
+#check @zhang_conj2_six_false
+#check @zhang_conj2_ten_false
+#check @C2_two_pow_mul_six_pow_le
+#check @C2_two_pow_mul_ten_pow_le
+#check @lim_six
+#check @lim_ten
+#print axioms zhang_conj2_six_false
+#print axioms zhang_conj2_ten_false
+#print axioms C2_two_pow_mul_six_pow_le
+#print axioms C2_two_pow_mul_ten_pow_le
+#print axioms lim_six
+#print axioms lim_ten
+
+-- Zhang's Corollary 2 (re-proved), literal statement
+#check @zhang_cor2_literal
+#print axioms zhang_cor2_literal

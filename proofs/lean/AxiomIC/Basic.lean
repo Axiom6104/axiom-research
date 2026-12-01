@@ -6,7 +6,14 @@ internal nodes are `+` or `×`.  `C n` is the least number of leaves of an
 expression with value `n` (for `n ≥ 1`; `C 0 = 0` is a junk value, since no
 expression has value 0).
 -/
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Push
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Lattice.Nat
 import Mathlib.Order.Bounds.Basic
 

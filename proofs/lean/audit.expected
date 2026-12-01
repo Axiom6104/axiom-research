@@ -1,0 +1,26 @@
+def AxiomIC.Two.val2 : Expr → ℕ :=
+fun x => Expr.brecOn x val2._f
+def AxiomIC.Two.C2 : ℕ → ℕ :=
+fun n => sInf {k | ∃ e, val2 e = n ∧ e.ones = k}
+C2_two_eq : C2 2 = 1
+@C2_isLeast_split : ∀ {n : ℕ},
+  2 ∣ n → 4 ≤ n → IsLeast {k | ∃ a b, 2 ∣ a ∧ 2 ∣ b ∧ 2 ≤ a ∧ 2 ≤ b ∧ (a + b = n ∨ a * b = n) ∧ k = C2 a + C2 b} (C2 n)
+C2_two_pow_mul_six_pow_eq : ∀ (m r : ℕ), 1 ≤ r → r ≤ 9 → C2 (2 ^ m * 6 ^ r) = m + 3 * r
+C2_two_pow_mul_ten_pow_eq : ∀ (m r : ℕ), 1 ≤ r → r ≤ 5 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
+'AxiomIC.Two.C2_two_pow_mul_six_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+zhang_conj2_six_false : ¬∀ (m r : ℕ), 1 ≤ r → C2 (2 ^ m * 6 ^ r) = m + 3 * r
+zhang_conj2_ten_false : ¬∀ (m r : ℕ), 1 ≤ r → C2 (2 ^ m * 10 ^ r) = m + 4 * r
+C2_two_pow_mul_six_pow_le : ∀ (m r : ℕ), 16 ≤ r → C2 (2 ^ m * 6 ^ r) ≤ m + 3 * r - 1
+C2_two_pow_mul_ten_pow_le : ∀ (m r : ℕ), 10 ≤ r → C2 (2 ^ m * 10 ^ r) ≤ m + 4 * r - 1
+lim_six : ∃ L, Filter.Tendsto (fun r => ↑(C2 (6 ^ r)) / ↑r) Filter.atTop (nhds L) ∧ Real.logb 2 6 ≤ L ∧ L ≤ 139 / 48
+lim_ten : ∃ L, Filter.Tendsto (fun r => ↑(C2 (10 ^ r)) / ↑r) Filter.atTop (nhds L) ∧ Real.logb 2 10 ≤ L ∧ L ≤ 19 / 5
+'AxiomIC.Two.zhang_conj2_six_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.zhang_conj2_ten_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_six_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_ten_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.lim_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.lim_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+zhang_cor2_literal : ∀ (n : ℕ),
+  2 ∣ n → 0 < n → (¬∃ a, n = 2 ^ a) → (¬∃ a b, n = 2 ^ a + 2 ^ b) → Real.logb 2 ↑n + 1 ≤ ↑(C2 n)
+'AxiomIC.Two.zhang_cor2_literal' depends on axioms: [propext, Classical.choice, Quot.sound]

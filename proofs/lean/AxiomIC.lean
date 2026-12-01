@@ -12,3 +12,5 @@ import AxiomIC.Two.LowerBoundTools
 import AxiomIC.Two.SpecificBounds
 import AxiomIC.Two.SumCasesU
 import AxiomIC.Two.Thm2ExtU
+import AxiomIC.Two.Faithfulness
+import AxiomIC.Two.Limits
