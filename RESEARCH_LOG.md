@@ -160,3 +160,9 @@ All were corrected before commit.
 **Manuscript:** Theorem 1.5 added (conditional on Cor 4), with its proof and remark. 7 pages; reviewed.
 - **Cor 4 shortcut (FA-7):** it does not work for all q (fractional-part obstruction). The extension stays conditional on the published Cor 4.
 - **Zhang Q3, positive answer for every ℓ > 1:** the elementary monotonicity argument is formalized as `AxiomIC.Ell.zhang_q3`. This also adds general ℓ-complexity `CL` and the consistency lemma `CL_two_eq_C2`.
+- **Zhang's Corollary 4 formally proved from scratch.**
+  - *Inductive invariant:* `band_invariant`. Expressions with 2^k < 4v are top-band or Zhang level-2 forms. The data showed the second-band values equal Zhang's forms exactly for k ≤ 21.
+  - *Hard product case:* (`Level2Hard.lean`) handled by gap-parameter case analysis with nlinarith.
+  - *Consequence:* the r ≤ 12 / r ≤ 7 extension is **unconditional**, and the first-failure brackets are [13, 16] and [8, 10].
+  - *Audit:* standard axioms only. The full build peaked at 1.74 GB RSS.
+- **Manuscript:** Theorem 1.5 is now unconditional. The abstract, Section 6 and the open questions were updated.

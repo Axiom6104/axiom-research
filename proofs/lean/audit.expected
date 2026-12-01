@@ -40,3 +40,17 @@ fun l => {n | l ∣ n ∧ 0 < n ∧ ∀ (m : ℕ), Ell.CL l (l ^ m * n) = m + El
 Ell.CL_two_eq_C2 : ∀ (n : ℕ), Ell.CL 2 n = C2 n
 'AxiomIC.Ell.zhang_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AxiomIC.Ell.CL_two_eq_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AxiomIC.Two.Form2 : ℕ → ℕ → Prop :=
+fun m v =>
+  (∃ s, 1 ≤ s ∧ s ≤ m ∧ v = 2 ^ m + 2 ^ s) ∨
+    (∃ c g, 1 ≤ c ∧ 1 ≤ g ∧ c + g < m ∧ v = 2 ^ m + 2 ^ (c + g) + 2 ^ c) ∨
+      (∃ d α β, 2 ≤ d ∧ 1 ≤ α ∧ α < β ∧ m = d + α + β ∧ v = 2 ^ d * (2 ^ α + 1) * (2 ^ β + 1)) ∨
+        (∃ e g, 2 ≤ e ∧ m = e + 4 + g ∧ v = 2 ^ m + 2 ^ (e + 1 + g) + 2 ^ (e + 1) + 2 ^ e) ∨
+          ∃ h, m = h + 10 ∧ v = 135 * 2 ^ (h + 3)
+band_invariant : ∀ (e : Expr), 2 ^ e.ones < 4 * val2 e → Band e.ones (val2 e)
+zhangCor4_holds : ZhangCor4
+C2_two_pow_mul_six_pow_eq_r12 : ∀ (m r : ℕ), 1 ≤ r → r ≤ 12 → C2 (2 ^ m * 6 ^ r) = m + 3 * r
+C2_two_pow_mul_ten_pow_eq_r7 : ∀ (m r : ℕ), 1 ≤ r → r ≤ 7 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
+'AxiomIC.Two.zhangCor4_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_six_pow_eq_r12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq_r7' depends on axioms: [propext, Classical.choice, Quot.sound]

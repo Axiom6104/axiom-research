@@ -22,3 +22,7 @@ import AxiomIC.Two.Thm2ExtX
 import AxiomIC.Ell.Basic
 import AxiomIC.Ell.Question3
 import AxiomIC.Ell.Consistency
+import AxiomIC.Two.Level2Forms
+import AxiomIC.Two.Level2Hard
+import AxiomIC.Two.Level2Class
+import AxiomIC.Two.Thm2ExtFull

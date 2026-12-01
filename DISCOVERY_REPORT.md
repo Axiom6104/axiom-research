@@ -69,7 +69,11 @@ Last updated: 2026-11-30 (session 4).
 
 **Novelty:** as for D1.
 
-## D2b: Extension to r ≤ 12 (6^r) and r ≤ 7 (10^r), conditional on Zhang's Corollary 4 (session 5)
+## D2b: Extension to r ≤ 12 (6^r) and r ≤ 7 (10^r), now UNCONDITIONAL (session 5)
+- **Update:** Zhang's Corollary 4 is now **formally proved from scratch**, via his level-2 classification (`Level2Forms/Hard/Class.lean`, `zhangCor4_holds`).
+  - Hence `C2_two_pow_mul_six_pow_eq_r12` and `C2_two_pow_mul_ten_pow_eq_r7` hold with no hypotheses; standard axioms only.
+  - **The first-failure brackets [13, 16] / [8, 10] are now unconditional.**
+- **History:** the result was first obtained conditionally (below).
 - **Statement:** assuming Zhang Cor 4 (published), ‖2^m 6^r‖₂ = m+3r for r ≤ 12 and ‖2^m 10^r‖₂ = m+4r for r ≤ 7, for all m.
 - **New ingredient:** the Λ = 3 case is handled by a mod-4 sum split, Cor 4, Cor 2 and a bit-disjointness weight bound. At s = 1, five specific numbers with 21 auxiliaries are handled by generated Lean lemmas.
 - **Lean:** `C2_two_pow_mul_six_pow_eq_ext`, `…ten…_ext`. The hypothesis is `ZhangCor4` (explicit); standard axioms only.
@@ -78,8 +82,12 @@ Last updated: 2026-11-30 (session 4).
 
 ## D3: Location of the first failure (partial, computational)
 
-- **Bracket:** the least failing exponent lies in [10, 16] for 6^r and [6, 10] for 10^r unconditionally (D2, D1). **Assuming Zhang's Cor 4, it lies in [13, 16] and [8, 10]** (D2b).
+- **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
+
+## F: Formalization of Zhang's level-2 classification (session 5)
+- **What:** an independent Lean proof that second-band values (k twos, 2^(k−2) < v ≤ 2^(k−1)) are exactly Zhang's level-≤2 forms. This is the "only if" direction of his Theorem 1(2), and it implies Cor 4. Cor 2 was also re-proved.
+- **Novelty:** formalization only. atlas-lean has an independent formalization of Cor 4, which was not used (licence unasserted).
 
 ## Not discoveries (recorded for honesty)
 - **PO-1** (Selfridge bound) was formalized in Lean. It is classical; the contribution is formalization only.

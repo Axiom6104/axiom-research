@@ -55,3 +55,13 @@ open AxiomIC AxiomIC.Two
 #check @AxiomIC.Ell.CL_two_eq_C2
 #print axioms AxiomIC.Ell.zhang_q3
 #print axioms AxiomIC.Ell.CL_two_eq_C2
+
+-- Zhang's Corollary 4 and the level-2 classification, proved; extension now unconditional
+#print AxiomIC.Two.Form2
+#check @band_invariant
+#check @zhangCor4_holds
+#check @C2_two_pow_mul_six_pow_eq_r12
+#check @C2_two_pow_mul_ten_pow_eq_r7
+#print axioms zhangCor4_holds
+#print axioms C2_two_pow_mul_six_pow_eq_r12
+#print axioms C2_two_pow_mul_ten_pow_eq_r7

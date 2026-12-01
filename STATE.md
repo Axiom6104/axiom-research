@@ -9,7 +9,7 @@
 | AX-IC-0004 | ‖2^m 6^r‖₂ = m+3r (r ≤ 9), ‖2^m 10^r‖₂ = m+4r (r ≤ 5), all m | ✅ Lean, **unconditional** (`C2_two_pow_mul_six_pow_eq`, `…ten…`) |
 | AX-IC-0005 | Zhang's Conj. 2 false for r ≥ 16 / r ≥ 10, all m; λ₆ ≤ 139/48, λ₁₀ ≤ 19/5 (limits exist) | ✅ Lean, unconditional (`zhang_conj2_*_false`, `lim_six`, `lim_ten`) |
 | (corollary) | Zhang Q2(2) for ℓ = 2 and Q4 (u = 2, 3, 4; e.g. ‖18^8‖₂ ≤ 39 < 40) answered negatively | ✅ Lean (`zhang_q2_2_l2_false`, `zhang_q4_false`) |
-| AX-IC-0006 | least failing exponent ∈ [10, 16] / [6, 10] unconditionally; **[13, 16] / [8, 10] assuming Zhang Cor 4** | partial; extension ✅ Lean conditional on `ZhangCor4` (`*_eq_ext`) |
+| AX-IC-0006 | least failing exponent ∈ **[13, 16] (6^r) / [8, 10] (10^r)** | partial; ✅ Lean, **unconditional** (Zhang Cor 4 proved: `zhangCor4_holds`) |
 | AX-IC-0007 | λ₆ ∈ [log₂ 6, 139/48], λ₁₀ ∈ [log₂ 10, 19/5] | open |
 
 - **Audit:** `proofs/lean/Audit.lean` must reproduce `audit.expected` byte-for-byte.
@@ -34,7 +34,8 @@
 - **Exact ‖·‖₂ table to 2·10⁹:** regenerate with `build/lcomplexity 2 1000000000 FILE` (2 min, 1 GB). Delete it after use.
 
 ## Session 5 notes
-- **Formalizing Zhang Cor 4 now has real value:** it would make the r ≤ 12 / r ≤ 7 extension unconditional.
+- **DONE:** Zhang Cor 4 was formalized via the level-2 classification (`AxiomIC/Two/Level2*.lean`), so the extension is unconditional.
+- **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
 ## Recommended next actions
