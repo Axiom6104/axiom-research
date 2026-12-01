@@ -28,3 +28,9 @@ zhang_q2_2_l2_false : ¬∀ (r : ℕ), 1 ≤ r → C2 (6 ^ r) = 3 * r
 zhang_q4_false : ¬∀ (m u r : ℕ), 2 ≤ u → 1 ≤ r → C2 (2 ^ m * (2 ^ u + 2) ^ r) = m + (u + 1) * r
 'AxiomIC.Two.zhang_q2_2_l2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AxiomIC.Two.zhang_q4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AxiomIC.Two.ZhangCor4 : Prop :=
+∀ (n : ℕ), 2 ∣ n → 0 < n → 5 ≤ wt n → 4 * n ≤ 2 ^ C2 n
+C2_two_pow_mul_six_pow_eq_ext : ZhangCor4 → ∀ (m r : ℕ), 1 ≤ r → r ≤ 12 → C2 (2 ^ m * 6 ^ r) = m + 3 * r
+C2_two_pow_mul_ten_pow_eq_ext : ZhangCor4 → ∀ (m r : ℕ), 1 ≤ r → r ≤ 7 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
+'AxiomIC.Two.C2_two_pow_mul_six_pow_eq_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq_ext' depends on axioms: [propext, Classical.choice, Quot.sound]

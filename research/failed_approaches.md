@@ -26,3 +26,11 @@ Record each failure with the precise obstacle, so that it is not repeated.
 - **What happened:** `experiments/python/ub_experiments.py` was committed in session 3 as the script that reproduces the heuristic-search run. It had never been executed from the repository: the actual run used an ad-hoc scratch copy. Its repository-root computation (`parents[1]`) was wrong, so it failed on import. The same bug was in `ub_first_failure.py` (session 4).
 - **Fix:** `parents[2]`. Both scripts are re-run from the repository (see the RESEARCH_LOG).
 - **Lesson:** a reproduction script counts as verified only after it has been run from a clean checkout.
+
+## FA-6: the verification script silently skipped its sync check (found in session 5)
+- **What happened:** `scripts/verify_lean_package.sh` used `${PYTHON:-python3}` *after* `cd proofs/lean`. With a relative `PYTHON=.venv/bin/python` the interpreter was not found, and step 5 printed "skipped" while the script still reported success.
+  - The session-4 fresh-clone run used an absolute path, so that run was valid.
+  - One later in-repository run skipped step 5.
+- **Fix:** resolve the interpreter before changing directory, prefer the repo venv, and **fail** instead of skipping.
+- **Check after the fix:** all 5 generated files were confirmed in sync.
+- **Lesson:** verification steps must fail closed.

@@ -22,6 +22,8 @@ echo "== C++ table vs Altman-Zelinsky Thm 1.6 (n <= $N)"
 "$PY" verification/verify_defect_below_one.py build/complexity "$N"
 echo "== AX-IC-0004 proof case-check"
 "$PY" verification/check_ax_ic_0004.py
+echo "== extension case-check (AX-IC-0006 partial; assumes Zhang Cor 2, Cor 4)"
+"$PY" verification/check_ax_ic_0006_ext.py
 echo "== generated Lean sum cases are up to date with their generator"
 "$PY" scripts/gen_lean_sumcases.py | diff -q - proofs/lean/AxiomIC/Two/SumCases.lean
 echo "== AX-IC-0005 counterexample certificates (self-contained evaluator)"

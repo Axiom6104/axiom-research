@@ -136,3 +136,25 @@ All were corrected before commit.
 - **Bounded first-failure search** (r = 10..15 for 6^r, r = 6..9 for 10^r, m ≤ 3): no saving found. Evidence only.
 - **Zhang's Questions, read from the published PDF:** Q2(2) for ℓ = 2 and Q4 (u = 2, 3, 4) have negative answers. These are immediate corollaries: the new instance is ‖18^8‖₂ ≤ 39 < 40. Formalized as `zhang_q2_2_l2_false` and `zhang_q4_false`. The session-2 note "Q4: no deviation" (small r only) is superseded.
 - **Lean package:** 11 theorems audited, all with standard axioms only. The verify script passes. The full build peaked at 1.99 GB RSS, 0.16 GB private.
+
+## 2026-11-30: Session 5 (autonomous goal: continue research)
+
+**Zhang Q4 for u ≥ 5**
+- No saving was found for P = 17, 33, 65 in the exact table, nor for P = 17 up to r = 16 by heuristic search.
+- *Analysis:* for P = 2^(u−1)+1 the cyclotomic recursion gives exactly the conjectured cost. The 3^16 saving comes from the near-coincidence 3^8·10 ≈ 2^16, which makes (3²+1)(3⁸+1)/2 = 2^15+2^5+2^3+2 binary-sparse.
+- *Conclusion:* a uniform disproof of Q4 for all u is not available with this mechanism. Recorded.
+
+**AX-IC-0006, partial: extension of Theorem A**
+- Assuming Zhang Cor 4: L₃(r) holds for r ≤ 12 and L₅(r) for r ≤ 7. Hence the first-failure brackets narrow to [13, 16] and [8, 10].
+- *New argument for Λ = 3:* a mod-4 sum split plus Cor 4/Cor 2. At s = 1, five specific numbers with 21 auxiliaries are handled by generated Lean lemmas (Cor 4 is a hypothesis).
+- *Lean:* `C2_two_pow_mul_six_pow_eq_ext` and `…ten…_ext` are formally verified, conditional on `ZhangCor4`. Standard axioms only.
+- *Checker:* `verification/check_ax_ic_0006_ext.py`.
+- *The method stops at Λ = 4* (r = 13 / r = 8), where product splits with unknown factorization appear.
+
+**FA-6:** the verification script was skipping its sync check when given a relative path. Fixed so it fails closed.
+
+**Memory**
+- The lake build peaked at 2.25 GB RSS (0.17 GB private).
+- The extension lemmas peaked at 1.63 GB.
+
+**Manuscript:** Theorem 1.5 added (conditional on Cor 4), with its proof and remark. 7 pages; reviewed.

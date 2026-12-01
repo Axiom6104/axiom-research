@@ -15,6 +15,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
 | Zhang's Corollary 2, literal statement (re-proved) | `zhang_cor2_literal` |
 | `C2` satisfies Zhang's recursive definition | `C2_two_eq`, `C2_isLeast_split` |
 | Zhang's Question 2(2) (ℓ = 2) and Question 4 have negative answers | `zhang_q2_2_l2_false`, `zhang_q4_false` |
+| **Conditional on Zhang's Cor 4 (explicit hypothesis):** ‖2^m·6^r‖₂ = m+3r for r ≤ 12 and ‖2^m·10^r‖₂ = m+4r for r ≤ 7 | `C2_two_pow_mul_six_pow_eq_ext`, `C2_two_pow_mul_ten_pow_eq_ext` |
 
 **Definition.** `C2 n := sInf {k | ∃ e : Expr, val2 e = n ∧ e.ones = k}`. Here `Expr` is the type of binary trees with leaves `one` and nodes `add`/`mul`, and `val2` evaluates every leaf as `2`. This is Zhang's definition, "the minimal number of 2's needed to express n … using only addition and multiplication (and parentheses)" (INTEGERS 24 (2024) A109, p. 2). `C2` takes a junk value of 0 when no expression exists (n odd or 0). Every theorem is about even positive n.
 
@@ -41,7 +42,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
   | importGraph | `8370c640` |
   | Cli | `50810f72` |
 
-- `audit.expected` SHA-256: `8ff349eafedb5fbe9a19a5e7674ef01cbaa07ba364ddfcac713faff4460c1327`.
+- `audit.expected` SHA-256: `d0d9563347912127e11a5db9ecaecfb0dadfcb7806716567dbc5d1f85a504cac`.
 
 ## Reproduce
 ```sh
@@ -65,7 +66,7 @@ Measured on an Apple M1 with 8 GB RAM, Lean run directly under `/usr/bin/time -l
 | Step | Max RSS | Private footprint |
 |---|---|---|
 | `lake exe cache get` (cache present) | 0.71 GB | small |
-| `lake build` (all modules) | 1.71–1.99 GB per process (varies run to run) | 0.16–0.17 GB |
+| `lake build` (all modules) | 1.71–2.25 GB per process (varies run to run; the maximum comes from the real-analysis modules) | 0.16–0.17 GB |
 | `AxiomIC/Two/SpecificBounds.lean` | 1.82 GB | 0.49 GB |
 | `AxiomIC/Two/Limits.lean`, `Faithfulness.lean`, `Audit.lean` (import real analysis) | **2.20–2.24 GB** | 0.31–0.32 GB |
 

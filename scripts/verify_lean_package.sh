@@ -14,7 +14,17 @@
 #   5. check that generated proof files are in sync with their generators (needs python3);
 #   6. run Audit.lean and compare its output byte-for-byte with audit.expected.
 set -euo pipefail
-cd "$(dirname "$0")/../proofs/lean"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# Resolve the Python interpreter BEFORE changing directory (a relative PYTHON path would
+# otherwise break and silently skip step 5).  Prefer the repo venv, then python3.
+if [ -n "${PYTHON:-}" ]; then
+  PY="$(cd "$(dirname "$PYTHON")" && pwd)/$(basename "$PYTHON")"
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+else
+  PY="$(command -v python3 || true)"
+fi
+cd "$ROOT/proofs/lean"
 
 echo "== 1. pinned versions"
 test "$(cat lean-toolchain)" = "leanprover/lean4:v4.36.0"
@@ -34,15 +44,18 @@ fi
 echo "none"
 
 echo "== 5. generated files in sync"
-PY="${PYTHON:-python3}"
-if command -v "$PY" >/dev/null; then
-  "$PY" ../../scripts/gen_lean_sumcases.py | diff -q - AxiomIC/Two/SumCases.lean
-  "$PY" ../../scripts/gen_lean_sumcases.py --unconditional | diff -q - AxiomIC/Two/SumCasesU.lean
-  "$PY" ../../scripts/gen_lean_specific_bounds.py 2>/dev/null | diff -q - AxiomIC/Two/SpecificBounds.lean
-  echo "in sync"
-else
-  echo "python3 not found; skipped (the generated files are checked by Lean regardless)"
+if [ -z "$PY" ] || ! [ -x "$PY" ]; then
+  echo "ERROR: no Python interpreter found; cannot check generated files (set PYTHON=...)"; exit 1
 fi
+for spec in "gen_lean_sumcases.py:SumCases" "gen_lean_sumcases.py --unconditional:SumCasesU" \
+            "gen_lean_specific_bounds.py:SpecificBounds" "gen_lean_specific_bounds.py --cor4:SpecificBounds4" \
+            "gen_lean_sumcases.py --ext:SumCasesX"; do
+  gen=${spec%%:*}; file=${spec##*:}
+  # shellcheck disable=SC2086
+  "$PY" "$ROOT"/scripts/$gen 2>/dev/null | diff -q - "AxiomIC/Two/$file.lean" > /dev/null \
+    || { echo "ERROR: AxiomIC/Two/$file.lean is out of sync with scripts/$gen"; exit 1; }
+  echo "$file: in sync"
+done
 
 echo "== 6. audit"
 lake env lean Audit.lean > /tmp/axiomic_audit_$$.txt 2>&1

@@ -1,6 +1,6 @@
 # STATE: Axiom working memory
 
-**Last updated:** 2026-11-30 (end of session 4).
+**Last updated:** 2026-11-30 (session 5).
 **Read this file after `CLAUDE.md` at the start of every session.**
 
 ## Status of the main results (details in `DISCOVERY_REPORT.md`)
@@ -9,7 +9,7 @@
 | AX-IC-0004 | ‖2^m 6^r‖₂ = m+3r (r ≤ 9), ‖2^m 10^r‖₂ = m+4r (r ≤ 5), all m | ✅ Lean, **unconditional** (`C2_two_pow_mul_six_pow_eq`, `…ten…`) |
 | AX-IC-0005 | Zhang's Conj. 2 false for r ≥ 16 / r ≥ 10, all m; λ₆ ≤ 139/48, λ₁₀ ≤ 19/5 (limits exist) | ✅ Lean, unconditional (`zhang_conj2_*_false`, `lim_six`, `lim_ten`) |
 | (corollary) | Zhang Q2(2) for ℓ = 2 and Q4 (u = 2, 3, 4; e.g. ‖18^8‖₂ ≤ 39 < 40) answered negatively | ✅ Lean (`zhang_q2_2_l2_false`, `zhang_q4_false`) |
-| AX-IC-0006 | least failing exponent ∈ [10, 16] (6^r), [6, 10] (10^r) | open |
+| AX-IC-0006 | least failing exponent ∈ [10, 16] / [6, 10] unconditionally; **[13, 16] / [8, 10] assuming Zhang Cor 4** | partial; extension ✅ Lean conditional on `ZhangCor4` (`*_eq_ext`) |
 | AX-IC-0007 | λ₆ ∈ [log₂ 6, 139/48], λ₁₀ ∈ [log₂ 10, 19/5] | open |
 
 - **Audit:** `proofs/lean/Audit.lean` must reproduce `audit.expected` byte-for-byte.
@@ -32,6 +32,10 @@
 - **Lean:** Lean 4.36.0 + Mathlib v4.36.0 (`proofs/lean`; `.lake` 7.3 GB, gitignored). Tectonic 0.17.0 (Homebrew).
 - **Disk:** about 17 GB free. The floor is 15 GB, so avoid any new multi-GB downloads.
 - **Exact ‖·‖₂ table to 2·10⁹:** regenerate with `build/lcomplexity 2 1000000000 FILE` (2 min, 1 GB). Delete it after use.
+
+## Session 5 notes
+- **Formalizing Zhang Cor 4 now has real value:** it would make the r ≤ 12 / r ≤ 7 extension unconditional.
+- **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
 ## Recommended next actions
 1. **Supervisor:**

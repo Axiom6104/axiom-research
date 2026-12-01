@@ -79,7 +79,7 @@ reduction shows that the finite check suffices.
 - **Obstacles:**
   - Lower bounds need a level-3 classification. Level 3 contains odd parts of binary weight up to 8, and w(3^10 − 1) = 8, so a weight criterion alone fails.
   - Upper bounds need a better construction, for example a structured search over the 2 + 2(p^r − 1) pattern for larger s.
-- **Status:** Proposed (open question).
+- **Status:** Proposed (open question). **Partially resolved (session 5):** assuming Zhang Cor 4, the least failing r is ≥ 13 (6^r) and ≥ 8 (10^r). Lean: `C2_two_pow_mul_*_pow_eq_ext`.
 
 ## AX-IC-0007: asymptotic constants of 2-complexity along powers
 - **Question:** what are λ₆ := lim ‖6^r‖₂/r and λ₁₀ := lim ‖10^r‖₂/r? Is λ₆ = log₂ 6?

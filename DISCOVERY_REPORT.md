@@ -63,9 +63,16 @@ Last updated: 2026-11-30 (session 4).
 
 **Novelty:** as for D1.
 
+## D2b: Extension to r ≤ 12 (6^r) and r ≤ 7 (10^r), conditional on Zhang's Corollary 4 (session 5)
+- **Statement:** assuming Zhang Cor 4 (published), ‖2^m 6^r‖₂ = m+3r for r ≤ 12 and ‖2^m 10^r‖₂ = m+4r for r ≤ 7, for all m.
+- **New ingredient:** the Λ = 3 case is handled by a mod-4 sum split, Cor 4, Cor 2 and a bit-disjointness weight bound. At s = 1, five specific numbers with 21 auxiliaries are handled by generated Lean lemmas.
+- **Lean:** `C2_two_pow_mul_six_pow_eq_ext`, `…ten…_ext`. The hypothesis is `ZhangCor4` (explicit); standard axioms only.
+- **Checker:** `verification/check_ax_ic_0006_ext.py`.
+- **Limit of the method:** Λ = 4 at r = 13 / r = 8 involves product splits with unknown factorizations.
+
 ## D3: Location of the first failure (partial, computational)
 
-- **Bracket:** the least failing exponent lies in [10, 16] for 6^r and in [6, 10] for 10^r. The lower ends come from D2 (proved); the upper ends from D1 (proved).
+- **Bracket:** the least failing exponent lies in [10, 16] for 6^r and [6, 10] for 10^r unconditionally (D2, D1). **Assuming Zhang's Cor 4, it lies in [13, 16] and [8, 10]** (D2b).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
 ## Not discoveries (recorded for honesty)

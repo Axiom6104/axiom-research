@@ -41,3 +41,10 @@ open AxiomIC AxiomIC.Two
 #check @zhang_q4_false
 #print axioms zhang_q2_2_l2_false
 #print axioms zhang_q4_false
+
+-- EXTENSION (conditional on Zhang's Corollary 4, an explicit hypothesis)
+#print AxiomIC.Two.ZhangCor4
+#check @C2_two_pow_mul_six_pow_eq_ext
+#check @C2_two_pow_mul_ten_pow_eq_ext
+#print axioms C2_two_pow_mul_six_pow_eq_ext
+#print axioms C2_two_pow_mul_ten_pow_eq_ext
