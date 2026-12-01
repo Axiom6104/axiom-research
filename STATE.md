@@ -39,6 +39,8 @@
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
 ## BLOCKER (latest)
+- **When disk is low,** run the verification with `SKIP_CACHE_GET=1 scripts/verify_lean_package.sh`. Otherwise `lake exe cache get` re-downloads about 0.5 GB to ~/.cache/mathlib; this happened once and was removed again.
+- **Latest:** Zhang's Theorem 1 is fully formalized (`zhang_thm1_1`, `zhang_thm1_2`); commit `bdcc844`.
 - **The disk is nearly full** (about 0.84 GB free). The causes are outside the project: a staged macOS update and user caches. Do not run builds or tables until there is at least 15 GB free.
 - **Pending experiment:** test "wt(n) ≤ 2^level(n)" on the exact table to 2·10⁹ (needs about 1 GB of disk for the table).
 

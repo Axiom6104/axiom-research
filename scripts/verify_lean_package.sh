@@ -32,7 +32,11 @@ grep -q '"rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"' lake-manifest.json
 echo "toolchain $(cat lean-toolchain); mathlib fc4f59e5 (tag v4.36.0)"
 
 echo "== 2. prebuilt Mathlib"
-lake exe cache get
+if [ "${SKIP_CACHE_GET:-0}" = "1" ]; then
+  echo "skipped (SKIP_CACHE_GET=1; uses the Mathlib build already present in .lake)"
+else
+  lake exe cache get   # note: re-downloads ~0.5 GB into ~/.cache/mathlib if that cache was deleted
+fi
 
 echo "== 3. build"
 lake build
