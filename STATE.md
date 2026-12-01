@@ -45,3 +45,12 @@
 2. *(Optional, large)* a standalone formalization of Zhang's Prop 4 / Cor 4.
 3. **AX-IC-0006/0007:** smarter search (cyclotomic-structured constructions) or a level-3 theory. Prioritize rigor.
 4. Zhang Q2/Q4/Q5 (cheap falsification).
+
+## In progress: formal proof of Zhang's Cor 4 (PO-5), started at the end of session 5
+- **Data** (exact brute-force value sets, expressions with exactly k twos, k ≤ 20):
+  - Second-band values (2^(k−2) < v ≤ 2^(k−1)) always have binary weight ≤ 4, consistent with Zhang.
+  - The band sizes are 1, 4, 7, 12, 18, 27, 37, 49, 63, 78, 94, 112, 131, 152, 174, 198, 223 for k = 4..20.
+- **Plan:** a structural induction like `top_band`, whose invariant is the explicit list of level-1 forms plus Zhang's (a)–(d) at m = k−2.
+  - *The hard case:* a top-band non-power factor 2^α(2^t+1) times a second-band value.
+  - *Payoff:* the r ≤ 12 / r ≤ 7 extension becomes unconditional.
+- **Not started in Lean.**
