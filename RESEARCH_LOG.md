@@ -166,3 +166,11 @@ All were corrected before commit.
   - *Consequence:* the r ≤ 12 / r ≤ 7 extension is **unconditional**, and the first-failure brackets are [13, 16] and [8, 10].
   - *Audit:* standard axioms only. The full build peaked at 1.74 GB RSS.
 - **Manuscript:** Theorem 1.5 is now unconditional. The abstract, Section 6 and the open questions were updated.
+- **DISK BLOCKER (2026-11-30, late session 5):** the data volume reached 100% (237 MB free).
+  - *Causes found* (read-only checks):
+    - macOS update snapshots (`com.apple.os.update-…`, `MSUPrepareUpdate`) are being staged;
+    - ~/Library/Caches holds 12 GB, including 3.7 GB of Homebrew cache.
+  - *Axiom's own artifacts:* deleting the session-4 clone test (7.3 GB apparent) freed almost nothing; its blocks were APFS-shared, so it was not the cause. Axiom also deleted its own `~/.cache/mathlib` (457 MB). Free space is now about 0.84 GB.
+  - *Code fix:* the C++ engines silently produced empty output files when the disk was full; they now check `fwrite`/`fclose`.
+  - *Not run:* the "wt(n) ≤ 2^level(n)" test (level-3 data suggests it holds: max weight 2, 4, 8 at levels 1, 2, 3 for k ≤ 24).
+  - **Paused, pending the supervisor freeing space.**

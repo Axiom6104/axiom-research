@@ -38,6 +38,10 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## BLOCKER (latest)
+- **The disk is nearly full** (about 0.84 GB free). The causes are outside the project: a staged macOS update and user caches. Do not run builds or tables until there is at least 15 GB free.
+- **Pending experiment:** test "wt(n) ≤ 2^level(n)" on the exact table to 2·10⁹ (needs about 1 GB of disk for the table).
+
 ## Recommended next actions
 1. **Supervisor:**
    - fill in the authors and the disclosure;

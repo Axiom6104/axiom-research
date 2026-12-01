@@ -52,8 +52,11 @@ int main(int argc, char** argv) {
     if (argc >= 4) {
         FILE* fp = std::fopen(argv[3], "wb");
         if (!fp) { std::perror("fopen"); return 1; }
-        std::fwrite(f.data() + 1, 1, T, fp);
-        std::fclose(fp);
+        size_t wrote = std::fwrite(f.data() + 1, 1, T, fp);
+        if (wrote != (size_t)T || std::fclose(fp) != 0) {
+            std::fprintf(stderr, "ERROR: short write to output file (disk full?)\n");
+            return 1;
+        }
     }
     return 0;
 }

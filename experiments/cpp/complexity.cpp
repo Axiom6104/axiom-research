@@ -91,8 +91,11 @@ int main(int argc, char** argv) {
     if (argc >= 3) {
         FILE* f = std::fopen(argv[2], "wb");
         if (!f) { std::perror("fopen"); return 1; }
-        std::fwrite(c.data() + 1, 1, N, f);
-        std::fclose(f);
+        size_t wrote = std::fwrite(c.data() + 1, 1, N, f);
+        if (wrote != (size_t)N || std::fclose(f) != 0) {
+            std::fprintf(stderr, "ERROR: short write to output file (disk full?)\n");
+            return 1;
+        }
     }
     return 0;
 }
