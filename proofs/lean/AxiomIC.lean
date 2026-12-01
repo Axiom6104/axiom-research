@@ -26,3 +26,4 @@ import AxiomIC.Two.Level2Forms
 import AxiomIC.Two.Level2Hard
 import AxiomIC.Two.Level2Class
 import AxiomIC.Two.Thm2ExtFull
+import AxiomIC.Two.ZhangThm1

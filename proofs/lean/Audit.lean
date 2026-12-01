@@ -65,3 +65,10 @@ open AxiomIC AxiomIC.Two
 #print axioms zhangCor4_holds
 #print axioms C2_two_pow_mul_six_pow_eq_r12
 #print axioms C2_two_pow_mul_ten_pow_eq_r7
+
+-- Zhang's Theorem 1 (both parts, both directions), formally verified
+#print AxiomIC.Two.ZhangForms
+#check @zhang_thm1_1
+#check @zhang_thm1_2
+#print axioms zhang_thm1_1
+#print axioms zhang_thm1_2

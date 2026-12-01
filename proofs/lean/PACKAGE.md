@@ -18,13 +18,14 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
 | Zhang's Question 3 (every l > 1): some l^m₀·n ∈ A_l | `AxiomIC.Ell.zhang_q3` (general ℓ-complexity `CL`; `CL_two_eq_C2`) |
 | ‖2^m·6^r‖₂ = m+3r for r ≤ 12 and ‖2^m·10^r‖₂ = m+4r for r ≤ 7 (unconditional) | `C2_two_pow_mul_six_pow_eq_r12`, `C2_two_pow_mul_ten_pow_eq_r7` |
 | Zhang's Corollary 4, via his level-2 classification (re-proved) | `zhangCor4_holds`, `band_invariant` |
+| **Zhang's Theorem 1, both parts, both directions** (his main theorem, literal statement) | `zhang_thm1_1`, `zhang_thm1_2` (`ZhangForms`) |
 
 **Definition.** `C2 n := sInf {k | ∃ e : Expr, val2 e = n ∧ e.ones = k}`. Here `Expr` is the type of binary trees with leaves `one` and nodes `add`/`mul`, and `val2` evaluates every leaf as `2`. This is Zhang's definition, "the minimal number of 2's needed to express n … using only addition and multiplication (and parentheses)" (INTEGERS 24 (2024) A109, p. 2). `C2` takes a junk value of 0 when no expression exists (n odd or 0). Every theorem is about even positive n.
 
 **Axioms.** Every theorem above depends only on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `native_decide` or custom axioms are used. Small numeric facts are checked by the kernel (`decide`).
 
 **What is NOT formalized.**
-- The "if" direction of Zhang's Theorem 1(2) (that his forms *attain* level 2). It is not needed.
+- Nothing from Zhang's paper is assumed. His Theorem 1 and Corollaries 2 and 4 are all proved.
 - The heuristic searches that *found* the certificates. Only the certificates themselves are checked.
 
 ## Exact versions
@@ -44,7 +45,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
   | importGraph | `8370c640` |
   | Cli | `50810f72` |
 
-- `audit.expected` SHA-256: `f50a5e480f02fa8dec01ccce7fe683d459ef876aaeb59e4795c4e53fdbb16001`.
+- `audit.expected` SHA-256: `bb95bcff2673b4f1a6b9564d156c0003e88abaadadfcba2836dd81534f8acc78`.
 
 ## Reproduce
 ```sh

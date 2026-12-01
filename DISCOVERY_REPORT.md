@@ -85,7 +85,10 @@ Last updated: 2026-11-30 (session 4).
 - **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
-## F: Formalization of Zhang's level-2 classification (session 5)
+## F: Formalization of Zhang's main theorem (session 5)
+- **Update:** Zhang's Theorem 1 is formally verified in full, both parts and both directions, with literal statements: `zhang_thm1_1`, `zhang_thm1_2`.
+
+### Earlier note: the level-2 classification
 - **What:** an independent Lean proof that second-band values (k twos, 2^(k−2) < v ≤ 2^(k−1)) are exactly Zhang's level-≤2 forms. This is the "only if" direction of his Theorem 1(2), and it implies Cor 4. Cor 2 was also re-proved.
 - **Novelty:** formalization only. atlas-lean has an independent formalization of Cor 4, which was not used (licence unasserted).
 
