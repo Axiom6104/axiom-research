@@ -88,3 +88,22 @@ reduction shows that the finite check suffices.
   - log₂ 10 ≤ λ₁₀ ≤ 19/5 (proved; certificates in Lean).
 - **Evidence:** the heuristic search shows deficits growing with r (2·3^40: −4; 2·3^64: −6 with a limited search budget).
 - **Status:** Proposed (open question). No conjecture about the exact value yet.
+
+## AX-IC-0008: binary weight is bounded by 2^level (2-complexity)
+- **Statement:** for every even n ≥ 2, wt(n) ≤ 2^(‖n‖₂ − M(n)), where M(n) = ⌈log₂ n⌉ − 1. Equivalently ‖n‖₂ ≥ ⌈log₂ n⌉ − 1 + ⌈log₂ wt(n)⌉.
+- **Proposed:** 2026-11-30 (session 5).
+- **Motivation:** the level-1 and level-2 cases are exactly Zhang's Corollaries 2 and 4, both now formally proved. Level-3 enumeration (k ≤ 24 leaves) shows maximum weight 8.
+- **Evidence:**
+  - *Exact table,* all even n ≤ 10⁸ (5·10⁷ numbers): **0 violations.**
+  - *Tightness:* the maximum weight at levels 1, 2, 3, 4 is exactly 2, 4, 8, 16. At levels ≥ 5 the range is too small for tightness.
+- **Proven cases:** level ≤ 2 (`zhangCor2_holds`, `zhangCor4_holds`).
+- **Analogy and context:**
+  - For addition chains, Schönhage (TCS 1 (1975) 1–12) proved ℓ(n) ≥ log₂ n + log₂ ν(n) − 2.13. This is from secondary sources that agree; the original was not accessed.
+  - A constant-free version for chains is listed as open on Flammenkamp's addition-chain page.
+  - The 2-complexity statement here has exact ceilings and no additive constant.
+- **Failed proof attempt:** naive induction via wt(xy) ≤ wt(x)·wt(y) and ⌈log₂ xy⌉ ≤ ⌈log₂ x⌉ + ⌈log₂ y⌉ loses a factor of 2 in the product step. Example: 11·11 = 121 has weight 5 > 9/2. Finer structural information, such as a level-k classification, seems necessary.
+- **Status:** Computationally supported (n ≤ 10⁸).
+- **Next action:**
+  - test to 2·10⁹ once there is disk space;
+  - search for literature on weight lower bounds for formula or tree complexity with constants;
+  - attempt a level-3 classification.

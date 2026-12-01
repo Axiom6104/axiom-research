@@ -174,3 +174,4 @@ All were corrected before commit.
   - *Code fix:* the C++ engines silently produced empty output files when the disk was full; they now check `fwrite`/`fclose`.
   - *Not run:* the "wt(n) ≤ 2^level(n)" test (level-3 data suggests it holds: max weight 2, 4, 8 at levels 1, 2, 3 for k ≤ 24).
   - **Paused, pending the supervisor freeing space.**
+- **AX-IC-0008** (conjecture): wt(n) ≤ 2^level(n). 0 violations for even n ≤ 10⁸, tight at levels 1–4. Registered; a naive proof fails (see the registry).
