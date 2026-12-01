@@ -34,3 +34,9 @@ C2_two_pow_mul_six_pow_eq_ext : ZhangCor4 → ∀ (m r : ℕ), 1 ≤ r → r ≤
 C2_two_pow_mul_ten_pow_eq_ext : ZhangCor4 → ∀ (m r : ℕ), 1 ≤ r → r ≤ 7 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
 'AxiomIC.Two.C2_two_pow_mul_six_pow_eq_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AxiomIC.Ell.A : ℕ → Set ℕ :=
+fun l => {n | l ∣ n ∧ 0 < n ∧ ∀ (m : ℕ), Ell.CL l (l ^ m * n) = m + Ell.CL l n}
+@Ell.zhang_q3 : ∀ {l n : ℕ}, 2 ≤ l → l ∣ n → 0 < n → ∃ m₀, l ^ m₀ * n ∈ Ell.A l
+Ell.CL_two_eq_C2 : ∀ (n : ℕ), Ell.CL 2 n = C2 n
+'AxiomIC.Ell.zhang_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Ell.CL_two_eq_C2' depends on axioms: [propext, Classical.choice, Quot.sound]

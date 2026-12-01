@@ -42,6 +42,12 @@ Last updated: 2026-11-30 (session 4).
 - **Lean:** `zhang_q2_2_l2_false`, `zhang_q4_false` (unconditional, standard axioms).
 - **Significance:** immediate corollaries, *not* independent discoveries. The earlier session-2 note "Q4: no deviation in 740 cases" covered only small r and is superseded.
 
+## D1c: Zhang's Question 3, answered positively for every ℓ > 1 (elementary; session 5)
+- **Statement:** every n ∈ ℓℤ⁺ has some ℓ^{m₀}n ∈ A_ℓ.
+- **Proof:** d_m = ‖ℓ^m n‖_ℓ − m is a non-increasing sequence of naturals, so it stabilizes.
+- **Lean:** `AxiomIC.Ell.zhang_q3` for general ℓ-complexity; also `CL_two_eq_C2`. Standard axioms only.
+- **Significance:** low. The argument is elementary, and an informal version exists (trureturing #19862, unreviewed). The value is the formal verification.
+
 ## D2: Exact values in Zhang's open cases (AX-IC-0004)
 
 **Statement.** For all m ≥ 0:

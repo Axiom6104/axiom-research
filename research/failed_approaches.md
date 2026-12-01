@@ -34,3 +34,10 @@ Record each failure with the precise obstacle, so that it is not repeated.
 - **Fix:** resolve the interpreter before changing directory, prefer the repo venv, and **fail** instead of skipping.
 - **Check after the fix:** all 5 generated files were confirmed in sync.
 - **Lesson:** verification steps must fail closed.
+
+## FA-7: proving level(2^s q − 4) ≥ 3 directly, without Zhang's Cor 4 (session 5)
+- **Idea:** for s ≥ 3, n = 2^s q − 4 ≡ 4 (mod 8). Its root split is then a sum, the split 2·(n/2), or a product (2A)(2B) with AB = 2^(s−2)q − 1 odd.
+  - If both weights wt(A), wt(B) ≥ 3, Cor 2 suffices.
+  - If wt(A) = 2, then A = 2^t + 1 has defect only 1 − log₂(1+2^−t) ≥ 0.415. The bound then requires frac(log₂ q) > 0.585, or > 0.322 when A = 3 is excluded because p ∤ A.
+- **Obstacle:** the condition fails for q = 3^12 (fractional part 0.02) and q = 5^7 (0.25).
+- **Conclusion:** Cor 4 (the level-2 classification) cannot be bypassed this way for all q. The extension stays conditional on Zhang's published Cor 4.

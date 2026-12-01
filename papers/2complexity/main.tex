@@ -415,6 +415,16 @@ Determine $\lim_r\nt{6^r}/r\in[\log_26,\,139/48]$ and $\lim_r\nt{10^r}/r\in[\log
 (numerically $[2.585, 2.896]$ and $[3.322, 3.8]$). Is either limit equal to its lower bound?
 \end{question}
 
+\begin{remark}
+Zhang's Question~3 \cite[\S4]{Zha24} (whether every $n\in\ell\mathbb Z^+$ has some
+$\ell^{m_0}n\in A_\ell$) has a positive answer for every $\ell>1$, by an elementary argument:
+$d_m=\lVert\ell^mn\rVert_\ell-m$ is a non-negative integer sequence (as $\lVert x\rVert_\ell\ge\log_\ell x$) and is
+non-increasing (as $\lVert\ell x\rVert_\ell\le\lVert x\rVert_\ell+1$), so it is constant from
+some $m_0$ on, which is exactly $\ell^{m_0}n\in A_\ell$. We include it only for completeness
+(it is formalized in Lean); the argument also appears informally in an online AI-generated
+note.
+\end{remark}
+
 \begin{question}
 Classify the even $n$ with $\nt{n}=M(n)+3$ (``level~3''). Such a classification would extend
 Theorem~\ref{thm:A}. Numerically, level~$3$ contains numbers whose odd parts have binary weight

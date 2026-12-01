@@ -19,3 +19,6 @@ import AxiomIC.Two.ExtTools
 import AxiomIC.Two.SpecificBounds4
 import AxiomIC.Two.SumCasesX
 import AxiomIC.Two.Thm2ExtX
+import AxiomIC.Ell.Basic
+import AxiomIC.Ell.Question3
+import AxiomIC.Ell.Consistency

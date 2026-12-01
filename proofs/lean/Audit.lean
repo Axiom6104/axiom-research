@@ -48,3 +48,10 @@ open AxiomIC AxiomIC.Two
 #check @C2_two_pow_mul_ten_pow_eq_ext
 #print axioms C2_two_pow_mul_six_pow_eq_ext
 #print axioms C2_two_pow_mul_ten_pow_eq_ext
+
+-- Zhang's Question 3 (general l > 1), answered positively
+#print AxiomIC.Ell.A
+#check @AxiomIC.Ell.zhang_q3
+#check @AxiomIC.Ell.CL_two_eq_C2
+#print axioms AxiomIC.Ell.zhang_q3
+#print axioms AxiomIC.Ell.CL_two_eq_C2

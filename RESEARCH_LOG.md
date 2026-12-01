@@ -158,3 +158,5 @@ All were corrected before commit.
 - The extension lemmas peaked at 1.63 GB.
 
 **Manuscript:** Theorem 1.5 added (conditional on Cor 4), with its proof and remark. 7 pages; reviewed.
+- **Cor 4 shortcut (FA-7):** it does not work for all q (fractional-part obstruction). The extension stays conditional on the published Cor 4.
+- **Zhang Q3, positive answer for every ℓ > 1:** the elementary monotonicity argument is formalized as `AxiomIC.Ell.zhang_q3`. This also adds general ℓ-complexity `CL` and the consistency lemma `CL_two_eq_C2`.
