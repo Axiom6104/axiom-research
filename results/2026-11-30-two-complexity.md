@@ -28,7 +28,7 @@ $ python experiments/python/zhang_conj2.py build/lcomplexity 100000000
 ||2^m 6^10||_2: m=0,1   -> 30,31
 ||2^m 10^5||_2: m=0..10 -> 20..30   (= m+20)
 Conjecture 2 deviations within range: []
-Question 4: checked 740 cases; deviations: []
+Question 4: checked 740 cases; deviations: []   [SUPERSEDED (session 4): Q4 is false for u = 2, 3, 4 at larger r, e.g. ||18^8||_2 <= 39 < 40; see AX-IC-0005]
 ```
 ```
 $ (falsification of L_p(r) on the table, all 2^s p^r <= 2e8)

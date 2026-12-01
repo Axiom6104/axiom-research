@@ -132,3 +132,7 @@ All were corrected before commit.
 **Memory**
 - The full build had peaked at 2.15 GB RSS. Imports were slimmed, bringing it to 1.71 GB.
 - The real-analysis modules reach 2.2 GB RSS, but their private footprint is ≤ 0.32 GB. This is **documented as a nominal deviation**.
+- **Reproduction:** the session-3 heuristic-search script, after the FA-5 fix, reproduces the original run exactly.
+- **Bounded first-failure search** (r = 10..15 for 6^r, r = 6..9 for 10^r, m ≤ 3): no saving found. Evidence only.
+- **Zhang's Questions, read from the published PDF:** Q2(2) for ℓ = 2 and Q4 (u = 2, 3, 4) have negative answers. These are immediate corollaries: the new instance is ‖18^8‖₂ ≤ 39 < 40. Formalized as `zhang_q2_2_l2_false` and `zhang_q4_false`. The session-2 note "Q4: no deviation" (small r only) is superseded.
+- **Lean package:** 11 theorems audited, all with standard axioms only. The verify script passes. The full build peaked at 1.99 GB RSS, 0.16 GB private.

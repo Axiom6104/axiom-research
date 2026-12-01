@@ -14,6 +14,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
 | lim ‖6^r‖₂/r exists and lies in [log₂ 6, 139/48]; lim ‖10^r‖₂/r exists and lies in [log₂ 10, 19/5] | `lim_six`, `lim_ten` |
 | Zhang's Corollary 2, literal statement (re-proved) | `zhang_cor2_literal` |
 | `C2` satisfies Zhang's recursive definition | `C2_two_eq`, `C2_isLeast_split` |
+| Zhang's Question 2(2) (ℓ = 2) and Question 4 have negative answers | `zhang_q2_2_l2_false`, `zhang_q4_false` |
 
 **Definition.** `C2 n := sInf {k | ∃ e : Expr, val2 e = n ∧ e.ones = k}`. Here `Expr` is the type of binary trees with leaves `one` and nodes `add`/`mul`, and `val2` evaluates every leaf as `2`. This is Zhang's definition, "the minimal number of 2's needed to express n … using only addition and multiplication (and parentheses)" (INTEGERS 24 (2024) A109, p. 2). `C2` takes a junk value of 0 when no expression exists (n odd or 0). Every theorem is about even positive n.
 
@@ -40,7 +41,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
   | importGraph | `8370c640` |
   | Cli | `50810f72` |
 
-- `audit.expected` SHA-256: `8288aa97cc02f0b109d4b4cc110371d817535efc12f3e45594d7c04f5746f875`.
+- `audit.expected` SHA-256: `8ff349eafedb5fbe9a19a5e7674ef01cbaa07ba364ddfcac713faff4460c1327`.
 
 ## Reproduce
 ```sh
@@ -64,7 +65,7 @@ Measured on an Apple M1 with 8 GB RAM, Lean run directly under `/usr/bin/time -l
 | Step | Max RSS | Private footprint |
 |---|---|---|
 | `lake exe cache get` (cache present) | 0.71 GB | small |
-| `lake build` (incremental, all modules) | ≤ 1.71 GB per process | 0.17 GB |
+| `lake build` (all modules) | 1.71–1.99 GB per process (varies run to run) | 0.16–0.17 GB |
 | `AxiomIC/Two/SpecificBounds.lean` | 1.82 GB | 0.49 GB |
 | `AxiomIC/Two/Limits.lean`, `Faithfulness.lean`, `Audit.lean` (import real analysis) | **2.20–2.24 GB** | 0.31–0.32 GB |
 

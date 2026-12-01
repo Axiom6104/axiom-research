@@ -8,6 +8,7 @@
 |---|---|---|
 | AX-IC-0004 | ‖2^m 6^r‖₂ = m+3r (r ≤ 9), ‖2^m 10^r‖₂ = m+4r (r ≤ 5), all m | ✅ Lean, **unconditional** (`C2_two_pow_mul_six_pow_eq`, `…ten…`) |
 | AX-IC-0005 | Zhang's Conj. 2 false for r ≥ 16 / r ≥ 10, all m; λ₆ ≤ 139/48, λ₁₀ ≤ 19/5 (limits exist) | ✅ Lean, unconditional (`zhang_conj2_*_false`, `lim_six`, `lim_ten`) |
+| (corollary) | Zhang Q2(2) for ℓ = 2 and Q4 (u = 2, 3, 4; e.g. ‖18^8‖₂ ≤ 39 < 40) answered negatively | ✅ Lean (`zhang_q2_2_l2_false`, `zhang_q4_false`) |
 | AX-IC-0006 | least failing exponent ∈ [10, 16] (6^r), [6, 10] (10^r) | open |
 | AX-IC-0007 | λ₆ ∈ [log₂ 6, 139/48], λ₁₀ ∈ [log₂ 10, 19/5] | open |
 

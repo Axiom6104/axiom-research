@@ -21,6 +21,7 @@ On page 2, the definition, Theorem 1, Theorem 2 and Conjecture 2 are **identical
 | Conjecture 2 (p. 2) | "For m ≥ 0 and r ≥ 1, ‖2^m·6^r‖₂ = m+3r and ‖2^m·10^r‖₂ = m+4r." | `zhang_conj2_six_false : ¬∀ m r, 1 ≤ r → C2 (2^m*6^r) = m+3*r`. Refuting either conjunct refutes the conjecture | ✅ quantifiers match (m : ℕ includes 0) |
 | Corollary 2 (p. 6) | "Let n ∈ 2ℤ⁺. If n is not expressible as a sum of (one or) two powers of 2, then log₂ n + 1 ≤ ‖n‖₂." | `zhang_cor2_literal` (literal: `Real.logb`, ¬∃a, n=2^a, ¬∃a b, n=2^a+2^b). It is **re-proved**, not assumed | ✅ |
 | Corollary 4 | — | **No longer used anywhere** in the unconditional results | n/a |
+| Questions 2, 4 (p. 10) | Q2(2): "For l not divisible by 3, ‖(3l)^r‖_l = 3r … (Note that … l = 2 is one of the cases of Conjecture 2.)" Q4: "For l = 2, should one expect Conjecture 2 to hold in a more general form, i.e., ‖2^m·(2^u+2)^r‖₂ = m+(u+1)r for all m ≥ 0, u ≥ 2, and r ≥ 1?" | `zhang_q2_2_l2_false`, `zhang_q4_false` (instances u = 2, 3, 4) | ✅ quantifiers match; presented as immediate corollaries |
 
 ## 2. Formal statements: hostile checks
 1. **Junk values.** `C2 n = 0` when n is odd or 0. Could a theorem hold vacuously through a junk value?

@@ -24,3 +24,7 @@ lim_ten : ∃ L, Filter.Tendsto (fun r => ↑(C2 (10 ^ r)) / ↑r) Filter.atTop 
 zhang_cor2_literal : ∀ (n : ℕ),
   2 ∣ n → 0 < n → (¬∃ a, n = 2 ^ a) → (¬∃ a b, n = 2 ^ a + 2 ^ b) → Real.logb 2 ↑n + 1 ≤ ↑(C2 n)
 'AxiomIC.Two.zhang_cor2_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+zhang_q2_2_l2_false : ¬∀ (r : ℕ), 1 ≤ r → C2 (6 ^ r) = 3 * r
+zhang_q4_false : ¬∀ (m u r : ℕ), 2 ≤ u → 1 ≤ r → C2 (2 ^ m * (2 ^ u + 2) ^ r) = m + (u + 1) * r
+'AxiomIC.Two.zhang_q2_2_l2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.zhang_q4_false' depends on axioms: [propext, Classical.choice, Quot.sound]

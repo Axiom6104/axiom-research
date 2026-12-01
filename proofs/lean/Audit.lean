@@ -35,3 +35,9 @@ open AxiomIC AxiomIC.Two
 -- Zhang's Corollary 2 (re-proved), literal statement
 #check @zhang_cor2_literal
 #print axioms zhang_cor2_literal
+
+-- Consequences for Zhang's Questions 2(2) (l = 2) and 4
+#check @zhang_q2_2_l2_false
+#check @zhang_q4_false
+#print axioms zhang_q2_2_l2_false
+#print axioms zhang_q4_false

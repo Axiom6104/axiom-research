@@ -36,6 +36,12 @@ Last updated: 2026-11-30 (session 4).
 
 **Significance:** modest. It refutes a recent published conjecture, which the author himself flagged as uncertain.
 
+## D1b: Zhang's Questions 2(2) (for ℓ = 2) and 4 answered negatively (corollary of D1)
+- **Q2(2), ℓ = 2:** ‖6^r‖₂ = 3r fails at r = 16. Zhang himself notes this case coincides with Conj. 2.
+- **Q4** (‖2^m(2^u+2)^r‖₂ = m+(u+1)r ∀ u ≥ 2): fails for u = 2, 3, 4. The new instance is u = 4: ‖18^8‖₂ ≤ 39 < 40, since 18^8 = 2^7·(2·3^16).
+- **Lean:** `zhang_q2_2_l2_false`, `zhang_q4_false` (unconditional, standard axioms).
+- **Significance:** immediate corollaries, *not* independent discoveries. The earlier session-2 note "Q4: no deviation in 740 cases" covered only small r and is superseded.
+
 ## D2: Exact values in Zhang's open cases (AX-IC-0004)
 
 **Statement.** For all m ≥ 0:
