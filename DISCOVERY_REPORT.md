@@ -3,7 +3,7 @@
 This file is maintained by Axiom. Each entry carries its exact verification status.
 **Self-review and AI review are not independent expert review.**
 
-Last updated: 2026-11-30.
+Last updated: 2026-11-30 (session 4).
 
 ---
 
@@ -24,7 +24,9 @@ Last updated: 2026-11-30.
 | Check | Status |
 |---|---|
 | Explicit certificate, independent evaluator (`verification/verify_certificates.py`) | ✅ |
-| **Lean 4 / Mathlib, unconditional** (`AxiomIC/Two/Conj2Disproof.lean`: `zhang_conj2_six_false`, `zhang_conj2_ten_false`, `C2_two_pow_mul_six_pow_le`, `C2_six_pow_16k`, …) | ✅ standard axioms only |
+| **Lean 4 / Mathlib, unconditional** (`zhang_conj2_six_false`, `zhang_conj2_ten_false`, `C2_two_pow_mul_six_pow_le`; limits `lim_six`, `lim_ten` via Fekete) | ✅ standard axioms only |
+| Reproducible package (`proofs/lean/PACKAGE.md`, `scripts/verify_lean_package.sh`), verified in a fresh clone | ✅ |
+| Adversarial self-audit against Zhang's published PDF (`research/audit/ADVERSARIAL_AUDIT.md`) | ✅ (not independent review) |
 | Human expert review | ⬜ |
 
 **Novelty:** not found in any source reviewed (`research/novelty/NOVELTY_REPORT.md`).
@@ -48,9 +50,9 @@ Last updated: 2026-11-30.
 |---|---|
 | Informal proof (`proofs/informal/AX-IC-0004_0005_two_complexity.md`; manuscript §3) | ✅ self-reviewed |
 | Finite case table, exact (`verification/check_ax_ic_0004.py`) | ✅ |
-| **Lean 4, conditional only on `ZhangCor4`** (`C2_two_pow_mul_six_pow_cor4`, `C2_two_pow_mul_ten_pow_cor4`). **Zhang's Cor 2 is now formally proved** from scratch (`AxiomIC/Two/ZhangCor2.lean`, `zhangCor2_holds`) | ✅ standard axioms only |
+| **Lean 4, UNCONDITIONAL** (`C2_two_pow_mul_six_pow_eq`, `C2_two_pow_mul_ten_pow_eq`, no hypotheses). Zhang's Cor 2 was re-proved (also in its literal form, `zhang_cor2_literal`); Zhang's Cor 4 is **bypassed**, via a mod-4 argument plus 11 Lean-checked specific bounds | ✅ standard axioms only |
 | Hypotheses checked numerically, exactly as formalized, for all even n ≤ 2·10⁹ (`verification/check_zhang_hypotheses.py`) | ✅ 0 violations (not a proof) |
-| Lean proof of Zhang Cor 4 (would make D2 fully unconditional) | ⬜ planned (PO-5); needs Zhang's level-2 classification (Prop 4) |
+| A standalone Lean proof of Zhang's Cor 4 | ⬜ not done and no longer needed; it would require Zhang's level-2 classification (Prop 4) |
 | Human expert review | ⬜ |
 
 **Novelty:** as for D1.

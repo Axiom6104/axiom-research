@@ -1,67 +1,42 @@
 # STATE: Axiom working memory
 
-**Last updated:** 2026-11-30 (end of session 3).
+**Last updated:** 2026-11-30 (end of session 4).
 **Read this file after `CLAUDE.md` at the start of every session.**
 
-## Current objective (supervisor priorities, session 3)
-1. **Consolidate D1/D2** (AX-IC-0005/0004).
-   - Lean: AX-IC-0005 is ✅ unconditional. AX-IC-0004 is ✅ conditional **only on Zhang Cor 4**; Cor 2 was proved formally this session.
-   - **Next: formalize Cor 4 (PO-5).**
-2. **Strengthen.**
-   - The asymptotic bounds were improved to 139/48 and 19/5.
-   - The first-failure bracket is [10, 16] / [6, 10], still open.
-   - Next: a deeper search, and a level-3 theory.
-3. **Originality.** `research/novelty/NOVELTY_REPORT.md` is done. Re-run it before any submission.
-4. **Manuscript.** `papers/2complexity/main.tex` is drafted. **It has not been compiled, because no LaTeX is installed.**
-5. **Correspondence.** Drafts for Zhang and Altman are in `papers/correspondence/`. **NOT SENT.** Explicit approval is needed.
+## Status of the main results (details in `DISCOVERY_REPORT.md`)
+| ID | Result | Formal status |
+|---|---|---|
+| AX-IC-0004 | ‖2^m 6^r‖₂ = m+3r (r ≤ 9), ‖2^m 10^r‖₂ = m+4r (r ≤ 5), all m | ✅ Lean, **unconditional** (`C2_two_pow_mul_six_pow_eq`, `…ten…`) |
+| AX-IC-0005 | Zhang's Conj. 2 false for r ≥ 16 / r ≥ 10, all m; λ₆ ≤ 139/48, λ₁₀ ≤ 19/5 (limits exist) | ✅ Lean, unconditional (`zhang_conj2_*_false`, `lim_six`, `lim_ten`) |
+| AX-IC-0006 | least failing exponent ∈ [10, 16] (6^r), [6, 10] (10^r) | open |
+| AX-IC-0007 | λ₆ ∈ [log₂ 6, 139/48], λ₁₀ ∈ [log₂ 10, 19/5] | open |
 
-The tracker for the strongest results is **`DISCOVERY_REPORT.md`**.
+- **Audit:** `proofs/lean/Audit.lean` must reproduce `audit.expected` byte-for-byte.
+- **Verification:** `scripts/verify_lean_package.sh` does this. It passed in a fresh clone on 2026-11-30.
+- **Self-audit:** `research/audit/ADVERSARIAL_AUDIT.md` checked every statement against the published PDF (SHA-256 recorded there). **Not independent review.**
 
-## Registry snapshot
-| ID | Status |
-|---|---|
-| AX-IC-0004 | Formally verified, conditional on Zhang Cor 4 (hypothesis checked numerically to 2·10⁹) |
-| AX-IC-0005 | Disproved Zhang Conj. 2; formally verified, unconditional |
-| AX-IC-0006 | Open: least failing exponent ∈ [10, 16] (6^r) and [6, 10] (10^r) |
-| AX-IC-0007 | Open: λ₆ ∈ [log₂ 6, 139/48] and λ₁₀ ∈ [log₂ 10, 19/5] |
-| AX-IC-0001/2 | Inactive (anchor) |
-| AX-IC-0003 | Low priority |
+## Manuscript
+- **Source:** `papers/2complexity/main.tex`. Compiled with Tectonic 0.17.0 (`tectonic -X compile main.tex`) to `main.pdf` (6 pages). All pages were visually reviewed.
+- **Rendering pages for review:** `swift scripts/pdf_to_png.swift FILE.pdf OUTDIR 1.6` (macOS PDFKit).
+- **Author list and AI-disclosure paragraph:** placeholders, for the supervisor to complete.
+- **Not submitted.** Correspondence drafts are in `papers/correspondence/`. **NOT SENT.**
 
-## Pending proof obligations
-- **PO-5:** Lean proof of `ZhangCor4` (weight ≥ 5 ⇒ 4n ≤ 2^‖n‖₂).
-  - *Plan:* a structural induction like `top_band`, covering the band 2^{k−2} < v ≤ 2^{k−1}. The inductive invariant must be Zhang's level-2 form list (a)–(d) together with level 1.
-  - *The hard case:* a product of a level-2-band value with a level-1 non-power.
-  - *Code reuse:* do NOT copy atlas-lean (licence NOASSERTION).
-- **PO-4:** confirm the statements of Zhang's Cor 2 and Cor 4 against the *published* INTEGERS PDF. The PDF is not machine-readable here.
-- **PO-2:** Lean recurrence for integer complexity C. Low priority.
+## Open obligations / items
+- **A standalone formalization of Zhang's Cor 4.** It needs his level-2 classification (Prop 4). It is not needed for our results, and was not done.
+  - *Why weight alone fails:* an inductive invariant of only "weight ≤ 4" breaks in the product case. Example: 1.10101₂ × 3 has weight 6. The full form list (a)–(d) is required.
+- **Memory.** Lean files importing real analysis (`Limits`, `Faithfulness`, `Audit`) reach 2.2 GB RSS, with private footprint ≤ 0.32 GB. This nominally exceeds the 2 GB budget; it is documented in `PACKAGE.md`.
+- **AX-IC-0006 bounded search** (session 4): see the RESEARCH_LOG and the results file for the outcome.
 
-## Key results and files
-- **Lean:** `proofs/lean/AxiomIC/Two/*.lean`. Audit with `lake env lean Verify2.lean`. The axiom list is standard only.
-- **Proof write-up:** `proofs/informal/AX-IC-0004_0005_two_complexity.md`, and the manuscript §3–4.
-- **Certificates:** `results/AX-IC-0005-certificates.json` (8 entries), checked by `verification/verify_certificates.py`.
-- **Computation records:**
-  - `results/2026-11-30-two-complexity.md`;
-  - `results/2026-11-30-asymptotic-search.md` (table to 2·10⁹, heuristic search).
-- **Exact table to 2·10⁹:** regenerate with `build/lcomplexity 2 1000000000 FILE` (124 s, 1 GB). It is not committed.
-- **Heuristic search:** `experiments/python/ub_search.py`, with the reproducing run in `ub_experiments.py`.
-
-## Environment / resources
-- **Lean:** Lean 4.36.0 + Mathlib v4.36.0. The full build takes about 2–4 min and about 1.5 GB.
-- **Disk:** about 20 GB free.
-- **Not installed:** LaTeX (needs approval: BasicTeX or tectonic via Homebrew).
-- **Budget incident:** one run of the hypothesis checker reached 2.5 GB RSS. It was fixed: the chunk size is now 10M.
-
-## Failed approaches / obstacles
-FA-1–FA-4 as before. New ones:
-- **Heuristic search budget:** depth 2 with y ≤ 16 is too weak at r = 64 (the ratio got worse than at r = 48). A deeper search costs exponentially more.
-- **Least failing exponent:** cannot be settled by tables. The values with s ≥ r for r ≥ 12 are beyond 2·10⁹.
+## Environment
+- **Lean:** Lean 4.36.0 + Mathlib v4.36.0 (`proofs/lean`; `.lake` 7.3 GB, gitignored). Tectonic 0.17.0 (Homebrew).
+- **Disk:** about 17 GB free. The floor is 15 GB, so avoid any new multi-GB downloads.
+- **Exact ‖·‖₂ table to 2·10⁹:** regenerate with `build/lcomplexity 2 1000000000 FILE` (2 min, 1 GB). Delete it after use.
 
 ## Recommended next actions
-1. **Supervisor decisions:**
-   - approve a LaTeX install (to compile the manuscript);
-   - review the correspondence drafts;
-   - decide on the review route.
-2. **PO-5:** formalize Zhang Cor 4, which makes AX-IC-0004 fully unconditional.
-3. **AX-IC-0006:** targeted search for savings in 2^s 3^r, r = 10..15, at s ≥ r (n up to about 10^12), using the heuristic search with larger depth on just these targets.
-4. **AX-IC-0007:** a structured search over cyclotomic constructions for 3^{2^k} and 3^{48k}, to push λ₆ down.
-5. Zhang Q2/Q4/Q5: cheap falsification with the same machinery.
+1. **Supervisor:**
+   - fill in the authors and the disclosure;
+   - decide on the review route (the letters are drafted);
+   - optionally publish the Lean package.
+2. *(Optional, large)* a standalone formalization of Zhang's Prop 4 / Cor 4.
+3. **AX-IC-0006/0007:** smarter search (cyclotomic-structured constructions) or a level-3 theory. Prioritize rigor.
+4. Zhang Q2/Q4/Q5 (cheap falsification).

@@ -103,3 +103,32 @@ Chronological. Newest entries last.
 - One run went over the memory budget.
 
 All were corrected before commit.
+
+## 2026-11-30: Session 4 (supervisor priorities: compile, Cor 4, audit, package, rigor)
+
+**Manuscript**
+- Tectonic 0.17.0 installed via Homebrew (about 50 MB plus its TeX bundle cache).
+- First, Axiom deleted 1.3 GB of its own regenerable scratch tables, to stay above the 15 GB disk floor.
+- `main.pdf` compiles. All pages were reviewed visually (rendered via PDFKit).
+- **Found an overstatement:** the PDF called Theorem 1.4 "verified unconditionally" although its limit statements were not formalized. Fixed by formalizing them and rewording.
+
+**Zhang's Corollary 4**
+- *Analysis:* a "weight ≤ 4" invariant alone cannot close the product case (counterexample shape: 1.10101₂ × 3), so a standalone formalization needs Zhang's full level-2 classification.
+- *Instead,* the only use of Cor 4 in AX-IC-0004 was **bypassed**:
+  - for s ≥ 2, x = 2^s q − 2 ≡ 2 (mod 4) forces a sum split, which is closed by Cor 2;
+  - for s = 1, 11 specific lower bounds (13120, 39364, 6248, and eight auxiliary numbers) were generated as Lean proofs.
+- **AX-IC-0004 is now formally verified with no hypotheses.**
+- A standalone proof of Cor 4 was **not** done.
+
+**Audit**
+- Zhang's published INTEGERS PDF and the arXiv v1 PDF were downloaded (hashes recorded) and read directly.
+- The definition, Theorem 2 and Conjecture 2 match our statements exactly. Cor 2 was re-proved in literal form, and `C2` satisfies Zhang's recursive definition (both in Lean).
+- See `research/audit/ADVERSARIAL_AUDIT.md`.
+
+**Package**
+- `proofs/lean/PACKAGE.md`, `Audit.lean`, `audit.expected` and `scripts/verify_lean_package.sh`.
+- Verified in a fresh `git clone`, with Mathlib dependencies APFS-cloned so no extra disk was used.
+
+**Memory**
+- The full build had peaked at 2.15 GB RSS. Imports were slimmed, bringing it to 1.71 GB.
+- The real-analysis modules reach 2.2 GB RSS, but their private footprint is ≤ 0.32 GB. This is **documented as a nominal deviation**.

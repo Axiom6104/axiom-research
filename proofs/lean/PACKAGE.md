@@ -59,9 +59,20 @@ The script:
 6. compares the audit output byte-for-byte with `audit.expected`.
 
 ## Resources
-Measured on an Apple M1 with 8 GB RAM.
-- **Full `lake build`:** about 4 min. Max RSS 1.71 GB; peak private memory footprint 0.17 GB.
-- **Why RSS is high:** it is dominated by clean, shared, memory-mapped Mathlib `.olean` files.
+Measured on an Apple M1 with 8 GB RAM, Lean run directly under `/usr/bin/time -l`.
+
+| Step | Max RSS | Private footprint |
+|---|---|---|
+| `lake exe cache get` (cache present) | 0.71 GB | small |
+| `lake build` (incremental, all modules) | ≤ 1.71 GB per process | 0.17 GB |
+| `AxiomIC/Two/SpecificBounds.lean` | 1.82 GB | 0.49 GB |
+| `AxiomIC/Two/Limits.lean`, `Faithfulness.lean`, `Audit.lean` (import real analysis) | **2.20–2.24 GB** | 0.31–0.32 GB |
+
+**RSS versus working memory.** RSS is dominated by clean, shared, memory-mapped Mathlib `.olean` files, which the OS can reclaim. The private (working) memory never exceeded 0.5 GB.
+
+**Over budget on RSS.** The three analysis-importing files *nominally exceed* a 2 GB RSS budget. This is recorded as a known deviation; the cause is Mathlib's real-analysis import closure (`Real.logb`, `Subadditive`).
+
+**Timing.** The verification script took 42 s with all modules already built and Mathlib cached. A cold build of this library alone (Mathlib prebuilt) takes a few minutes.
 
 ## Generated files
 Three files are produced by scripts. They are untrusted, since Lean checks every proof in them, and their sync is checked in step 5:

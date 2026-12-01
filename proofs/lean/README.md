@@ -33,7 +33,15 @@ lake env lean Verify2.lean # 2-complexity audit (statements + #print axioms)
 | `AxiomIC/Two/Asymptotic.lean` | `C2_six_pow_48k` (≤ 139k), `C2_ten_pow_30k` (≤ 114k) | ✅ unconditional |
 | `Verify.lean`, `Verify2.lean` | statement printouts, `#print axioms`, sanity checks | audit files |
 
-**Remaining formal obligation (PO-5):** prove `ZhangCor4`, which needs Zhang's level-2 classification (Prop 4). atlas-lean has a formalization (PR #8828, about 470 lines), but its licence is unasserted (`NOASSERTION`), so no code is reused. An independent formalization is planned.
+**Session 4 additions (all unconditional):**
+- `LowerBoundTools.lean` and `SpecificBounds.lean` (generated): bypass Zhang's Cor 4.
+- `SumCasesU.lean` (generated) and `Thm2ExtU.lean`: **AX-IC-0004 with no hypotheses** (`C2_two_pow_mul_six_pow_eq`, `C2_two_pow_mul_ten_pow_eq`).
+- `Faithfulness.lean`: Zhang's recursive definition; Cor 2 in literal form.
+- `Limits.lean`: limit statements via Fekete.
+
+See **`PACKAGE.md`** for exact versions, reproduction instructions and measured resources, and `Audit.lean` / `audit.expected` for the audit.
+
+**Not done:** a standalone formalization of Zhang's Cor 4. It is not needed by any of our results. atlas-lean's formalization (licence NOASSERTION) was not used.
 
 **Axiom audit:** every main theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. There is no `sorry`, `admit`, `native_decide` or custom axiom.
