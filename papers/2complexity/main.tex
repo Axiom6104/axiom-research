@@ -155,6 +155,21 @@ Let $n$ be even.
 In the terminology of levels, $\lev(n):=\nt{n}-M(n)\ge 1$, and Theorem~\ref{thm:zhangcor}
 says that $\lev(n)=1$ forces $\wt(n)\le 2$ and $\lev(n)\le 2$ forces $\wt(n)\le 4$.
 
+\begin{remark}[Relation to addition chains]\label{rem:chains}
+Let $\ell(n)$ be the length of a shortest addition chain for $n$, and let
+$\lambda(n)=\lfloor\log_2 n\rfloor$. Induction on an expression shows that
+$\ell(n)\le\nt{n}$ for every even $n\ge 2$. A single $2$ gives the chain $\{1,2\}$.
+For $x+y$, merge the chains for $x$ and $y$, which share $1$ and $2$, and append $x+y$.
+For $xy$, append $x$ times the chain for $y$ to the chain for $x$. This bound is
+formally verified (\texttt{chainLen\_le\_C2}); it is elementary and we do not claim it
+is new. Consequently, the classical lower bounds ``$\nu(n)\ge 2^m+1\Rightarrow
+\ell(n)\ge\lambda(n)+m+1$'' for $m=1,2$ (reported as established in~\cite{Thu73})
+also imply Theorem~\ref{thm:zhangcor}. Thurber's case $m=3$~\cite{Thu73} gives
+$\wt(n)\le 8$ whenever $\lev(n)\le 3$. Thurber's conjecture (all $m$)~\cite{Thu73}
+would give $\wt(n)\le 2^{\lev(n)}$ for all even $n$. We checked this inequality
+directly, with no violations, for all even $n\le 2\cdot 10^9$.
+\end{remark}
+
 \begin{lemma}\label{lem:weight}
 If $x+2^j=2^sq$ with $j\le s$ and $q\ge 1$, then $\wt(x)\ge\wt(q-1)$.
 \end{lemma}
@@ -461,6 +476,8 @@ bound, \emph{Integers} \textbf{12} (2012), no.~6, 1093--1125. arXiv:1207.4841.
 \textbf{93} (1986).
 \bibitem{MP53} K.~Mahler and J.~Popken, On a maximum problem in arithmetic,
 \emph{Nieuw Arch. Wiskd. (3)} \textbf{1} (1953), 1--15.
+\bibitem{Thu73} E.~G.~Thurber, The Scholz--Brauer problem on addition chains,
+\emph{Pacific J. Math.} \textbf{49} (1973), 229--242.
 \bibitem{Zel22} J.~Zelinsky, Upper bounds on integer complexity, arXiv:2211.02995 (2022).
 \bibitem{Zha24} P.~Zhang, The 2-complexity of even positive integers, \emph{Integers}
 \textbf{24} (2024), A109. arXiv:2411.19364.

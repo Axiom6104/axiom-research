@@ -103,7 +103,16 @@ reduction shows that the finite check suffices.
   - A constant-free version for chains is listed as open on Flammenkamp's addition-chain page.
   - The 2-complexity statement here has exact ceilings and no additive constant.
 - **Failed proof attempt:** naive induction via wt(xy) ≤ wt(x)·wt(y) and ⌈log₂ xy⌉ ≤ ⌈log₂ x⌉ + ⌈log₂ y⌉ loses a factor of 2 in the product step. Example: 11·11 = 121 has weight 5 > 9/2. Finer structural information, such as a level-k classification, seems necessary.
-- **Status:** Computationally supported (even n ≤ 2·10⁹).
+- **Status:** Computationally supported (even n ≤ 2·10⁹). **Not original as a conjecture** (2026-12-01).
+- **Relation to Thurber's conjecture:**
+  - Thurber's conjecture ([Thu73], abstract read) says ν(n) ≥ 2^m + 1 ⇒ ℓ(n) ≥ λ(n) + m + 1.
+  - Via AX-IC-0009 it implies AX-IC-0008. AX-IC-0008 is the formula-restricted, weaker form.
+- **Known cases, via ℓ ≤ ‖n‖₂:**
+  - The cases m ≤ 3 are proved: m = 0, 1, 2 are reported as established, and m = 3 by Thurber 1973.
+  - So AX-IC-0008 holds at levels ≤ 3, conditional on those published results, which we have not formalized.
+  - The level-1 and level-2 cases are also Zhang's Corollaries 2 and 4, which we have formalized.
+- **Range of earlier checks:** Thurber's conjecture is reported checked for n ≤ 327,678 (Thurber 1999, [SEC]). Our 2·10⁹ check covers only the weaker 2-complexity statement.
+- **Open case:** levels ≥ 4 remain open. They would be the first open case of Thurber's conjecture (m = 4) restricted to formulas.
 - **Partial results (2026-12-01):**
   - Up to a factor of 4.38 it holds for all even n, conditional on Schönhage [SEC], via AX-IC-0009.
   - It is implied by the constant-free addition-chain conjecture ℓ(n) ≥ λ(n) + log₂ ν(n) ([SEC]).

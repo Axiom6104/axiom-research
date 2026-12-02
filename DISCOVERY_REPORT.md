@@ -85,6 +85,14 @@ Last updated: 2026-11-30 (session 4).
 - **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
+## G: Addition-chain connection (2026-12-01)
+- **Bound:** ℓ(n) ≤ ‖n‖₂ is formally verified (`chainLen_le_C2`). It is elementary and not claimed as new.
+- **Consequences:**
+  - Zhang's Corollaries 2 and 4 follow from the classical chain results reported in Thurber 1973.
+  - Thurber's m = 3 theorem gives AX-IC-0008 at level 3.
+  - Our conjecture AX-IC-0008 is implied by Thurber's conjecture, so it is **not original**.
+- **Manuscript:** Remark 2.3 added.
+
 ## F: Formalization of Zhang's main theorem (session 5)
 - **Update:** Zhang's Theorem 1 is formally verified in full, both parts and both directions, with literal statements: `zhang_thm1_1`, `zhang_thm1_2`.
 

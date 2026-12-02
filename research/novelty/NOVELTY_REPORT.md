@@ -43,3 +43,11 @@
 - **Recommended:**
   1. Ask P. Zhang directly whether either result is known (draft letter: `papers/correspondence/`, not sent).
   2. Re-run searches 2–4 and 8–10 immediately before any submission.
+
+
+## Update 2026-12-01: addition chains
+- **AX-IC-0008 (wt ≤ 2^level) is not original.** It follows from Thurber's 1973 conjecture via the elementary bound ℓ(n) ≤ ‖n‖₂.
+- **Zhang's Corollaries 2 and 4 already follow** from the classical addition-chain cases m = 1, 2, through the same bound.
+  - This does not affect our counterexamples or exact values. It does mean that our "from-scratch" Corollary 4 formalization proves something derivable from older chain theory.
+  - The manuscript now says so (Remark 2.3).
+- **Action before submission:** search for whether ℓ(n) ≤ ‖n‖ (or ‖n‖₂) and its use for integer complexity appear in the literature (Altman, Zelinsky, Guy).

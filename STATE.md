@@ -38,6 +38,14 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, b)
+- AX-IC-0008 is the 2-complexity form of Thurber's 1973 conjecture (via ℓ ≤ ‖n‖₂). It is not original, and its level ≤ 3 cases follow from known chain results.
+- Manuscript Remark 2.3 records this.
+- **Next options:**
+  - (i) Read Thurber 1973 in full (open access on msp.org) to confirm the m ≤ 2 attributions.
+  - (ii) Search the literature for ℓ(n) ≤ ‖n‖ in integer-complexity papers.
+  - (iii) Return to the open exact values 6^13 and 10^8 (OP-9), which need a level-3 classification.
+
 ## Latest (2026-12-01)
 - **AX-IC-0008:** 0 violations for even n ≤ 2·10⁹. Use the in-memory engine check; no table is written to disk.
 - **AX-IC-0009:** ℓ(n) ≤ ‖n‖₂, formally verified. With Schönhage [SEC], AX-IC-0008 holds up to a factor of 4.38.
