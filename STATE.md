@@ -41,6 +41,8 @@
 ## Latest (2026-12-01, j)
 - **Rigorous (computer-assisted, exact arithmetic):** shape validity patterns are exact for all exponents, and every valid shape value has wt ≤ 8. So AX-IC-0010 ⇒ T3 ⇒ the 6^r (r ≤ 14) and 10^r (r ≤ 8) values become unconditional.
 - **Remaining gap:** completeness of the shape list (the induction step with unbounded parameters).
+  - Scope measured for level-1 products: 5,710 symbolic regions need rewrites, and 12,574 finite points need numeric lookup.
+  - Next: a normalizer (absorb e = 1 degeneracies), then polynomial matching. See the end of `results/2026-12-01-level3-data.md`.
 
 ## Latest (2026-12-01, i)
 - **Closure check:** AX-IC-0010 is closed under the induction step on bounded parameters (0 failures in 128k combinations; the mutation test is sensitive).
