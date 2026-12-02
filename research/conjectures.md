@@ -129,3 +129,14 @@ reduction shows that the finite check suffices.
 - **Originality:** probably folklore; not claimed as new.
 
 - **AX-IC-0006 update (2026-12-01):** conditional on Thurber 1973 (T3: wt ≥ 9 ⇒ level ≥ 4), the exact values extend to 6^r for r ≤ 14 and 10^r for r ≤ 8. This is formally verified in Lean, with Thurber's theorem as an explicit hypothesis (`C2_two_pow_mul_six_pow_eq_r14`, `C2_two_pow_mul_ten_pow_eq_r8`). The method stops at Λ = 5, which would need the open case m = 4 of Thurber's conjecture, or a level-4 analysis.
+
+## AX-IC-0010: level-3 shape classification
+- **Statement:** an even n has level(n) ≤ 3 iff n has an expression of one of the 15 shapes in `results/2026-12-01-level3-data.md` (or a level ≤ 2 form) using at most M(n) + 3 twos. Here each P is a product of k ≥ 1 twos.
+- **Proposed:** 2026-12-01. Status: **Computationally supported** (n ≤ 2·10⁹; the shape list saturates by n = 36,720).
+- **The "if" direction is trivial**, since an expression is an upper bound. The content is the "only if" direction.
+- **Why it matters:**
+  - Together with explicit exponent constraints, it would be the level-3 analogue of Zhang's Theorem 1.
+  - It would give wt ≤ 8 at level 3 directly (T3 without Thurber). That would make the exact values for 6^r (r ≤ 14) and 10^r (r ≤ 8) unconditional.
+- **Next:**
+  1. Derive the exponent constraints for each shape (the condition k ≤ ⌈log₂ v⌉ + 2).
+  2. Attempt the proof along the lines of Level2Class.lean (band invariant).
