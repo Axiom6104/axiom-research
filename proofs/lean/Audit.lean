@@ -84,3 +84,7 @@ open AxiomIC AxiomIC.Two
 #check @C2_two_pow_mul_ten_pow_eq_r8
 #print axioms C2_two_pow_mul_six_pow_eq_r14
 #print axioms C2_two_pow_mul_ten_pow_eq_r8
+
+-- improved asymptotic bound: lim ‖6^r‖₂/r ≤ 23/8
+#check @lim_six_23_8
+#print axioms lim_six_23_8

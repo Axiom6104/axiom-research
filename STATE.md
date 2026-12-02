@@ -38,6 +38,10 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, e)
+- **lim ‖6^r‖₂/r ≤ 23/8:** new depth-3 certificate ‖2·3^48‖₂ ≤ 91, formal `lim_six_23_8`. Audit: 24 theorems.
+- **Search frontier:** a depth-3 search for 10^r (r = 24, 30, 36) was launched. Deeper searches at r = 72 and 96 are untried.
+
 ## Latest (2026-12-01, d)
 - **Formalized:** exact values 6^r for r ≤ 14 and 10^r for r ≤ 8, conditional on `ThurberThm` (Thurber 1973, literal statement). Audit: 23 theorems.
 - **Next options:**

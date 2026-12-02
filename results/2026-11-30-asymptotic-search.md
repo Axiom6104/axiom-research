@@ -49,3 +49,18 @@ Moreover ‖2^s p^r‖₂ = s + cr exactly whenever s ≥ r, for all p ∈ {3, 5
   lim ‖6^r‖₂ / r ≤ 139/48 ≈ 2.8958   and   lim ‖10^r‖₂ / r ≤ 19/5 = 3.8.
 
 The search is heuristic; the bounds are certainly not optimal.
+
+
+## Update 2026-12-01: deeper search (depth 3)
+- **Setup:** `UBSearch(ymax=16, depth=3)` on the regenerated exact table (n ≤ 2·10⁹), single thread.
+- **Probe output:**
+```
+p=3 r=48 depth=3: ||2p^r|| <= 91 (conj 97); ||(2p)^r|| <= 138; ratio 2.8750; 304.6s
+p=3 r=56 depth=3: ||2p^r|| <= 110 (conj 113); ||(2p)^r|| <= 165; ratio 2.9464; 474.9s
+```
+- **Resources:** peak RSS 1.73 GB, of which about 1 GB is the memory-mapped table.
+- **Certificate:** the 91-two expression for 2·3^48 was extracted and added to `results/AX-IC-0005-certificates.json` as "2*3^48 (depth 3)".
+  - The independent evaluator passes.
+  - It is checked by Lean `decide` (`cert3_48b_spec`).
+- **Consequence:** **lim ‖6^r‖₂/r ≤ 23/8 = 2.875** (formal: `lim_six_23_8`), improving 139/48 ≈ 2.8958.
+- **Caveat:** the search remains heuristic, and the bound is not claimed to be optimal.

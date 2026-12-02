@@ -75,3 +75,5 @@ C2_two_pow_mul_six_pow_eq_r14 : ThurberThm → ∀ (m r : ℕ), 1 ≤ r → r �
 C2_two_pow_mul_ten_pow_eq_r8 : ThurberThm → ∀ (m r : ℕ), 1 ≤ r → r ≤ 8 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
 'AxiomIC.Two.C2_two_pow_mul_six_pow_eq_r14' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq_r8' depends on axioms: [propext, Classical.choice, Quot.sound]
+lim_six_23_8 : ∃ L, Filter.Tendsto (fun r => ↑(C2 (6 ^ r)) / ↑r) Filter.atTop (nhds L) ∧ Real.logb 2 6 ≤ L ∧ L ≤ 23 / 8
+'AxiomIC.Two.lim_six_23_8' depends on axioms: [propext, Classical.choice, Quot.sound]

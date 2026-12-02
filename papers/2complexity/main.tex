@@ -40,7 +40,7 @@ by an induction over the multiplicative structure combined with Zhang's classifi
 numbers of small $2$-complexity. We also show that the conjecture is false: explicit
 expressions give $\nt{6^{16}}\le 47$ and $\nt{10^{10}}\le 39$, so the conjectured formulas fail
 for every $r\ge 16$ and every $r\ge 10$ respectively. Further certificates give
-$\lim_{r\to\infty}\nt{6^r}/r\le 139/48<2.896$ and $\lim_{r\to\infty}\nt{10^r}/r\le 19/5$.
+$\lim_{r\to\infty}\nt{6^r}/r\le 23/8=2.875$ and $\lim_{r\to\infty}\nt{10^r}/r\le 19/5$.
 All of these results, including the limit statements, are formally verified in Lean~4 with
 Mathlib, without assuming any result of Zhang's paper (his Corollaries~2 and~4, which the
 proofs use, are re-proved formally). The extension narrows the first failure of the conjecture
@@ -92,7 +92,7 @@ $\nt{6^{16}}\le 47$ and $\nt{10^{10}}\le 39$. Consequently, for all $m\ge 0$,
 so both parts of Conjecture~\ref{conj:zhang} fail for all sufficiently large $r$. Moreover the
 limits $\lim_r \nt{6^r}/r$ and $\lim_r\nt{10^r}/r$ exist and satisfy
 \[
-\log_2 6\le \lim_{r\to\infty}\frac{\nt{6^r}}{r}\le \frac{139}{48}<2.8959,\qquad
+\log_2 6\le \lim_{r\to\infty}\frac{\nt{6^r}}{r}\le \frac{23}{8}=2.875,\qquad
 \log_2 10\le \lim_{r\to\infty}\frac{\nt{10^r}}{r}\le \frac{19}{5}.
 \]
 \end{theorem}
@@ -298,7 +298,9 @@ with the exact table). \qed
 At $r=13$ (resp.\ $r=8$) the case $y=2$ has $\Lambda=4$; the analogous argument then meets
 product splits of $2^sq-4$ whose odd part has unknown factorization, which
 Theorem~\ref{thm:zhangcor} cannot control. Closing the remaining range $13\le r\le15$
-(resp.\ $8\le r\le9$) would need a classification at level~$3$.
+(resp.\ $8\le r\le9$) unconditionally would need a classification at level~$3$.
+Remark~\ref{rem:thurber} gives $r\le 14$ (resp.\ $r\le 8$) conditionally on Thurber's
+theorem on addition chains.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:B}}
@@ -326,7 +328,7 @@ $\nt{10^{10}}=\nt{2^6\cdot2^4\cdot5^{10}}\le 6+33=39$. For $r\ge 16$, (F3) gives
 $\nt{2^m6^r}\le m+\nt{6^{16}}+(r-16)\nt{6}\le m+47+3(r-16)=m+3r-1$; similarly for $10$.
 The sequence $a_r=\nt{6^r}$ is subadditive by (F3), so $\lim a_r/r=\inf a_r/r$ exists (Fekete)
 and is at least $\log_26$ by (F1). By Proposition~\ref{prop:cert2} and (F3),
-$\nt{6^{48}}\le 47+92=139$, so the limit is at most $139/48$. Likewise
+$\nt{6^{48}}\le 47+91=138$, so the limit is at most $138/48=23/8$. Likewise
 $\nt{10^{30}}\le 29+85=114$ gives $\lim\nt{10^r}/r\le 114/30=19/5$.
 \end{proof}
 
@@ -343,14 +345,15 @@ Proposition~\ref{prop:cert}, $\nt{18^8}\le 7+32=39$, while $m+(u+1)r=40$.
 \end{proof}
 
 \begin{proposition}\label{prop:cert2}
-$\nt{2\cdot3^{48}}\le 92$ and $\nt{2\cdot5^{30}}\le 85$, as witnessed by the expressions
+$\nt{2\cdot3^{48}}\le 91$ and $\nt{2\cdot5^{30}}\le 85$, as witnessed by the expressions
 \begin{align*}
-2\cdot3^{48}={}&2^{3}\cdot (2 + 2^{8}\cdot (2 + 2^{2}))\cdot (2 + 2^{6}\cdot (2 + 2^{2}))\cdot (2 + (2 + 2^{3})\cdot (2 + 2^{11}\cdot (2 + 2^{3})\cdot (2 + 2^{8})))\\
-&\cdot (2 + 2\cdot (2 + 2^{8})\cdot (2 + 2^{3}\cdot (2 + 2^{2}\cdot (2 + 2^{3}\cdot (2 + 2^{2}))\cdot (2 + 2^{7}\cdot (2 + 2^{2}))))) + 2,\\
+2\cdot3^{48}={}&2^{2}\cdot (2^{8}\cdot (2^{2} + 2) + 2)\cdot (2^{6}\cdot (2^{2} + 2) + 2)\cdot (2^{5} + 2)\cdot (2^{2}\cdot (2^{2} + 2) + 2)\\
+&\cdot ((2^{10}\cdot (2^{3} + 2) + 2)\\
+&\quad\cdot (2^{9}\cdot (2^{2} + 2)\cdot (2^{8} + 2)\cdot (2^{2}\cdot (2^{4} + 2)\cdot (2^{7} + 2) + 2) + 2) + 2) + 2,\\
 2\cdot5^{30}={}&2^{2}\cdot \bigl((2 + 2^{5}\cdot (2 + 2^{2}\cdot (2 + 2^{3})))\cdot (2 + 2^{4})\cdot (2 + 2^{8}\cdot (2 + 2^{7}\cdot (2 + 2\cdot (2 + 2^{3})))) + 2\bigr)\\
 &\cdot \bigl(2^{4}\cdot (2 + 2^{5}\cdot (2 + 2^{16}\cdot (2 + 2\cdot (2 + 2^{2})\cdot (2 + 2^{6})))) + 2\bigr) + 2,
 \end{align*}
-which contain $92$ and $85$ copies of $2$ respectively (counting $2^k$ as $k$ copies).
+which contain $91$ and $85$ copies of $2$ respectively (counting $2^k$ as $k$ copies).
 \end{proposition}
 \begin{proof}
 Direct evaluation (by hand or with any arbitrary-precision calculator); both identities are
@@ -394,7 +397,7 @@ Propositions~\ref{prop:cert} and~\ref{prop:cert2} are checked by the kernel (\te
 the formal statements include
 $\neg\,\forall m\,r,\ 1\le r\to \texttt{C2}(2^m6^r)=m+3r$ (and its analogue for $10$),
 the bounds for all $r\ge 16$ (resp.\ $r\ge 10$) and all $m$, and the existence of
-$\lim_r \nt{6^r}/r\in[\log_2 6,139/48]$ and $\lim_r\nt{10^r}/r\in[\log_2 10, 19/5]$
+$\lim_r \nt{6^r}/r\in[\log_2 6,23/8]$ and $\lim_r\nt{10^r}/r\in[\log_2 10, 19/5]$
 (Fekete's lemma, from Mathlib).
 \item Theorem~\ref{thm:A} is verified \emph{unconditionally}, along the route of
 Remark~\ref{rem:nocor4}. Theorem~\ref{thm:zhangcor}(1) (Zhang's Corollary~2) is re-proved,
@@ -443,8 +446,8 @@ of Stolarsky's conjecture or a classification of level~$4$.
 \end{remark}
 
 \begin{question}
-Determine $\lim_r\nt{6^r}/r\in[\log_26,\,139/48]$ and $\lim_r\nt{10^r}/r\in[\log_210,\,19/5]$
-(numerically $[2.585, 2.896]$ and $[3.322, 3.8]$). Is either limit equal to its lower bound?
+Determine $\lim_r\nt{6^r}/r\in[\log_26,\,23/8]$ and $\lim_r\nt{10^r}/r\in[\log_210,\,19/5]$
+(numerically $[2.585, 2.875]$ and $[3.322, 3.8]$). Is either limit equal to its lower bound?
 \end{question}
 
 \begin{remark}

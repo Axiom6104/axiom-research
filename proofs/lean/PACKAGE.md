@@ -19,6 +19,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
 | ‖2^m·6^r‖₂ = m+3r for r ≤ 12 and ‖2^m·10^r‖₂ = m+4r for r ≤ 7 (unconditional) | `C2_two_pow_mul_six_pow_eq_r12`, `C2_two_pow_mul_ten_pow_eq_r7` |
 | Zhang's Corollary 4, via his level-2 classification (re-proved) | `zhangCor4_holds`, `band_invariant` |
 | **Zhang's Theorem 1, both parts, both directions** (his main theorem, literal statement) | `zhang_thm1_1`, `zhang_thm1_2` (`ZhangForms`) |
+| Improved asymptotics: lim ‖6^r‖₂/r ≤ 23/8 = 2.875 (certificate ‖2·3^48‖₂ ≤ 91) | `lim_six_23_8`, `C2_six_pow_48_le_138` (`Asymptotic2.lean`) |
 | Addition-chain length is at most the 2-complexity: ℓ(n) ≤ ‖n‖₂ | `chainLen_le_C2` (`IsChain`, `chainLen`) |
 | **Conditional on Thurber (1973)**, stated literally as the hypothesis `ThurberThm` (ν(n) ≥ 9 ⇒ ℓ(n) ≥ λ(n)+4): ‖2^m 6^r‖₂ = m+3r for r ≤ 14; ‖2^m 10^r‖₂ = m+4r for r ≤ 8 | `C2_two_pow_mul_six_pow_eq_r14`, `C2_two_pow_mul_ten_pow_eq_r8` (generated: `SpecificBoundsT`, `SumCasesT`) |
 
@@ -47,7 +48,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
   | importGraph | `8370c640` |
   | Cli | `50810f72` |
 
-- `audit.expected` SHA-256: `cdaf304cf12feb286edd1a0f9a82259fa2ec4f62213e3c6dcb1b40d8871b92e3`.
+- `audit.expected` SHA-256: `765b78a7e83c7813001341b19c9921c2a3753dcefda89c6cde52895522789a26`.
 
 ## Reproduce
 ```sh

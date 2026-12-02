@@ -85,6 +85,11 @@ Last updated: 2026-11-30 (session 4).
 - **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
+## I: Improved asymptotic bound for 6^r (2026-12-01)
+- **Result:** ‖2·3^48‖₂ ≤ 91 (previously 92), so lim ‖6^r‖₂/r ≤ 23/8 = 2.875 (previously 139/48 ≈ 2.896). Unconditional.
+- **Verification:** formally verified (`lim_six_23_8`); the certificate passes the independent evaluator.
+- **Manuscript:** updated (Theorem 1.4 bound, Proposition 4.3).
+
 ## H: Exact values extended, conditional on Thurber 1973 (2026-12-01)
 - **Result:** assuming Thurber's theorem, transferred to 2-complexity via ℓ ≤ ‖n‖₂:
   - ‖2^m 6^r‖₂ = m + 3r for r ≤ 14;
