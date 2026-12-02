@@ -20,6 +20,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
 | Zhang's Corollary 4, via his level-2 classification (re-proved) | `zhangCor4_holds`, `band_invariant` |
 | **Zhang's Theorem 1, both parts, both directions** (his main theorem, literal statement) | `zhang_thm1_1`, `zhang_thm1_2` (`ZhangForms`) |
 | Addition-chain length is at most the 2-complexity: ℓ(n) ≤ ‖n‖₂ | `chainLen_le_C2` (`IsChain`, `chainLen`) |
+| **Conditional on Thurber (1973)**, stated literally as the hypothesis `ThurberThm` (ν(n) ≥ 9 ⇒ ℓ(n) ≥ λ(n)+4): ‖2^m 6^r‖₂ = m+3r for r ≤ 14; ‖2^m 10^r‖₂ = m+4r for r ≤ 8 | `C2_two_pow_mul_six_pow_eq_r14`, `C2_two_pow_mul_ten_pow_eq_r8` (generated: `SpecificBoundsT`, `SumCasesT`) |
 
 **Definition.** `C2 n := sInf {k | ∃ e : Expr, val2 e = n ∧ e.ones = k}`. Here `Expr` is the type of binary trees with leaves `one` and nodes `add`/`mul`, and `val2` evaluates every leaf as `2`. This is Zhang's definition, "the minimal number of 2's needed to express n … using only addition and multiplication (and parentheses)" (INTEGERS 24 (2024) A109, p. 2). `C2` takes a junk value of 0 when no expression exists (n odd or 0). Every theorem is about even positive n.
 
@@ -46,7 +47,7 @@ This directory is a self-contained Lean 4 project. It formally verifies the resu
   | importGraph | `8370c640` |
   | Cli | `50810f72` |
 
-- `audit.expected` SHA-256: `8e9a89f9c2ec3cba044c2f5823522a7c962144263f2ce804185ed350629150b3`.
+- `audit.expected` SHA-256: `cdaf304cf12feb286edd1a0f9a82259fa2ec4f62213e3c6dcb1b40d8871b92e3`.
 
 ## Reproduce
 ```sh
@@ -84,3 +85,8 @@ Measured on an Apple M1 with 8 GB RAM, Lean run directly under `/usr/bin/time -l
 Three files are produced by scripts. They are untrusted, since Lean checks every proof in them, and their sync is checked in step 5:
 - `AxiomIC/Two/SumCases.lean`, `AxiomIC/Two/SumCasesU.lean`: by `scripts/gen_lean_sumcases.py`;
 - `AxiomIC/Two/SpecificBounds.lean`: by `scripts/gen_lean_specific_bounds.py`.
+
+## Memory note (2026-12-01)
+- The full `lake build` peaked at 2.34 GB RSS, slightly above the 2 GB budget. Compiling `SpecificBoundsT.lean` alone peaked at 2.09 GB.
+- As measured earlier, most of this RSS is shared, memory-mapped Mathlib `.olean` files rather than private memory.
+- Two generated declarations use `set_option maxHeartbeats 1000000`. This only allows more elaboration time; it weakens nothing.

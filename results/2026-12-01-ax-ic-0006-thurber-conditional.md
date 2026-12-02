@@ -39,5 +39,16 @@ p=5: L_p(r) verified for r <= 8; stop: (9, 2, 5, 'METHOD STOPS')
 usage counts: {'exact_levels': 6, 'T3_uses': 11}
 ```
 
+## Formal verification (added the same day)
+The result is now **formally verified, conditional on Thurber's theorem as an explicit hypothesis**.
+- **Hypothesis:** `ThurberThm` (ν(n) ≥ 9 ⇒ ℓ(n) ≥ λ(n) + 4, Thurber's statement taken literally).
+- **Theorems:** `C2_two_pow_mul_six_pow_eq_r14` and `C2_two_pow_mul_ten_pow_eq_r8`.
+- **Bridge:** `thurberT3_of_thm` derives (T3) from the hypothesis via `chainLen_le_C2`.
+- **New hand-written lemmas:** `close3` and `close4_s2` (ThurberTools.lean).
+- **Generated files:** SpecificBoundsT.lean (30 lemmas) and SumCasesT.lean, produced by the `--t3` modes of the generators.
+- **Audit:** `#print axioms` lists only [propext, Classical.choice, Quot.sound].
+- **Memory:** the full build peaked at 2.34 GB RSS (mostly shared memory-mapped files).
+
 ## Caveats
-- The checker is new code and self-reviewed only. Formalizing it in Lean, with (T3) as an explicit hypothesis, is the next step.
+- Thurber's theorem is assumed, not proved here.
+- The Python checker and the Lean proof share the same mathematical strategy. They are therefore not independent derivations, although Lean checks every step.

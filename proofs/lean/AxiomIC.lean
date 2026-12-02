@@ -28,3 +28,4 @@ import AxiomIC.Two.Level2Class
 import AxiomIC.Two.Thm2ExtFull
 import AxiomIC.Two.ZhangThm1
 import AxiomIC.Two.ChainBound
+import AxiomIC.Two.Thm2ExtT

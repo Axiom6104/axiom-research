@@ -69,3 +69,9 @@ def AxiomIC.Two.IsChain : Finset ℕ → Prop :=
 fun S => 1 ∈ S ∧ (∀ c ∈ S, 1 ≤ c) ∧ ∀ c ∈ S, c ≠ 1 → ∃ a ∈ S, ∃ b ∈ S, a + b = c
 @chainLen_le_C2 : ∀ {n : ℕ}, 2 ∣ n → 2 ≤ n → chainLen n ≤ C2 n
 'AxiomIC.Two.chainLen_le_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AxiomIC.Two.ThurberThm : Prop :=
+∀ (n : ℕ), 9 ≤ wt n → Nat.log 2 n + 4 ≤ chainLen n
+C2_two_pow_mul_six_pow_eq_r14 : ThurberThm → ∀ (m r : ℕ), 1 ≤ r → r ≤ 14 → C2 (2 ^ m * 6 ^ r) = m + 3 * r
+C2_two_pow_mul_ten_pow_eq_r8 : ThurberThm → ∀ (m r : ℕ), 1 ≤ r → r ≤ 8 → C2 (2 ^ m * 10 ^ r) = m + 4 * r
+'AxiomIC.Two.C2_two_pow_mul_six_pow_eq_r14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AxiomIC.Two.C2_two_pow_mul_ten_pow_eq_r8' depends on axioms: [propext, Classical.choice, Quot.sound]

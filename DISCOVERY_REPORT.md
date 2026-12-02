@@ -90,7 +90,7 @@ Last updated: 2026-11-30 (session 4).
   - ‖2^m 6^r‖₂ = m + 3r for r ≤ 14;
   - ‖2^m 10^r‖₂ = m + 4r for r ≤ 8;
   - the first failure of Zhang's Conjecture 2 is bracketed in [15, 16] and [9, 10].
-- **Status:** computer-assisted, conditional, not formalized. See `results/2026-12-01-ax-ic-0006-thurber-conditional.md`.
+- **Status:** **formally verified, conditional on Thurber's theorem as an explicit Lean hypothesis** (`ThurberThm`). Theorems: `C2_two_pow_mul_six_pow_eq_r14`, `C2_two_pow_mul_ten_pow_eq_r8`. See `results/2026-12-01-ax-ic-0006-thurber-conditional.md`. Manuscript Remark 7.1 added.
 
 ## G: Addition-chain connection (2026-12-01)
 - **Bound:** ℓ(n) ≤ ‖n‖₂ is formally verified (`chainLen_le_C2`). It is elementary and not claimed as new.

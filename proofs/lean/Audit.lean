@@ -77,3 +77,10 @@ open AxiomIC AxiomIC.Two
 #print AxiomIC.Two.IsChain
 #check @chainLen_le_C2
 #print axioms chainLen_le_C2
+
+-- CONDITIONAL on Thurber (1973), stated literally as the hypothesis `ThurberThm`
+#print AxiomIC.Two.ThurberThm
+#check @C2_two_pow_mul_six_pow_eq_r14
+#check @C2_two_pow_mul_ten_pow_eq_r8
+#print axioms C2_two_pow_mul_six_pow_eq_r14
+#print axioms C2_two_pow_mul_ten_pow_eq_r8

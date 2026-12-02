@@ -429,6 +429,19 @@ What is the least $r$ for which $\nt{2^m6^r}<m+3r$ for some $m$? It lies in $[13
 Likewise for $10^r$, where it lies in $[8,10]$.
 \end{question}
 
+\begin{remark}[A conditional improvement]\label{rem:thurber}
+Assume Thurber's theorem~\cite{Thu73}: $\nu(n)\ge 9\Rightarrow\ell(n)\ge\lambda(n)+4$. By
+Remark~\ref{rem:chains}, an even $n$ with $\wt(n)\ge 9$ then satisfies $8n\le 2^{\nt{n}}$.
+With this extra input, the method of Theorem~\ref{thm:A} goes one level further. In the sum
+case $\Lambda=4$, $y=2$, the number $x\equiv 2\pmod 4$ splits as $a+b$ with $b<32$, and
+the summand $a$ is handled by Thurber's bound, Corollary~4 or Corollary~2. The result is
+$\nt{2^m6^r}=m+3r$ for $r\le 14$ and $\nt{2^m10^r}=m+4r$ for $r\le 8$, so the brackets in
+the first question shrink to $[15,16]$ and $[9,10]$. This is formalized in Lean with
+Thurber's theorem as an explicit hypothesis (\texttt{ThurberThm}); Thurber's theorem itself
+is not formalized. The method stops at $\Lambda=5$, which would need the open case $m=4$
+of Stolarsky's conjecture or a classification of level~$4$.
+\end{remark}
+
 \begin{question}
 Determine $\lim_r\nt{6^r}/r\in[\log_26,\,139/48]$ and $\lim_r\nt{10^r}/r\in[\log_210,\,19/5]$
 (numerically $[2.585, 2.896]$ and $[3.322, 3.8]$). Is either limit equal to its lower bound?

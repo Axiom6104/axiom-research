@@ -38,6 +38,14 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, d)
+- **Formalized:** exact values 6^r for r ≤ 14 and 10^r for r ≤ 8, conditional on `ThurberThm` (Thurber 1973, literal statement). Audit: 23 theorems.
+- **Next options:**
+  - (a) Formalize Thurber's m = 3 proof. It is long (14 pages of case analysis) and probably too costly.
+  - (b) Push to Λ = 5. This needs m = 4 of Stolarsky's conjecture (open) or level-4 structure.
+  - (c) Read Altman's dissertation section on addition chains.
+  - (d) Look for whether a 2-complexity-specific argument can prove T3 directly. Formula chains are special, so this may be easier than Thurber's general result.
+
 ## Latest (2026-12-01, c)
 - Conditional on Thurber 1973 (read in full): exact values extend to 6^r for r ≤ 14 and 10^r for r ≤ 8. The brackets become [15, 16] and [9, 10]. Computer-assisted, not formalized.
 - **Next:** formalize this, with T3 as a hypothesis (`ThurberT3 : ∀ n, 2 ∣ n → 9 ≤ wt n → 8 * n ≤ 2 ^ C2 n`), by extending the generators gen_lean_sumcases.py and gen_lean_specific_bounds.py. This mirrors the ZhangCor4 route.

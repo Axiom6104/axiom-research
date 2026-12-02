@@ -53,7 +53,8 @@ if [ -z "$PY" ] || ! [ -x "$PY" ]; then
 fi
 for spec in "gen_lean_sumcases.py:SumCases" "gen_lean_sumcases.py --unconditional:SumCasesU" \
             "gen_lean_specific_bounds.py:SpecificBounds" "gen_lean_specific_bounds.py --cor4:SpecificBounds4" \
-            "gen_lean_sumcases.py --ext:SumCasesX"; do
+            "gen_lean_sumcases.py --ext:SumCasesX" "gen_lean_specific_bounds.py --t3:SpecificBoundsT" \
+            "gen_lean_sumcases.py --t3:SumCasesT"; do
   gen=${spec%%:*}; file=${spec##*:}
   # shellcheck disable=SC2086
   "$PY" "$ROOT"/scripts/$gen 2>/dev/null | diff -q - "AxiomIC/Two/$file.lean" > /dev/null \
