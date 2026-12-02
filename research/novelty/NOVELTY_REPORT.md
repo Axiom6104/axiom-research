@@ -51,3 +51,4 @@
   - This does not affect our counterexamples or exact values. It does mean that our "from-scratch" Corollary 4 formalization proves something derivable from older chain theory.
   - The manuscript now says so (Remark 2.3).
 - **Action before submission:** search for whether ℓ(n) ≤ ‖n‖ (or ‖n‖₂) and its use for integer complexity appear in the literature (Altman, Zelinsky, Guy).
+- **Search, 2026-12-01:** Altman's PhD dissertation (Univ. of Michigan, Deep Blue 2027.42/108986) reportedly has a section titled "Comparison of addition chain complexity and integer complexity". This is [SEC], from a search summary; the PDF could not be fetched because the server returned an HTML page. It very likely contains ℓ(n) ≤ ‖n‖-type inequalities. **Treat Theorem A (ℓ ≤ ‖n‖₂) as presumably known.** Before submission, read that section and cite it in Remark 2.3.
