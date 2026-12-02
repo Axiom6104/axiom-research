@@ -141,3 +141,14 @@ reduction shows that the finite check suffices.
 - **Next:**
   1. Done: exponent constraints (`experiments/python/level3_constraints.py`).
   2. Attempt the proof along the lines of Level2Class.lean (band invariant).
+
+## AX-IC-0011: level controls the distance below the next power of 2
+- **Statement:** if n is even, not a power of 2, and level(n) ≤ L, then n ≤ 2^(M(n)+1)·(1 − 2^(−2^L)). Equality holds iff n = 2^j(2^(2^L) − 1).
+- **Proposed:** 2026-12-01. **Status:** Computationally supported for L ≤ 4 (n ≤ 2·10⁹, where the extremal cases are attained exactly). L = 5 is outside the range.
+- **Why it matters:**
+  - It controls carries in products, which are the crux of a direct proof of T3, and of AX-IC-0008 more generally.
+  - It is a "mantissa analogue" of AX-IC-0008: the number 1^w0^k (w ones) violates it at level L exactly when w > 2^L.
+- **Proof ideas:**
+  - L ≤ 2 should follow from Zhang's forms; this is a formalizable next step.
+  - The general case needs a Diophantine-type control: how well can level-L numbers approximate 2/m(a)?
+- **Originality:** not checked. An addition-chain analogue (numbers with L small steps) may exist in the literature.

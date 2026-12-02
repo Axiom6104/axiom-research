@@ -38,6 +38,13 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, h)
+- **Carry crux data:**
+  - (2,2) carry products have weight ≤ 8.
+  - (1,3) carry products exist only for y ≤ 7, and all have weight ≤ 8.
+- **New conjecture AX-IC-0011:** at level L, max mantissa = 2 − 2^(1−2^L), extremal 2^j(2^(2^L)−1); verified for L ≤ 4. See `results/2026-12-01-max-mantissa.md`.
+- **Next:** prove AX-IC-0011 for L ≤ 2 from Zhang's forms (Lean), then attack L = 3.
+
 ## Latest (2026-12-01, g)
 - **AX-IC-0010 registered:** level 3 has 15 expression shapes. The list saturates by n = 36,720, with nothing new to 2·10⁹. Script: `experiments/python/level3_shapes.py`.
 - **Exponent analysis done:** 5 free shapes and 10 carry shapes (finite pattern unions); max weight 8 everywhere.
