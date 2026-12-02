@@ -131,6 +131,7 @@ reduction shows that the finite check suffices.
 - **AX-IC-0006 update (2026-12-01):** conditional on Thurber 1973 (T3: wt ≥ 9 ⇒ level ≥ 4), the exact values extend to 6^r for r ≤ 14 and 10^r for r ≤ 8. This is formally verified in Lean, with Thurber's theorem as an explicit hypothesis (`C2_two_pow_mul_six_pow_eq_r14`, `C2_two_pow_mul_ten_pow_eq_r8`). The method stops at Λ = 5, which would need the open case m = 4 of Thurber's conjecture, or a level-4 analysis.
 
 ## AX-IC-0010: level-3 shape classification
+- **Status update (2026-12-02):** **computer-assisted proof** (`proofs/informal/level3_classification.md`). It is exact-arithmetic Python plus sympy, not formalized, and self-reviewed only, so independent review is needed. Consequences: T3 (wt ≥ 9 ⇒ level ≥ 4) without Thurber, and AX-IC-0011 at L = 3.
 - **Statement:** an even n has level(n) ≤ 3 iff n has an expression of one of the 15 shapes in `results/2026-12-01-level3-data.md` (or a level ≤ 2 form) using at most M(n) + 3 twos. Here each P is a product of k ≥ 1 twos.
 - **Proposed:** 2026-12-01. Status: **Computationally supported** (n ≤ 2·10⁹; the shape list saturates by n = 36,720).
   - A bounded closure check of the induction step finds 0 failures in 127,969 combinations, with values up to about 2^60, and passes a mutation test.

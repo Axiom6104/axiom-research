@@ -85,6 +85,13 @@ Last updated: 2026-11-30 (session 4).
 - **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
+## J: Level-3 classification, computer-assisted proof (2026-12-02)
+- **Result:** every even n of level ≤ 3 is 2^j times an instance of one of 19 explicit shapes. This is the level-3 analogue of Zhang's Theorem 1.
+- **Consequences:**
+  - wt ≥ 9 ⇒ level ≥ 4, independent of Thurber 1973.
+  - Hence, *computer-assisted*, ‖2^m 6^r‖₂ = m + 3r for r ≤ 14 and ‖2^m 10^r‖₂ = m + 4r for r ≤ 8. This combines the Lean theorems with hypothesis T3 and this proof of T3.
+- **Status:** not formalized; self-reviewed only, so independent review is needed. A soundness bug (missing δ ≤ 0 check) was found in self-review and fixed before the final run.
+
 ## I: Improved asymptotic bound for 6^r (2026-12-01)
 - **Result:** ‖2·3^48‖₂ ≤ 91 (previously 92), so lim ‖6^r‖₂/r ≤ 23/8 = 2.875 (previously 139/48 ≈ 2.896). Unconditional.
 - **Verification:** formally verified (`lim_six_23_8`); the certificate passes the independent evaluator.

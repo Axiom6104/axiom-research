@@ -38,6 +38,14 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-02, k)
+- **AX-IC-0010 has a computer-assisted proof** (run 3, 0 failures; `proofs/informal/level3_classification.md`).
+  - Gives T3 without Thurber, and so the 6^r (r ≤ 14) and 10^r (r ≤ 8) exact values computer-assisted (via the Lean hypothesis ThurberT3).
+- **Next:**
+  1. An independent re-check, e.g. a second implementation or a different lookup method.
+  2. Formalize via a generator: case lemmas, with Lean checking polynomial identities by `ring` and inequalities by `omega`/`norm_num`.
+  3. Update the manuscript only after review.
+
 ## Latest (2026-12-01, j)
 - **Rigorous (computer-assisted, exact arithmetic):** shape validity patterns are exact for all exponents, and every valid shape value has wt ≤ 8. So AX-IC-0010 ⇒ T3 ⇒ the 6^r (r ≤ 14) and 10^r (r ≤ 8) values become unconditional.
 - **Remaining gap:** completeness of the shape list (the induction step with unbounded parameters).
