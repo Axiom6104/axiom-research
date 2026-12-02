@@ -187,3 +187,4 @@ All were corrected before commit.
 - 2026-12-01: AX-IC-0010 exponent analysis: 5 free shapes and 10 carry shapes (validity determined by truncated exponents); max weight 8 over all valid tuples. So AX-IC-0010 would give T3 unconditionally.
 - 2026-12-01: Direct T3 proof analysis: sums and carry-free products are easy; the crux is carry products (2,2) and (1,3). 1,682 level-3 odd parts have mantissa > 4/3, so there is no small top form. Plan: adapt Altman–Zelinsky bounded-defect machinery to base 2.
 - 2026-12-01: AX-IC-0011 (max mantissa at level L is 2 − 2^(1−2^L), extremal 2^j(2^(2^L)−1)), verified for L ≤ 4. Carry-product data: weight ≤ 8 in the (2,2) and (1,3) cases; (1,3) carries need y ≤ 7.
+- 2026-12-01: AX-IC-0011 formally verified for L = 1, 2 (MantissaBound.lean). Audit: 25 theorems.

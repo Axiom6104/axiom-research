@@ -88,3 +88,8 @@ open AxiomIC AxiomIC.Two
 -- improved asymptotic bound: lim ‖6^r‖₂/r ≤ 23/8
 #check @lim_six_23_8
 #print axioms lim_six_23_8
+
+-- AX-IC-0011 for levels 1 and 2 (mantissa bounds, sharp)
+#check @mantissa_level1
+#check @mantissa_level2
+#print axioms mantissa_level2
