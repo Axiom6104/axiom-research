@@ -148,7 +148,9 @@ def verify(shape, pat, Ts, tsh, te0, tk0, tv0, v0, k0, Bcols, dcol, large, base)
                     for j in range(len(te0)))
     slope = [sum(col) - 1 - dc for col, dc in zip(Bcols, dcol)]
     val_corner = (tk0 - k0 - d0) + sum(s * (Ts[i] - base[i]) for s, i in zip(slope, large))
-    return corner_ok and all(s <= 0 for s in slope) and val_corner <= 0
+    delta_corner = d0 + sum(dc * (Ts[i] - base[i]) for dc, i in zip(dcol, large))
+    delta_ok = all(dc <= 0 for dc in dcol) and delta_corner <= 0   # target <= source on region
+    return corner_ok and delta_ok and all(s <= 0 for s in slope) and val_corner <= 0
 
 
 LOOK2 = None
@@ -208,7 +210,8 @@ def point_ok(shape, pat):
     lv = k - M_(v)
     if lv > 3:
         return True                       # not a level <= 3 combination: nothing to show
-    return any(kk - M_(tv) <= lv for (_, _, kk, tv) in LOOK.get(odd(v), []))
+    look = LOOK if LOOK2 is None else LOOK2
+    return any(kk - M_(tv) <= lv and tv <= v for (_, _, kk, tv) in look.get(odd(v), []))
 
 
 stats = defaultdict(int)
@@ -236,6 +239,14 @@ def handle(shape, pat, Ts, depth=0):
             if try_close(shape, pat, Ts, LOOK2):
                 stats["symbolic_closed_extended"] += 1
                 return
+            for i, c in enumerate(pat):
+                if c is None and Ts[i] < TMAX:
+                    stats["symbolic_refined"] += 1
+                    q = list(pat); q[i] = Ts[i]
+                    handle(shape, tuple(q), Ts, depth + 1)
+                    T2 = list(Ts); T2[i] = Ts[i] + 1
+                    handle(shape, pat, tuple(T2), depth + 1)
+                    return
             stats["symbolic_FAIL"] += 1
             bad.append(("symbolic", shape, pat, Ts))
         return
