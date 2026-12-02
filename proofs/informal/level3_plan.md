@@ -31,3 +31,12 @@ where Band3 k v means that v is TopForm or Form2 (the level ≤ 2 cases already 
 
 ## Status
 Not started in Lean. The data and the case structure are established (see `results/2026-12-01-level3-data.md` and `results/2026-12-01-max-mantissa.md`).
+
+## Worked sub-case: (2,2) carry for B × B (2026-12-01)
+- **Setup.** Take a = 2^d(2^α+1)(2^β+1) and b = 2^e(2^γ+1)(2^δ+1), with α < β and γ < δ. A carry means (1+2^(−α))(1+2^(−β))(1+2^(−γ))(1+2^(−δ)) > 2.
+- **α = 1 or γ = 1.** If α, γ ≥ 2, the product is at most (5/4)(9/8)(5/4)(9/8) ≈ 1.977 < 2.
+- **Case α = γ = 1.** The value is 9·(2^β+1)(2^δ+1)·2^j, so wt ≤ wt(9)·2·2 = 8.
+- **Case α = 1, γ ≥ 2.** Then (1+2^(−β))(1+2^(−γ))(1+2^(−δ)) > 4/3, which forces small exponents. For example, γ = 2 needs min(β, δ) small. The value becomes C·(2^x+1) with C from a finite list (45, 75, 135, …, each of weight ≤ 4), so wt ≤ 8.
+- **General method.** Fix the forced-small exponents, write the value as C·∏(2^(x_i)+1) over the free exponents, and use submultiplicativity: wt ≤ wt(C)·2^(#free). Check wt(C)·2^(#free) ≤ 8 over the finite list of C. Where this crude bound fails, refine with exact weights for small free exponents.
+- **Limitation.** This handles the weight bound. The full invariant (Band3) also needs the product to be identified as one of the 15 shapes, which works the same way.
+- **Note on (1,3).** Weight plus the mantissa bound alone cannot close the (1,3) carry case. They give y ≤ 7 but only wt ≤ 16. The shape structure of b is needed.
