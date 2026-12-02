@@ -40,7 +40,10 @@
 
 ## Latest (2026-12-01, e)
 - **lim ‖6^r‖₂/r ≤ 23/8:** new depth-3 certificate ‖2·3^48‖₂ ≤ 91, formal `lim_six_23_8`. Audit: 24 theorems.
-- **Search frontier:** a depth-3 search for 10^r (r = 24, 30, 36) was launched. Deeper searches at r = 72 and 96 are untried.
+- **Search frontier:**
+  - Depth 3 for 10^r: no gain (ratio 3.8 at best).
+  - 2·3^72 at depth 3: exceeded the 80-minute time box; inconclusive.
+  - Idea: a dedicated cyclotomic search. Build 2·3^r = 2 + 2∏Φ_d(3), recursively choosing groupings of the Φ_d(3) into even factors; it is cheaper than a generic search.
 
 ## Latest (2026-12-01, d)
 - **Formalized:** exact values 6^r for r ≤ 14 and 10^r for r ≤ 8, conditional on `ThurberThm` (Thurber 1973, literal statement). Audit: 23 theorems.

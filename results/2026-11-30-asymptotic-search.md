@@ -71,3 +71,4 @@ p=5 r=24 depth=3: ||2p^r|| <= 69 (conj 73); ||(2p)^r|| <= 92; ratio 3.8333; 6.4s
 p=5 r=36 depth=3: ||2p^r|| <= 103 (conj 109); ||(2p)^r|| <= 138; ratio 3.8333; 586.6s
 ```
   - Peak RSS 1.91 GB, including the memory-mapped table.
+- **Depth 3 for 2·3^72 (2026-12-01):** stopped after 80 min without a result, at 1.05 GB RSS, under the time box. Inconclusive. A larger budget, or a search that exploits the cyclotomic structure directly, would be needed.
