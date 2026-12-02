@@ -64,3 +64,10 @@ p=3 r=56 depth=3: ||2p^r|| <= 110 (conj 113); ||(2p)^r|| <= 165; ratio 2.9464; 4
   - It is checked by Lean `decide` (`cert3_48b_spec`).
 - **Consequence:** **lim ‖6^r‖₂/r ≤ 23/8 = 2.875** (formal: `lim_six_23_8`), improving 139/48 ≈ 2.8958.
 - **Caveat:** the search remains heuristic, and the bound is not claimed to be optimal.
+- **Depth 3 for p = 5 (2026-12-01):** no improvement on 19/5.
+```
+p=5 r=30 depth=3: ||2p^r|| <= 85 (conj 91); ||(2p)^r|| <= 114; ratio 3.8000; 88.4s
+p=5 r=24 depth=3: ||2p^r|| <= 69 (conj 73); ||(2p)^r|| <= 92; ratio 3.8333; 6.4s
+p=5 r=36 depth=3: ||2p^r|| <= 103 (conj 109); ||(2p)^r|| <= 138; ratio 3.8333; 586.6s
+```
+  - Peak RSS 1.91 GB, including the memory-mapped table.
