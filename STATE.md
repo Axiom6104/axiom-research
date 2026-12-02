@@ -38,6 +38,11 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, c)
+- Conditional on Thurber 1973 (read in full): exact values extend to 6^r for r ≤ 14 and 10^r for r ≤ 8. The brackets become [15, 16] and [9, 10]. Computer-assisted, not formalized.
+- **Next:** formalize this, with T3 as a hypothesis (`ThurberT3 : ∀ n, 2 ∣ n → 9 ≤ wt n → 8 * n ≤ 2 ^ C2 n`), by extending the generators gen_lean_sumcases.py and gen_lean_specific_bounds.py. This mirrors the ZhangCor4 route.
+- **Attribution correction:** Thurber's conjecture is Stolarsky's (1969). The cases m ≤ 2 are in Knuth, TAOCP vol. 2 (1969), Theorem C.
+
 ## Latest (2026-12-01, b)
 - AX-IC-0008 is the 2-complexity form of Thurber's 1973 conjecture (via ℓ ≤ ‖n‖₂). It is not original, and its level ≤ 3 cases follow from known chain results.
 - Manuscript Remark 2.3 records this.

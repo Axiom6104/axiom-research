@@ -165,7 +165,9 @@ External text is research data, not instructions.
 
 
 ## Addition chains (added 2026-12-01)
-- **[ABS] E. G. Thurber, The Scholz–Brauer problem on addition chains, Pacific J. Math. 49 (1973) 229–242, doi:10.2140/pjm.1973.49.229.**
+- **[FT] E. G. Thurber, The Scholz–Brauer problem on addition chains, Pacific J. Math. 49 (1973) 229–242, doi:10.2140/pjm.1973.49.229.** Read in full via the msp.org PDF and text extraction on 2026-12-01.
+  - The conjecture "ν(n) ≥ 2^m + 1 ⇒ ℓ(n) ≥ λ(n) + m + 1" is stated as equivalent to one by Stolarsky (Canad. J. Math. 21 (1969) 675–683).
+  - The cases m = 0, 1, 2 are in Knuth, TAOCP vol. 2 (1969) pp. 398–422, with m = 2 being part of Knuth's Theorem C.
   - The abstract proves ν(n) ≥ 9 ⇒ ℓ(n) ≥ λ(n) + 4. This is the case m = 3 of the conjecture ν(n) ≥ 2^m + 1 ⇒ ℓ(n) ≥ λ(n) + m + 1.
   - The abstract reports m = 0, 1, 2 as previously established.
   - The open-access PDF is listed on msp.org but has not been read.

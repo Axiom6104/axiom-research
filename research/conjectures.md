@@ -127,3 +127,5 @@ reduction shows that the finite check suffices.
 - **Consequence (conditional on Schönhage 1975, [SEC]):** wt(n) < 2^(level(n) + 2.13) for all even n, which is AX-IC-0008 up to a factor of 4.38.
 - **Also:** the constant-free chain conjecture ([SEC], Flammenkamp) implies AX-IC-0008.
 - **Originality:** probably folklore; not claimed as new.
+
+- **AX-IC-0006 update (2026-12-01):** conditional on Thurber 1973 (T3: wt ≥ 9 ⇒ level ≥ 4), the exact values extend to 6^r for r ≤ 14 and 10^r for r ≤ 8. This is computer-assisted (`verification/check_ax_ic_0006_thurber.py`) and not formalized. The method stops at Λ = 5, which would need the open case m = 4 of Thurber's conjecture, or a level-4 analysis.

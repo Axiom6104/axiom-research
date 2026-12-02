@@ -85,6 +85,13 @@ Last updated: 2026-11-30 (session 4).
 - **Bracket:** the least failing exponent lies in **[13, 16] for 6^r and [8, 10] for 10^r** (D2b, D1; unconditional and formally verified).
 - **Data** (exact, to 2·10⁹): no deficit for r ≤ 15 (6^r) or r ≤ 9 (10^r) at the accessible m. This is **evidence only**.
 
+## H: Exact values extended, conditional on Thurber 1973 (2026-12-01)
+- **Result:** assuming Thurber's theorem, transferred to 2-complexity via ℓ ≤ ‖n‖₂:
+  - ‖2^m 6^r‖₂ = m + 3r for r ≤ 14;
+  - ‖2^m 10^r‖₂ = m + 4r for r ≤ 8;
+  - the first failure of Zhang's Conjecture 2 is bracketed in [15, 16] and [9, 10].
+- **Status:** computer-assisted, conditional, not formalized. See `results/2026-12-01-ax-ic-0006-thurber-conditional.md`.
+
 ## G: Addition-chain connection (2026-12-01)
 - **Bound:** ℓ(n) ≤ ‖n‖₂ is formally verified (`chainLen_le_C2`). It is elementary and not claimed as new.
 - **Consequences:**
