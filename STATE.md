@@ -41,7 +41,10 @@
 ## Latest (2026-12-01, g)
 - **AX-IC-0010 registered:** level 3 has 15 expression shapes. The list saturates by n = 36,720, with nothing new to 2·10⁹. Script: `experiments/python/level3_shapes.py`.
 - **Exponent analysis done:** 5 free shapes and 10 carry shapes (finite pattern unions); max weight 8 everywhere.
-- **Next:** prove AX-IC-0010, i.e. a band invariant for level 3 modelled on Level2Class.lean. Proving it gives T3 unconditionally.
+- **Next:** prove T3 directly, or AX-IC-0010.
+  - The crux is identified: product cases with a carry. The (2,2) case is finite. The (1,3) case needs y-splitting, since level-3 numbers with mantissa > 4/3 are numerous (1,682 odd parts).
+  - Framework: adapt Altman–Zelinsky's bounded-defect method (Thm 4.4) and Altman 2018's low-defect polynomials to base 2.
+  - Estimated as a large, multi-session project. The best plan is a Lean generator in the style of SpecificBounds.
 
 ## Latest (2026-12-01, f)
 - **OP-9 (level-3 classification):**
