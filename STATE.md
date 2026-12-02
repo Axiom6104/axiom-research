@@ -38,6 +38,10 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, j)
+- **Rigorous (computer-assisted, exact arithmetic):** shape validity patterns are exact for all exponents, and every valid shape value has wt ≤ 8. So AX-IC-0010 ⇒ T3 ⇒ the 6^r (r ≤ 14) and 10^r (r ≤ 8) values become unconditional.
+- **Remaining gap:** completeness of the shape list (the induction step with unbounded parameters).
+
 ## Latest (2026-12-01, i)
 - **Closure check:** AX-IC-0010 is closed under the induction step on bounded parameters (0 failures in 128k combinations; the mutation test is sensitive).
 - **Validation:** the level-2 shapes reproduce Zhang's forms exactly.

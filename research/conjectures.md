@@ -135,6 +135,7 @@ reduction shows that the finite check suffices.
 - **Proposed:** 2026-12-01. Status: **Computationally supported** (n ≤ 2·10⁹; the shape list saturates by n = 36,720).
   - A bounded closure check of the induction step finds 0 failures in 127,969 combinations, with values up to about 2^60, and passes a mutation test.
   - The same method reproduces Zhang's level-2 forms exactly.
+  - **Proved (computer-assisted, exact):** every valid shape instance, for all exponents, has weight ≤ 8, and validity is determined by finitely many patterns (`level3_patterns_rigorous.py`). So AX-IC-0010 ⇒ T3; only completeness remains.
 - **The "if" direction is trivial**, since an expression is an upper bound. The content is the "only if" direction.
 - **Why it matters:**
   - Together with explicit exponent constraints, it would be the level-3 analogue of Zhang's Theorem 1.

@@ -189,3 +189,4 @@ All were corrected before commit.
 - 2026-12-01: AX-IC-0011 (max mantissa at level L is 2 − 2^(1−2^L), extremal 2^j(2^(2^L)−1)), verified for L ≤ 4. Carry-product data: weight ≤ 8 in the (2,2) and (1,3) cases; (1,3) carries need y ≤ 7.
 - 2026-12-01: AX-IC-0011 formally verified for L = 1, 2 (MantissaBound.lean). Audit: 25 theorems.
 - 2026-12-01: Level-1/2 shapes reproduce Zhang's forms exactly. Bounded closure check of AX-IC-0010: 0 failures in 127,969 combinations (values to about 2^60); the mutation test is sensitive.
+- 2026-12-01: Rigorous pattern analysis: validity patterns are exact for all exponents; every valid shape value has wt ≤ 8 (exact, computer-assisted). AX-IC-0010 completeness is now the only gap to unconditional T3.
