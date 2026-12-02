@@ -40,7 +40,8 @@
 
 ## Latest (2026-12-01, g)
 - **AX-IC-0010 registered:** level 3 has 15 expression shapes. The list saturates by n = 36,720, with nothing new to 2·10⁹. Script: `experiments/python/level3_shapes.py`.
-- **Next:** exponent constraints per shape, then the proof (multi-session).
+- **Exponent analysis done:** 5 free shapes and 10 carry shapes (finite pattern unions); max weight 8 everywhere.
+- **Next:** prove AX-IC-0010, i.e. a band invariant for level 3 modelled on Level2Class.lean. Proving it gives T3 unconditionally.
 
 ## Latest (2026-12-01, f)
 - **OP-9 (level-3 classification):**

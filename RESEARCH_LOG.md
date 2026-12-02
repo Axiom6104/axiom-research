@@ -184,3 +184,4 @@ All were corrected before commit.
 - 2026-12-01: Depth-3 heuristic search: ‖2·3^48‖₂ ≤ 91, so lim ‖6^r‖₂/r ≤ 23/8 = 2.875 (was 139/48). Certificate verified by the evaluator and by Lean (Asymptotic2.lean, lim_six_23_8). Manuscript updated. r = 56 gives no improvement (ratio 2.946).
 - 2026-12-01: Level-3 data: 10,395 odd parts (weights 4–8). The triple-product form covers 369/624 at weight 8, so a classification needs many families. Memory overrun of 2.93 GB in the scan (FA-8, fixed by smaller chunks).
 - 2026-12-01: AX-IC-0010: level-3 optimal expressions fall into 15 shapes (saturated by n = 36,720; none new to 2·10⁹).
+- 2026-12-01: AX-IC-0010 exponent analysis: 5 free shapes and 10 carry shapes (validity determined by truncated exponents); max weight 8 over all valid tuples. So AX-IC-0010 would give T3 unconditionally.

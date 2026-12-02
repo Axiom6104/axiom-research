@@ -137,6 +137,7 @@ reduction shows that the finite check suffices.
 - **Why it matters:**
   - Together with explicit exponent constraints, it would be the level-3 analogue of Zhang's Theorem 1.
   - It would give wt ≤ 8 at level 3 directly (T3 without Thurber). That would make the exact values for 6^r (r ≤ 14) and 10^r (r ≤ 8) unconditional.
+- **Exponent analysis (2026-12-01):** 5 shapes are free families. 10 are "carry" families, each a finite union of small-exponent patterns (thresholds 4–9). Every valid tuple has weight ≤ 8 (checked to exponent 16).
 - **Next:**
-  1. Derive the exponent constraints for each shape (the condition k ≤ ⌈log₂ v⌉ + 2).
+  1. Done: exponent constraints (`experiments/python/level3_constraints.py`).
   2. Attempt the proof along the lines of Level2Class.lean (band invariant).
