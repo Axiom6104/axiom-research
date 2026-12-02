@@ -52,3 +52,14 @@
   - The manuscript now says so (Remark 2.3).
 - **Action before submission:** search for whether ℓ(n) ≤ ‖n‖ (or ‖n‖₂) and its use for integer complexity appear in the literature (Altman, Zelinsky, Guy).
 - **Search, 2026-12-01:** Altman's PhD dissertation (Univ. of Michigan, Deep Blue 2027.42/108986) reportedly has a section titled "Comparison of addition chain complexity and integer complexity". This is [SEC], from a search summary; the PDF could not be fetched because the server returned an HTML page. It very likely contains ℓ(n) ≤ ‖n‖-type inequalities. **Treat Theorem A (ℓ ≤ ‖n‖₂) as presumably known.** Before submission, read that section and cite it in Remark 2.3.
+
+## AX-IC-0011 (max mantissa per level): search 2026-12-01
+- **Search:** web search for addition-chain or small-step bounds on how close n can be to a power of 2, and for the extremal family 2^(2^m) − 1.
+- **Found:**
+  - Work on ℓ(2^n − 1) and the Scholz conjecture: arXiv:2108.07720, Tall arXiv:2302.02143.
+  - Distribution results: arXiv:2504.07332.
+  - None states a mantissa bound in terms of small steps or level.
+- **Assessment:** to the best of our knowledge, AX-IC-0011 does not appear in the sources reviewed.
+- **Still to check:**
+  - Knuth TAOCP 4.6.3 (small-step theory: Theorem C and the structure of chains with few small steps). This is likely to contain the chain analogue for ≤ 2 small steps.
+  - Altman's papers, which may contain integer-complexity analogues.
