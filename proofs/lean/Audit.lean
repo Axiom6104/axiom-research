@@ -72,3 +72,8 @@ open AxiomIC AxiomIC.Two
 #check @zhang_thm1_2
 #print axioms zhang_thm1_1
 #print axioms zhang_thm1_2
+
+-- 2-complexity bounds addition-chain length: ℓ(n) ≤ ‖n‖₂
+#print AxiomIC.Two.IsChain
+#check @chainLen_le_C2
+#print axioms chainLen_le_C2

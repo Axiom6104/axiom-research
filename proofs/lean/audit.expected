@@ -65,3 +65,7 @@ fun m n =>
 @zhang_thm1_2 : ∀ {n m : ℕ}, 2 ∣ n → 2 ^ m < n → n ≤ 2 ^ (m + 1) → (C2 n = m + 2 ↔ ZhangForms m n)
 'AxiomIC.Two.zhang_thm1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AxiomIC.Two.zhang_thm1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AxiomIC.Two.IsChain : Finset ℕ → Prop :=
+fun S => 1 ∈ S ∧ (∀ c ∈ S, 1 ≤ c) ∧ ∀ c ∈ S, c ≠ 1 → ∃ a ∈ S, ∃ b ∈ S, a + b = c
+@chainLen_le_C2 : ∀ {n : ℕ}, 2 ∣ n → 2 ≤ n → chainLen n ≤ C2 n
+'AxiomIC.Two.chainLen_le_C2' depends on axioms: [propext, Classical.choice, Quot.sound]

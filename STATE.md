@@ -38,7 +38,15 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
-## BLOCKER (latest)
+## Latest (2026-12-01)
+- **AX-IC-0008:** 0 violations for even n ≤ 2·10⁹. Use the in-memory engine check; no table is written to disk.
+- **AX-IC-0009:** ℓ(n) ≤ ‖n‖₂, formally verified. With Schönhage [SEC], AX-IC-0008 holds up to a factor of 4.38.
+- **Disk:** 13 GB free on 2026-12-01, still below the 15 GB threshold for heavy jobs.
+- **Next:**
+  1. Read Schönhage's 1975 paper, or a reliable secondary source, at full text. Upgrade [SEC] and check whether his method adapts to formulas without the constant.
+  2. Possibly formalize Corollary B with Schönhage's bound as an explicit hypothesis.
+
+## BLOCKER (earlier)
 - **When disk is low,** run the verification with `SKIP_CACHE_GET=1 scripts/verify_lean_package.sh`. Otherwise `lake exe cache get` re-downloads about 0.5 GB to ~/.cache/mathlib; this happened once and was removed again.
 - **Latest:** Zhang's Theorem 1 is fully formalized (`zhang_thm1_1`, `zhang_thm1_2`); commit `bdcc844`.
 - **The disk is nearly full** (about 0.84 GB free). The causes are outside the project: a staged macOS update and user caches. Do not run builds or tables until there is at least 15 GB free.

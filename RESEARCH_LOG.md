@@ -177,3 +177,4 @@ All were corrected before commit.
 - **AX-IC-0008** (conjecture): wt(n) ≤ 2^level(n). 0 violations for even n ≤ 10⁸, tight at levels 1–4. Registered; a naive proof fails (see the registry).
 - **Zhang's Theorem 1 formally verified in full** (both parts, both directions, literal statement; `zhang_thm1_1`, `zhang_thm1_2`). Audit: 20 theorems, standard axioms only.
 - 2026-12-01: AX-IC-0008 checked in memory (no disk) for all even n ≤ 2·10⁹: 0 violations, tight at levels 1–4. 135 s, 1.0 GB RSS.
+- 2026-12-01: **AX-IC-0009** ℓ(n) ≤ ‖n‖₂, formally verified (`chainLen_le_C2`). With Schönhage [SEC] this gives wt(n) < 2^(level+2.13), so AX-IC-0008 holds up to a factor of 4.38. AX-IC-0008 follows from the constant-free chain conjecture. Audit: 21 theorems.

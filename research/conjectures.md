@@ -104,7 +104,17 @@ reduction shows that the finite check suffices.
   - The 2-complexity statement here has exact ceilings and no additive constant.
 - **Failed proof attempt:** naive induction via wt(xy) ≤ wt(x)·wt(y) and ⌈log₂ xy⌉ ≤ ⌈log₂ x⌉ + ⌈log₂ y⌉ loses a factor of 2 in the product step. Example: 11·11 = 121 has weight 5 > 9/2. Finer structural information, such as a level-k classification, seems necessary.
 - **Status:** Computationally supported (even n ≤ 2·10⁹).
+- **Partial results (2026-12-01):**
+  - Up to a factor of 4.38 it holds for all even n, conditional on Schönhage [SEC], via AX-IC-0009.
+  - It is implied by the constant-free addition-chain conjecture ℓ(n) ≥ λ(n) + log₂ ν(n) ([SEC]).
 - **Next action:**
   - test to 2·10⁹ once there is disk space;
   - search for literature on weight lower bounds for formula or tree complexity with constants;
   - attempt a level-3 classification.
+
+## AX-IC-0009: ℓ(n) ≤ ‖n‖₂ (addition chains versus 2-complexity)
+- **Statement:** for every even n ≥ 2, the shortest addition-chain length satisfies ℓ(n) ≤ ‖n‖₂.
+- **Status:** Formally verified (`chainLen_le_C2`, standard axioms only). The proof is in `proofs/informal/chain_bound.md`.
+- **Consequence (conditional on Schönhage 1975, [SEC]):** wt(n) < 2^(level(n) + 2.13) for all even n, which is AX-IC-0008 up to a factor of 4.38.
+- **Also:** the constant-free chain conjecture ([SEC], Flammenkamp) implies AX-IC-0008.
+- **Originality:** probably folklore; not claimed as new.
