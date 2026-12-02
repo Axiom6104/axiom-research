@@ -38,6 +38,14 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, f)
+- **OP-9 (level-3 classification):**
+  - Data are in `results/2026-12-01-level3-data.md`: 10,395 odd parts, weights 4–8.
+  - The triple product (2^a+1)(2^b+1)(2^c+1) covers only 369 of the 624 weight-8 odd parts.
+  - Next: an automated family enumeration (lifting).
+- **Search:** ymax = 4 at depths 4 and 5 confirms 91 for 2·3^48.
+- **Incident:** a memory overrun of 2.93 GB (FA-8).
+
 ## Latest (2026-12-01, e)
 - **lim ‖6^r‖₂/r ≤ 23/8:** new depth-3 certificate ‖2·3^48‖₂ ≤ 91, formal `lim_six_23_8`. Audit: 24 theorems.
 - **Search frontier:**

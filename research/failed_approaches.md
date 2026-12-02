@@ -41,3 +41,7 @@ Record each failure with the precise obstacle, so that it is not repeated.
   - If wt(A) = 2, then A = 2^t + 1 has defect only 1 − log₂(1+2^−t) ≥ 0.415. The bound then requires frac(log₂ q) > 0.585, or > 0.322 when A = 3 is excluded because p ∤ A.
 - **Obstacle:** the condition fails for q = 3^12 (fractional part 0.02) and q = 5^7 (0.25).
 - **Conclusion:** Cor 4 (the level-2 classification) cannot be bypassed this way for all q. The extension stays conditional on Zhang's published Cor 4.
+
+## FA-8: Over-budget memory in an ad-hoc table scan (2026-12-01)
+- **What happened:** a level-3 data scan used 10⁸-element int64 chunks and peaked at 2.93 GB RSS.
+- **Lesson:** ad-hoc scans of the 10⁹ table must use chunks of ≤ 10⁷ elements and avoid temporaries of the full chunk size.
