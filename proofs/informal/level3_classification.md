@@ -57,4 +57,5 @@ All unbounded regions are handled by exact identities and inequalities valid for
 - **Software trusted:** Python big-integer arithmetic, `fractions.Fraction`, and sympy's `expand`/`cancel` for the polynomial identities.
 - **Search is untrusted, verification is not.** The search (sampling and candidate matching) is untrusted, but every accepted case passes exact checks (a)–(d).
 - **History.** An earlier version (runs 1–2) omitted check (c). This was found in self-review and fixed; run 3 is the valid one.
-- **What remains.** An independent re-implementation, or a Lean formalization via a generator, would raise confidence.
+- **Cross-check.** The classification reproduces the exact table: all 81,844 even n ≤ 2·10⁹ of level ≤ 3, with exact levels and 0 mismatches (`level3_table_crosscheck.py`).
+- **What remains.** An independent re-implementation of the closure check, or a Lean formalization via a generator, would raise confidence.
