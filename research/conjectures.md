@@ -133,6 +133,8 @@ reduction shows that the finite check suffices.
 ## AX-IC-0010: level-3 shape classification
 - **Statement:** an even n has level(n) ≤ 3 iff n has an expression of one of the 15 shapes in `results/2026-12-01-level3-data.md` (or a level ≤ 2 form) using at most M(n) + 3 twos. Here each P is a product of k ≥ 1 twos.
 - **Proposed:** 2026-12-01. Status: **Computationally supported** (n ≤ 2·10⁹; the shape list saturates by n = 36,720).
+  - A bounded closure check of the induction step finds 0 failures in 127,969 combinations, with values up to about 2^60, and passes a mutation test.
+  - The same method reproduces Zhang's level-2 forms exactly.
 - **The "if" direction is trivial**, since an expression is an upper bound. The content is the "only if" direction.
 - **Why it matters:**
   - Together with explicit exponent constraints, it would be the level-3 analogue of Zhang's Theorem 1.

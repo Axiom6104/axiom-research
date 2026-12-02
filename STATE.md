@@ -38,6 +38,11 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-01, i)
+- **Closure check:** AX-IC-0010 is closed under the induction step on bounded parameters (0 failures in 128k combinations; the mutation test is sensitive).
+- **Validation:** the level-2 shapes reproduce Zhang's forms exactly.
+- **Remaining:** turn the closure check into a proof. The parameters must be unbounded, with "≥ T" patterns handled by inequality reasoning; then generate Lean.
+
 ## Latest (2026-12-01, h)
 - **Carry crux data:**
   - (2,2) carry products have weight ≤ 8.

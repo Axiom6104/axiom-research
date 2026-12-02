@@ -6,7 +6,8 @@ from certificates import reconstruct
 sys.setrecursionlimit(10000)
 S = sys.argv[1]  # directory holding T1e9.bin (build/lcomplexity 2 1000000000) and lev3_odd.pkl
 f = np.memmap(S + "/T1e9.bin", dtype=np.uint8, mode="r"); N = 2 * f.size
-odd = pickle.load(open(S + "/lev3_odd.pkl", "rb"))
+LEV = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+odd = pickle.load(open(S + f"/lev{LEV}_odd.pkl", "rb"))
 def C2(n): return int(f[n // 2 - 1])
 def M(n): return (n - 1).bit_length() - 1
 def parse(e):
@@ -43,13 +44,13 @@ def shape(t, in_sum=False):
 sig = Counter(); ex = defaultdict(list); first = {}
 for o in odd:
     n = 2 * o
-    while n <= N and C2(n) - M(n) != 3: n *= 2
+    while n <= N and C2(n) - M(n) != LEV: n *= 2
     if n > N: continue
     s = shape(parse(reconstruct(f, n)))
     sig[s] += 1; first.setdefault(s, (o, n))
     if len(ex[s]) < 3: ex[s].append(o)
 print("distinct shapes:", len(sig))
 for s, c in sig.most_common(60): print(f"{c:6d}  {s}   e.g. {ex[s]}")
-pickle.dump((sig, dict(ex)), open(S + "/shapes.pkl", "wb"))
+pickle.dump((sig, dict(ex)), open(S + f"/shapes{LEV}.pkl", "wb"))
 print("first occurrence (odd part, n):")
 for s, (o, n) in sorted(first.items(), key=lambda kv: kv[1][1]): print(f"  n={n:>12}  odd={o:>10}  {s}")
