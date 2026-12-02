@@ -43,7 +43,7 @@
   - (2,2) carry products have weight ≤ 8.
   - (1,3) carry products exist only for y ≤ 7, and all have weight ≤ 8.
 - **New conjecture AX-IC-0011:** at level L, max mantissa = 2 − 2^(1−2^L), extremal 2^j(2^(2^L)−1); verified for L ≤ 4. See `results/2026-12-01-max-mantissa.md`.
-- **Done:** AX-IC-0011 for L ≤ 2 (Lean). **Next:** L = 3, which needs the level-3 structure (AX-IC-0010).
+- **Done:** AX-IC-0011 for L ≤ 2 (Lean). The shapes are consistent with L = 3 (max mantissa exactly 255/128). **Next:** the AX-IC-0010 proof via a generator; the plan is in `proofs/informal/level3_plan.md`.
 
 ## Latest (2026-12-01, g)
 - **AX-IC-0010 registered:** level 3 has 15 expression shapes. The list saturates by n = 36,720, with nothing new to 2·10⁹. Script: `experiments/python/level3_shapes.py`.

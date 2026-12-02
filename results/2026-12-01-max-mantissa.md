@@ -18,3 +18,6 @@ level 5: 2 - 1/8388608  at n = 268435440 (range-limited; the conjectured extrema
 - **Pattern.** For L ≤ 4 the maximum is exactly 2 − 2^(1−2^L), attained by 2^j(2^(2^L) − 1).
 - **Explanation of the extremal value.** 2^(2^L) − 1 = ∏_{i<L}(2^(2^i) + 1) is a product of L level-1 factors. Their mantissas multiply telescopically to 2(1 − 2^(−2^L)).
 - **Run details:** 11.7 s, 1.64 GB peak RSS (mostly the memory-mapped table), chunks of 10⁷.
+
+## 3. Consistency with the level-3 shapes
+Over all valid level ≤ 3 values of the 15 shapes of AX-IC-0010 (exponents ≤ 16, powers of 2 excluded), the maximum mantissa is exactly 255/128 = 2 − 1/128. It is attained by (2+P)(2+P)(2+P) with exponents (2, 3, 5), i.e. 2040. There are 0 violations. So AX-IC-0010 implies AX-IC-0011 at L = 3, as well as T3, up to making the exponent truncation rigorous.
