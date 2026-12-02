@@ -16,5 +16,4 @@ problems are open. Re-check before claiming novelty.
 | OP-8 | Least r at which ‖2^m 6^r‖₂ < m+3r for some m; likewise for 10^r; the values of lim ‖6^r‖₂/r and lim ‖10^r‖₂/r | AX-IC-0006 (ours) | Bracket [13,16] / [8,10] unconditional (formal); [15,16] / [9,10] conditional on Thurber 1973 (formal, explicit hypothesis). Limits in [log₂6, 23/8] and [log₂10, 19/5] (formal) |
 | OP-9 | Classification of even n at 2-complexity level 3 (‖n‖₂ = ⌈log₂ n⌉ + 2) | Natural next step after Zhang Thm 1; would make the OP-8 conditional results unconditional | AX-IC-0010: 15 expression shapes (10,395 odd parts ≤ 2·10⁹, saturated by 36,720); proof plan in proofs/informal/level3_plan.md |
 | OP-10 | wt(n) ≤ 2^level(n) for all even n (AX-IC-0008) | Implied by Stolarsky's conjecture (1969; Thurber's form) via ℓ ≤ ‖n‖₂ — not original | Levels ≤ 2 formal; level 3 from Thurber 1973; within a factor 4.38 via Schönhage; 0 violations for even n ≤ 2·10⁹ |
-
 | OP-11 | Max mantissa at level L is 2 − 2^(1−2^L), extremal 2^j(2^(2^L) − 1) (AX-IC-0011) | Ours (novelty check partial) | L ≤ 2 formal; L = 3, 4 verified to 2·10⁹ |
