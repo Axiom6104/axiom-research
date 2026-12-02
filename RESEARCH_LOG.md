@@ -176,3 +176,4 @@ All were corrected before commit.
   - **Paused, pending the supervisor freeing space.**
 - **AX-IC-0008** (conjecture): wt(n) ≤ 2^level(n). 0 violations for even n ≤ 10⁸, tight at levels 1–4. Registered; a naive proof fails (see the registry).
 - **Zhang's Theorem 1 formally verified in full** (both parts, both directions, literal statement; `zhang_thm1_1`, `zhang_thm1_2`). Audit: 20 theorems, standard axioms only.
+- 2026-12-01: AX-IC-0008 checked in memory (no disk) for all even n ≤ 2·10⁹: 0 violations, tight at levels 1–4. 135 s, 1.0 GB RSS.

@@ -49,6 +49,23 @@ int main(int argc, char** argv) {
     int mx = 0;
     for (long long t = 1; t <= T; ++t) if (f[t] > mx) mx = f[t];
     std::printf("l=%lld T=%lld max=%d additive_checks=%llu\n", l, T, mx, checks);
+    if (two) {
+        // AX-IC-0008 check, in memory: n = 2t, M(n) = ceil(log2 n) - 1 = LB(t) - 1,
+        // level(n) = f(t) - M(n), wt(n) = popcount(t).  Claim: wt(n) <= 2^level(n).
+        long long viol = 0, first_viol = 0;
+        int maxw[64] = {0}; long long cnt[64] = {0};
+        for (long long t = 1; t <= T; ++t) {
+            int lev = f[t] - (LB(t) - 1);
+            int w = __builtin_popcountll((unsigned long long)t);
+            if (lev < 0 || lev > 63) { std::fprintf(stderr, "ERROR: level out of range at t=%lld\n", t); return 1; }
+            ++cnt[lev];
+            if (w > maxw[lev]) maxw[lev] = w;
+            if (lev < 6 && w > (1 << lev)) { if (!viol) first_viol = 2 * t; ++viol; }
+        }
+        std::printf("AX-IC-0008: even n <= %lld: violations=%lld first=%lld\n", 2 * T, viol, first_viol);
+        for (int L = 0; L < 64; ++L)
+            if (cnt[L]) std::printf("  level %d: count=%lld max_weight=%d\n", L, cnt[L], maxw[L]);
+    }
     if (argc >= 4) {
         FILE* fp = std::fopen(argv[3], "wb");
         if (!fp) { std::perror("fopen"); return 1; }

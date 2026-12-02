@@ -95,6 +95,7 @@ reduction shows that the finite check suffices.
 - **Motivation:** the level-1 and level-2 cases are exactly Zhang's Corollaries 2 and 4, both now formally proved. Level-3 enumeration (k ≤ 24 leaves) shows maximum weight 8.
 - **Evidence:**
   - *Exact table,* all even n ≤ 10⁸ (5·10⁷ numbers): **0 violations.**
+  - *Extended 2026-12-01:* all even n ≤ 2·10⁹: **0 violations** (`results/2026-12-01-ax-ic-0008-to-2e9.md`).
   - *Tightness:* the maximum weight at levels 1, 2, 3, 4 is exactly 2, 4, 8, 16. At levels ≥ 5 the range is too small for tightness.
 - **Proven cases:** level ≤ 2 (`zhangCor2_holds`, `zhangCor4_holds`).
 - **Analogy and context:**
@@ -102,7 +103,7 @@ reduction shows that the finite check suffices.
   - A constant-free version for chains is listed as open on Flammenkamp's addition-chain page.
   - The 2-complexity statement here has exact ceilings and no additive constant.
 - **Failed proof attempt:** naive induction via wt(xy) ≤ wt(x)·wt(y) and ⌈log₂ xy⌉ ≤ ⌈log₂ x⌉ + ⌈log₂ y⌉ loses a factor of 2 in the product step. Example: 11·11 = 121 has weight 5 > 9/2. Finer structural information, such as a level-k classification, seems necessary.
-- **Status:** Computationally supported (n ≤ 10⁸).
+- **Status:** Computationally supported (even n ≤ 2·10⁹).
 - **Next action:**
   - test to 2·10⁹ once there is disk space;
   - search for literature on weight lower bounds for formula or tree complexity with constants;
