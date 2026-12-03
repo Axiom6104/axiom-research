@@ -4,3 +4,4 @@ The registry records the evidence classification and provenance for each package
 
 - [Reproduce: Level-3 flattening checks through 52 leaves](AX-REP-000007/evidence.md) · exploratory experiment
 - [Reproduce: Finite saturation checks for level-3 factor shapes](AX-REP-000010/evidence.md) · exploratory experiment
+- [Reproduce: Finite level-3 factor-shape conflict search](AX-REP-000011/evidence.md) · exploratory experiment

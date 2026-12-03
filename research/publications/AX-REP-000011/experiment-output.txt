@@ -1,0 +1,32 @@
+G=12 nodd=313 coarse=30261 labeled=34874 gamma0: coarse=315 labeled=344
+   FT conflicts=0 sample=[]
+   gamma0 max wt over types=8
+   max minsize gamma0 coarse=12 wit=(193, 12289)  labeled=12 wit=(193, 12289)
+   max minsize all coarse=12 labeled=12
+   gamma0 max wt by ordered shape pair: {('A', 'A'): 7, ('A', 'B'): 8, ('A', 'C'): 4, ('B', 'A'): 8, ('B', 'B'): 8, ('B', 'C'): 8, ('L', 'A'): 4, ('L', 'B'): 4, ('L', 'L'): 2}
+   t=0.3s
+G=18 nodd=685 coarse=58673 labeled=79548 gamma0: coarse=317 labeled=346
+   FT conflicts=0 sample=[]
+   gamma0 max wt over types=8
+   max minsize gamma0 coarse=13 wit=(387, 24577)  labeled=13 wit=(387, 24577)
+   max minsize all coarse=18 labeled=18
+   NEW gamma0 types vs prev G: coarse=2 labeled=2 sample_l=[('B', 'A', [8, True, 13, (387, 24577)]), ('B', 'B', [8, True, 13, (387, 49155)])]
+   gamma0 max wt by ordered shape pair: {('A', 'A'): 7, ('A', 'B'): 8, ('A', 'C'): 4, ('B', 'A'): 8, ('B', 'B'): 8, ('B', 'C'): 8, ('L', 'A'): 4, ('L', 'B'): 4, ('L', 'L'): 2}
+   t=1.7s
+G=24 nodd=1201 coarse=65535 labeled=103153 gamma0: coarse=317 labeled=346
+   FT conflicts=0 sample=[]
+   gamma0 max wt over types=8
+   max minsize gamma0 coarse=13 wit=(387, 24577)  labeled=13 wit=(387, 24577)
+   max minsize all coarse=24 labeled=24
+   NEW gamma0 types vs prev G: coarse=0 labeled=0 sample_l=[]
+   gamma0 max wt by ordered shape pair: {('A', 'A'): 7, ('A', 'B'): 8, ('A', 'C'): 4, ('B', 'A'): 8, ('B', 'B'): 8, ('B', 'C'): 8, ('L', 'A'): 4, ('L', 'B'): 4, ('L', 'L'): 2}
+   t=5.6s
+G=30 nodd=1861 coarse=66285 labeled=110503 gamma0: coarse=317 labeled=346
+   FT conflicts=0 sample=[]
+   gamma0 max wt over types=8
+   max minsize gamma0 coarse=13 wit=(387, 24577)  labeled=13 wit=(387, 24577)
+   max minsize all coarse=30 labeled=30
+   NEW gamma0 types vs prev G: coarse=0 labeled=0 sample_l=[]
+   gamma0 max wt by ordered shape pair: {('A', 'A'): 7, ('A', 'B'): 8, ('A', 'C'): 4, ('B', 'A'): 8, ('B', 'B'): 8, ('B', 'C'): 8, ('L', 'A'): 4, ('L', 'B'): 4, ('L', 'L'): 2}
+   t=14.2s
+DONE R2 asserted; FT conflicts counted (expect 0)
