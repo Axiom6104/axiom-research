@@ -1,0 +1,132 @@
+memcap RLIMIT_AS soft=1500MB
+DP n<=3000 built t=0.0s
+=== PHASE Lm=6 K=40 budget=25.0s ===
+k=4 tot=7 new=3 t=0.0s
+k=8 tot=57 new=23 t=0.0s
+k=12 tot=469 new=195 t=0.0s
+k=16 tot=4019 new=1677 t=0.0s
+--- SUMMARY Lm=6 K_done=16 t=0.0s values=4019
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=16
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=20 tot=35397 new=14883 t=0.1s
+--- SUMMARY Lm=6 K_done=20 t=0.1s values=35397
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=20
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=24 tot=306041 new=125957 t=0.4s
+--- SUMMARY Lm=6 K_done=24 t=0.4s values=306041
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=24
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=28 tot=2259161 new=856252 t=4.9s
+--- SUMMARY Lm=6 K_done=28 t=4.9s values=2259161
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=28
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+GUARD: size inside stage k=29; stage discarded
+--- SUMMARY Lm=6 K_done=28 t=8.1s values=2259161
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=28
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+L: n maxwt | sumtop n max tight(=2^(L-1)+1) | core n max n(wt>2^(L-1))
+ 1: 378 2 | 27 2 26 | 0 0 0
+ 2: 3905 4 | 300 3 300 | 21 4 21
+ 3: 34227 8 | 3176 5 1152 | 576 8 576
+ 4: 216398 16 | 25814 9 1430 | 8521 16 3512
+ 5: 785582 20 | 145835 17 42 | 49453 19 36
+ 6: 1218670 21 | 425068 21 0 | 61175 19 0
+sum-split case max (L,case): count, (wt, v, X, Y):
+  (1, 'B'): 27 (2, 6, 4, 2)
+  (2, 'D'): 300 (3, 14, 12, 2)
+  (3, 'D'): 3176 (5, 62, 60, 2)
+  (4, 'C'): 1 (5, 1084, 1080, 4)
+  (4, 'D'): 25814 (9, 2042, 2040, 2)
+  (5, 'C'): 582 (9, 3964, 3960, 4)
+  (5, 'D'): 145835 (17, 1048562, 1048560, 2)
+  (6, 'C'): 6363 (17, 1048564, 1048560, 4)
+  (6, 'D'): 424883 (21, 8388602, 8388600, 2)
+core pattern sets (L, min-level set of g0 splits): count
+  (2, (1,)): 21
+  (3, (1,)): 389
+  (3, (1, 2)): 61
+  (3, (2,)): 126
+  (4, (1,)): 4515
+  (4, (1, 2)): 1277
+  (4, (2,)): 2729
+  (5, (1,)): 23204
+  (5, (1, 2)): 2750
+  (5, (1, 2, 3)): 1599
+  (5, (1, 3)): 1021
+  (5, (2,)): 14488
+  (5, (2, 3)): 437
+  (5, (3,)): 5954
+  (6, (1,)): 23690
+  (6, (1, 2)): 2249
+  (6, (1, 2, 3)): 1203
+  (6, (1, 3)): 2759
+  (6, (2,)): 16104
+  (6, (2, 3)): 2032
+  (6, (3,)): 13138
+core max witnesses (L: wt, v, oddpart):
+  2: (4, 156, 39)
+  3: (8, 9720, 1215)
+  4: (16, 17760240, 1110015)
+  5: (19, 12550132, 3137533)
+  6: (19, 6258684, 1564671)
+END PHASE Lm=6 K_done=28
+=== PHASE Lm=5 K=40 budget=25.0s ===
+k=4 tot=7 new=3 t=0.0s
+k=8 tot=57 new=23 t=0.0s
+k=12 tot=469 new=195 t=0.0s
+k=16 tot=4008 new=1666 t=0.0s
+--- SUMMARY Lm=5 K_done=16 t=0.0s values=4008
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=16
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=20 tot=32885 new=13190 t=0.0s
+--- SUMMARY Lm=5 K_done=20 t=0.1s values=32885
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=20
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=24 tot=218269 new=78299 t=0.3s
+--- SUMMARY Lm=5 K_done=24 t=0.3s values=218269
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=24
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+k=28 tot=1040491 new=313282 t=2.1s
+--- SUMMARY Lm=5 K_done=28 t=2.1s values=1040491
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=28
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+GUARD: size inside stage k=32; stage discarded
+--- SUMMARY Lm=5 K_done=31 t=11.6s values=2716008
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=31
+lemma viol: VB=0 VC=0 VD=0 VE=0 VS=0 VSH=0 AXv=0 []
+L: n maxwt | sumtop n max tight(=2^(L-1)+1) | core n max n(wt>2^(L-1))
+ 1: 465 2 | 30 2 29 | 0 0 0
+ 2: 5497 4 | 378 3 378 | 24 4 24
+ 3: 56036 8 | 4575 5 1650 | 758 8 758
+ 4: 436777 16 | 43810 9 2573 | 13984 16 6303
+ 5: 2217232 21 | 313864 17 221 | 126318 20 461
+sum-split case max (L,case): count, (wt, v, X, Y):
+  (1, 'B'): 30 (2, 6, 4, 2)
+  (2, 'D'): 378 (3, 14, 12, 2)
+  (3, 'D'): 4575 (5, 62, 60, 2)
+  (4, 'C'): 1 (5, 1084, 1080, 4)
+  (4, 'D'): 43810 (9, 2042, 2040, 2)
+  (5, 'C'): 949 (9, 3964, 3960, 4)
+  (5, 'D'): 313864 (17, 1048562, 1048560, 2)
+core pattern sets (L, min-level set of g0 splits): count
+  (2, (1,)): 24
+  (3, (1,)): 521
+  (3, (1, 2)): 73
+  (3, (2,)): 164
+  (4, (1,)): 7502
+  (4, (1, 2)): 2080
+  (4, (2,)): 4402
+  (5, (1,)): 59137
+  (5, (1, 2)): 8146
+  (5, (1, 2, 3)): 6084
+  (5, (1, 3)): 2033
+  (5, (2,)): 35451
+  (5, (2, 3)): 850
+  (5, (3,)): 14617
+core max witnesses (L: wt, v, oddpart):
+  2: (4, 156, 39)
+  3: (8, 9720, 1215)
+  4: (16, 17760240, 1110015)
+  5: (20, 41811960, 5226495)
+END PHASE Lm=5 K_done=31
+DONE. Per phase: PASS iff its final GUARDS PASS. Finite evidence only.

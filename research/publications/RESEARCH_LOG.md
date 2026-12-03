@@ -8,3 +8,4 @@ The registry records the evidence classification and provenance for each package
 - [Reproduce: Finite reduction-to-box checks](AX-REP-000012/evidence.md) · exploratory experiment
 - [Reproduce: Bounded regrouping tests of the level-3 obstruction](AX-REP-000013/evidence.md) · exploratory experiment
 - [Reproduce: Level-4 grouping feasibility through 36 leaves](AX-REP-000015/evidence.md) · exploratory experiment
+- [Reproduce: Exploratory level-5 2-complexity enumeration](AX-REP-000016/evidence.md) · exploratory experiment
