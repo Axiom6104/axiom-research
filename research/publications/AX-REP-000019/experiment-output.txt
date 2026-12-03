@@ -1,0 +1,114 @@
+memcap RLIMIT_AS soft=1500MB
+DP n<=3000 built t=0.0s
+=== PHASE Lm=4 K=32 budget=14.0s ===
+k=4 tot=7 new=3 t=0.0s
+k=8 tot=57 new=23 t=0.0s
+k=12 tot=467 new=193 t=0.0s
+k=16 tot=3648 new=1423 t=0.0s
+--- SUMMARY Lm=4 K_done=16 t=0.0s values=3648
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=16
+LEMMA-T/P1 violations: P1=0 TNC_lev=0 TNC_H=0 TNC_sub=0 TC_pow=0 TC_top=0 TC_u=0 TC_id=0 TC_bd=0 TC_levx=0 TC_C7=0 CT=0 -> MATH PASS
+L=2: splits nc=640 cr=425 (cr with y=2^N: 0, cr not level-1/gamma0: 416) | max wt: T=(4, 156) P1=(4, 156) cr=(3, 140) | max wt-2^(L-1) nc: p1=(2, 156) any-Z=(2, 60) | bounds: CorT 4, P1 6
+L=3: splits nc=2015 cr=886 (cr with y=2^N: 0, cr not level-1/gamma0: 879) | max wt: T=(6, 636) P1=(6, 636) cr=(5, 2108) | max wt-2^(L-1) nc: p1=(2, 636) any-Z=(4, 2040) | bounds: CorT 6, P1 8
+L=4: splits nc=1587 cr=339 (cr with y=2^N: 0, cr not level-1/gamma0: 339) | max wt: T=(9, 4084) P1=(9, 4084) cr=None | max wt-2^(L-1) nc: p1=(1, 4084) any-Z=(2, 4092) | bounds: CorT 10, P1 12
+CORE coverage (L, only1, class): count, (max wt, witness)
+  (2, True, 'T'): 8 (4, 156)
+  (2, True, 'resid'): 1 (4, 1080)
+  (3, False, 'resid'): 23 (8, 9720)
+  (3, True, 'T'): 45 (6, 636)
+  (4, False, 'T'): 2 (7, 4956)
+  (4, False, 'resid'): 18 (9, 6076)
+  (4, True, 'T'): 16 (9, 6012)
+level-4 residual core (no P1 split), top by wt: [(9, 6076, (2,)), (8, 5876, (2,)), (8, 5084, (2,)), (8, 3052, (2,)), (7, 6748, (2,)), (7, 5356, (2,)), (7, 5068, (2,)), (7, 4796, (2,))]
+  watch v=132 wt=2 ||v||=8 [(Z,Y,W,case,info,p1)]: ["(2, 66, 64, 'cr', None, 1)"]
+  watch v=636 wt=6 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(106, 6, 4, 'cr', None, 0)", "(6, 106, 104, 'nc', (624, 4), 1)"]
+  watch v=1080 wt=4 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(108, 10, 8, 'cr', None, 0)", "(180, 6, 4, 'cr', None, 0)", "(60, 18, 16, 'cr', None, 0)"]
+  watch v=1212 wt=6 ||v||=13 [(Z,Y,W,case,info,p1)]: ["(202, 6, 4, 'cr', None, 0)", "(6, 202, 200, 'nc', (1200, 4), 1)"]
+k=20 tot=21384 new=7146 t=0.1s
+--- SUMMARY Lm=4 K_done=20 t=0.1s values=21384
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=20
+LEMMA-T/P1 violations: P1=0 TNC_lev=0 TNC_H=0 TNC_sub=0 TC_pow=0 TC_top=0 TC_u=0 TC_id=0 TC_bd=0 TC_levx=0 TC_C7=0 CT=0 -> MATH PASS
+L=2: splits nc=1498 cr=1044 (cr with y=2^N: 0, cr not level-1/gamma0: 1031) | max wt: T=(4, 156) P1=(4, 156) cr=(3, 140) | max wt-2^(L-1) nc: p1=(2, 156) any-Z=(2, 60) | bounds: CorT 4, P1 6
+L=3: splits nc=8146 cr=4644 (cr with y=2^N: 0, cr not level-1/gamma0: 4628) | max wt: T=(6, 636) P1=(6, 636) cr=(5, 2108) | max wt-2^(L-1) nc: p1=(2, 636) any-Z=(4, 2040) | bounds: CorT 6, P1 8
+L=4: splits nc=20665 cr=7355 (cr with y=2^N: 0, cr not level-1/gamma0: 7350) | max wt: T=(10, 11772) P1=(10, 11772) cr=(7, 33020) | max wt-2^(L-1) nc: p1=(2, 11772) any-Z=(4, 32760) | bounds: CorT 10, P1 12
+CORE coverage (L, only1, class): count, (max wt, witness)
+  (2, True, 'T'): 12 (4, 156)
+  (2, True, 'resid'): 1 (4, 1080)
+  (3, False, 'resid'): 73 (8, 9720)
+  (3, True, 'T'): 125 (6, 636)
+  (4, False, 'T'): 49 (10, 38900)
+  (4, False, 'resid'): 313 (11, 47092)
+  (4, True, 'T'): 405 (10, 11772)
+level-4 residual core (no P1 split), top by wt: [(11, 93940, (2,)), (11, 77812, (2,)), (11, 73720, (1, 2)), (11, 47092, (2,)), (10, 96100, (2,)), (10, 95356, (2,)), (10, 89908, (2,)), (10, 81720, (1, 2))]
+  watch v=132 wt=2 ||v||=8 [(Z,Y,W,case,info,p1)]: ["(2, 66, 64, 'cr', None, 1)"]
+  watch v=636 wt=6 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(106, 6, 4, 'cr', None, 0)", "(6, 106, 104, 'nc', (624, 4), 1)"]
+  watch v=1080 wt=4 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(108, 10, 8, 'cr', None, 0)", "(180, 6, 4, 'cr', None, 0)", "(60, 18, 16, 'cr', None, 0)"]
+  watch v=1212 wt=6 ||v||=13 [(Z,Y,W,case,info,p1)]: ["(202, 6, 4, 'cr', None, 0)", "(6, 202, 200, 'nc', (1200, 4), 1)"]
+  watch v=11772 wt=10 ||v||=17 [(Z,Y,W,case,info,p1)]: ["(1962, 6, 4, 'cr', None, 0)", "(6, 1962, 1960, 'nc', (11760, 8), 1)"]
+k=24 tot=86145 new=23292 t=0.3s
+--- SUMMARY Lm=4 K_done=24 t=0.3s values=86145
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=24
+LEMMA-T/P1 violations: P1=0 TNC_lev=0 TNC_H=0 TNC_sub=0 TC_pow=0 TC_top=0 TC_u=0 TC_id=0 TC_bd=0 TC_levx=0 TC_C7=0 CT=0 -> MATH PASS
+L=2: splits nc=2892 cr=2059 (cr with y=2^N: 0, cr not level-1/gamma0: 2042) | max wt: T=(4, 156) P1=(4, 156) cr=(3, 140) | max wt-2^(L-1) nc: p1=(2, 156) any-Z=(2, 60) | bounds: CorT 4, P1 6
+L=3: splits nc=22126 cr=13803 (cr with y=2^N: 0, cr not level-1/gamma0: 13779) | max wt: T=(6, 636) P1=(6, 636) cr=(5, 2108) | max wt-2^(L-1) nc: p1=(2, 636) any-Z=(4, 2040) | bounds: CorT 6, P1 8
+L=4: splits nc=103584 cr=49666 (cr with y=2^N: 0, cr not level-1/gamma0: 49646) | max wt: T=(10, 11772) P1=(10, 11772) cr=(8, 1049588) | max wt-2^(L-1) nc: p1=(2, 11772) any-Z=(8, 1048560) | bounds: CorT 10, P1 12
+CORE coverage (L, only1, class): count, (max wt, witness)
+  (2, True, 'T'): 16 (4, 156)
+  (2, True, 'resid'): 1 (4, 1080)
+  (3, False, 'resid'): 127 (8, 9720)
+  (3, True, 'T'): 241 (6, 636)
+  (4, False, 'T'): 77 (10, 38900)
+  (4, False, 'resid'): 1558 (12, 155640)
+  (4, True, 'T'): 1825 (10, 11772)
+level-4 residual core (no P1 split), top by wt: [(12, 1305720, (1, 2)), (12, 1260504, (1, 2)), (12, 1244280, (1, 2)), (12, 1238520, (1, 2)), (12, 1236600, (1, 2)), (12, 1232760, (1, 2)), (12, 1230840, (1, 2)), (12, 1175400, (1, 2))]
+  watch v=132 wt=2 ||v||=8 [(Z,Y,W,case,info,p1)]: ["(2, 66, 64, 'cr', None, 1)"]
+  watch v=636 wt=6 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(106, 6, 4, 'cr', None, 0)", "(6, 106, 104, 'nc', (624, 4), 1)"]
+  watch v=1080 wt=4 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(108, 10, 8, 'cr', None, 0)", "(180, 6, 4, 'cr', None, 0)", "(60, 18, 16, 'cr', None, 0)"]
+  watch v=1212 wt=6 ||v||=13 [(Z,Y,W,case,info,p1)]: ["(202, 6, 4, 'cr', None, 0)", "(6, 202, 200, 'nc', (1200, 4), 1)"]
+  watch v=11772 wt=10 ||v||=17 [(Z,Y,W,case,info,p1)]: ["(1962, 6, 4, 'cr', None, 0)", "(6, 1962, 1960, 'nc', (11760, 8), 1)"]
+k=28 tot=254909 new=56003 t=1.1s
+--- SUMMARY Lm=4 K_done=28 t=1.1s values=254909
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=28
+LEMMA-T/P1 violations: P1=0 TNC_lev=0 TNC_H=0 TNC_sub=0 TC_pow=0 TC_top=0 TC_u=0 TC_id=0 TC_bd=0 TC_levx=0 TC_C7=0 CT=0 -> MATH PASS
+L=2: splits nc=4950 cr=3566 (cr with y=2^N: 0, cr not level-1/gamma0: 3545) | max wt: T=(4, 156) P1=(4, 156) cr=(3, 140) | max wt-2^(L-1) nc: p1=(2, 156) any-Z=(2, 60) | bounds: CorT 4, P1 6
+L=3: splits nc=48504 cr=31378 (cr with y=2^N: 0, cr not level-1/gamma0: 31346) | max wt: T=(6, 636) P1=(6, 636) cr=(5, 2108) | max wt-2^(L-1) nc: p1=(2, 636) any-Z=(4, 2040) | bounds: CorT 6, P1 8
+L=4: splits nc=330229 cr=185006 (cr with y=2^N: 0, cr not level-1/gamma0: 184959) | max wt: T=(10, 11772) P1=(10, 11772) cr=(8, 1049588) | max wt-2^(L-1) nc: p1=(2, 11772) any-Z=(8, 1048560) | bounds: CorT 10, P1 12
+CORE coverage (L, only1, class): count, (max wt, witness)
+  (2, True, 'T'): 20 (4, 156)
+  (2, True, 'resid'): 1 (4, 1080)
+  (3, False, 'resid'): 187 (8, 9720)
+  (3, True, 'T'): 389 (6, 636)
+  (4, False, 'T'): 102 (10, 38900)
+  (4, False, 'resid'): 3904 (16, 17760240)
+  (4, True, 'T'): 4515 (10, 11772)
+level-4 residual core (no P1 split), top by wt: [(16, 17760240, (1, 2)), (14, 19908504, (1, 2)), (14, 19787544, (1, 2)), (14, 17823400, (1, 2)), (14, 17821080, (1, 2)), (14, 17809176, (1, 2)), (14, 9955224, (1, 2)), (14, 9895704, (1, 2))]
+  watch v=132 wt=2 ||v||=8 [(Z,Y,W,case,info,p1)]: ["(2, 66, 64, 'cr', None, 1)"]
+  watch v=636 wt=6 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(106, 6, 4, 'cr', None, 0)", "(6, 106, 104, 'nc', (624, 4), 1)"]
+  watch v=1080 wt=4 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(108, 10, 8, 'cr', None, 0)", "(180, 6, 4, 'cr', None, 0)", "(60, 18, 16, 'cr', None, 0)"]
+  watch v=1212 wt=6 ||v||=13 [(Z,Y,W,case,info,p1)]: ["(202, 6, 4, 'cr', None, 0)", "(6, 202, 200, 'nc', (1200, 4), 1)"]
+  watch v=11772 wt=10 ||v||=17 [(Z,Y,W,case,info,p1)]: ["(1962, 6, 4, 'cr', None, 0)", "(6, 1962, 1960, 'nc', (11760, 8), 1)"]
+  watch v=17760240 wt=16 ||v||=28 [(Z,Y,W,case,info,p1)]: ["(1776024, 10, 8, 'cr', None, 0)", "(2040, 8706, 8704, 'nc', (17756160, 8), 0)", "(2960040, 6, 4, 'cr', None, 0)", "(522360, 34, 32, 'cr', None, 0)"]
+k=32 tot=611096 new=112320 t=3.5s
+--- SUMMARY Lm=4 K_done=32 t=3.5s values=611096
+C1 PASS [] C2=0 C4=ok C5=0 [] GUARDS PASS at K_done=32
+LEMMA-T/P1 violations: P1=0 TNC_lev=0 TNC_H=0 TNC_sub=0 TC_pow=0 TC_top=0 TC_u=0 TC_id=0 TC_bd=0 TC_levx=0 TC_C7=0 CT=0 -> MATH PASS
+L=2: splits nc=7800 cr=5661 (cr with y=2^N: 0, cr not level-1/gamma0: 5636) | max wt: T=(4, 156) P1=(4, 156) cr=(3, 140) | max wt-2^(L-1) nc: p1=(2, 156) any-Z=(2, 60) | bounds: CorT 4, P1 6
+L=3: splits nc=92852 cr=61115 (cr with y=2^N: 0, cr not level-1/gamma0: 61075) | max wt: T=(6, 636) P1=(6, 636) cr=(5, 2108) | max wt-2^(L-1) nc: p1=(2, 636) any-Z=(4, 2040) | bounds: CorT 6, P1 8
+L=4: splits nc=820496 cr=496252 (cr with y=2^N: 0, cr not level-1/gamma0: 496175) | max wt: T=(10, 11772) P1=(10, 11772) cr=(8, 1049588) | max wt-2^(L-1) nc: p1=(2, 11772) any-Z=(8, 1048560) | bounds: CorT 10, P1 12
+CORE coverage (L, only1, class): count, (max wt, witness)
+  (2, True, 'T'): 24 (4, 156)
+  (2, True, 'resid'): 1 (4, 1080)
+  (3, False, 'resid'): 255 (8, 9720)
+  (3, True, 'T'): 569 (6, 636)
+  (4, False, 'T'): 126 (10, 38900)
+  (4, False, 'resid'): 7320 (16, 17760240)
+  (4, True, 'T'): 8704 (10, 11772)
+level-4 residual core (no P1 split), top by wt: [(16, 284102640, (1, 2)), (16, 275750640, (1, 2)), (16, 275746800, (1, 2)), (16, 271580400, (1, 2)), (16, 271568880, (1, 2)), (16, 269479920, (1, 2)), (16, 142341360, (1, 2)), (16, 142053360, (1, 2))]
+  watch v=132 wt=2 ||v||=8 [(Z,Y,W,case,info,p1)]: ["(2, 66, 64, 'cr', None, 1)"]
+  watch v=636 wt=6 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(106, 6, 4, 'cr', None, 0)", "(6, 106, 104, 'nc', (624, 4), 1)"]
+  watch v=1080 wt=4 ||v||=12 [(Z,Y,W,case,info,p1)]: ["(108, 10, 8, 'cr', None, 0)", "(180, 6, 4, 'cr', None, 0)", "(60, 18, 16, 'cr', None, 0)"]
+  watch v=1212 wt=6 ||v||=13 [(Z,Y,W,case,info,p1)]: ["(202, 6, 4, 'cr', None, 0)", "(6, 202, 200, 'nc', (1200, 4), 1)"]
+  watch v=11772 wt=10 ||v||=17 [(Z,Y,W,case,info,p1)]: ["(1962, 6, 4, 'cr', None, 0)", "(6, 1962, 1960, 'nc', (11760, 8), 1)"]
+  watch v=17760240 wt=16 ||v||=28 [(Z,Y,W,case,info,p1)]: ["(1776024, 10, 8, 'cr', None, 0)", "(2040, 8706, 8704, 'nc', (17756160, 8), 0)", "(2960040, 6, 4, 'cr', None, 0)", "(522360, 34, 32, 'cr', None, 0)"]
+END PHASE Lm=4 K_done=32
+DONE. Exact iff final GUARDS PASS. Finite evidence only; does not prove AX-IC-0008.
