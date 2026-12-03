@@ -193,3 +193,4 @@ All were corrected before commit.
 - 2026-12-02: AX-IC-0010 computer-assisted proof complete (closure run 3, sound version, 0 failures); gives T3 without Thurber. Not formalized; self-reviewed.
 - 2026-12-02: Independent (sympy-free) arithmetic core reproduces the level-3 closure check exactly (0 failures; mutation-tested).
 - 2026-12-02: Reduced the exact least failing exponents (6^r: 15 vs 16; 10^r: 9 vs 10) to T4 (wt ≥ 17 ⇒ level ≥ 5) plus finite checks. Level-4 data: 57 shapes, saturated by 2.4·10⁶. The full level-4 pipeline is estimated at days of CPU; not started pending approval.
+- 2026-12-02: Adaptive exact region refinement: level 3 needs 511 regions (vs 6,252, same results); level 4 needs 26,380 regions in 25 s, with every valid instance of weight ≤ 16 (exact). Completeness of the 57 shapes ⇒ T4.

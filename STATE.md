@@ -42,7 +42,8 @@
 - **Independent sympy-free core:** reproduces the level-3 closure check exactly.
 - **New goal:** settle r = 15 (6^r) and r = 9 (10^r), i.e. the exact least failing exponents. Reduced to **T4** (wt ≥ 17 ⇒ level ≥ 5) plus finite checks. See `results/2026-12-02-level4-plan.md`.
 - **Level-4 data:** 57 shapes, saturated by n = 2.4·10⁶.
-- **BLOCKED on approval:** the level-4 pipeline is a multi-day compute (see the estimate in the plan). Reductions to try first are listed there.
+- **Adaptive regions:** at level 4, 26,380 valid regions (25 s), and every valid level-4 instance has wt ≤ 16 (exact). So completeness of the 57 shapes ⇒ T4.
+- **Closure now estimated at hours, not days.** The remaining design problem is the matcher (global lookups infeasible); see the plan for options (a) and (b).
 
 ## Latest (2026-12-02, k)
 - **AX-IC-0010 has a computer-assisted proof** (run 3, 0 failures; `proofs/informal/level3_classification.md`).
