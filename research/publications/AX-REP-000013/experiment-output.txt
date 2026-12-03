@@ -1,0 +1,13 @@
+formula/anchor asserts passed
+PART1a sanity: gamma0 pairs=679  P2' violations=0 []  T1(s<=5) violations=0 []  toprun<s count=0
+PART1b: max box 2K+2=30; gamma0 pairs in box=415; coarse types=659; FT conflicts=0; shift steps=5950 failures=0; max min-realization=8
+PART1b OVERALL max wt over gamma0 = 6 wit=(1, 1, 2, 1, 3, 61)
+    (s,al)= (1, 1) (6, 2, 1, 61)
+    (s,al)= (1, 2) (6, 2, 1, 181)
+    (s,al)= (2, 1) (6, 3, 1, 121)
+    (s,al)= (3, 1) (6, 4, 1, 241)
+    (s,al)= (4, 1) (5, 1, 1, 31)
+PART2 direct: gamma0 pairs=3847 max wt=6 wit=(1, 'B', 1, 2, 1) hist=[(2, 3), (3, 5), (4, 5), (5, 121), (6, 3713)]
+PART3 (e): Gamma=2 multisets by j={3: 154, 4: 68, 5: 20, 6: 4, 7: 1}  residual(no good split)=0  j=8 with Gamma=2: 0  first-good patterns={(1, 2, 1): 212, (2, 2, 0): 35}
+t=0.4s
+DONE all asserts passed; PASS iff OVERALL<=8 (expected 6) and PART2 max<=8
