@@ -90,7 +90,7 @@ Last updated: 2026-11-30 (session 4).
 - **Consequences:**
   - wt ≥ 9 ⇒ level ≥ 4, independent of Thurber 1973.
   - Hence, *computer-assisted*, ‖2^m 6^r‖₂ = m + 3r for r ≤ 14 and ‖2^m 10^r‖₂ = m + 4r for r ≤ 8. This combines the Lean theorems with hypothesis T3 and this proof of T3.
-- **Status:** not formalized; self-reviewed only, so independent review is needed. A soundness bug (missing δ ≤ 0 check) was found in self-review and fixed before the final run.
+- **Status:** not formalized; self-reviewed only, so independent review is needed. A soundness bug (missing δ ≤ 0 check) was found in self-review and fixed before the final run. A second, sympy-free arithmetic core reproduces the result exactly.
 
 ## I: Improved asymptotic bound for 6^r (2026-12-01)
 - **Result:** ‖2·3^48‖₂ ≤ 91 (previously 92), so lim ‖6^r‖₂/r ≤ 23/8 = 2.875 (previously 139/48 ≈ 2.896). Unconditional.

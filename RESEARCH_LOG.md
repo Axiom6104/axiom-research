@@ -191,3 +191,4 @@ All were corrected before commit.
 - 2026-12-01: Level-1/2 shapes reproduce Zhang's forms exactly. Bounded closure check of AX-IC-0010: 0 failures in 127,969 combinations (values to about 2^60); the mutation test is sensitive.
 - 2026-12-01: Rigorous pattern analysis: validity patterns are exact for all exponents; every valid shape value has wt ≤ 8 (exact, computer-assisted). AX-IC-0010 completeness is now the only gap to unconditional T3.
 - 2026-12-02: AX-IC-0010 computer-assisted proof complete (closure run 3, sound version, 0 failures); gives T3 without Thurber. Not formalized; self-reviewed.
+- 2026-12-02: Independent (sympy-free) arithmetic core reproduces the level-3 closure check exactly (0 failures; mutation-tested).

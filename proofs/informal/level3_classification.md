@@ -58,4 +58,5 @@ All unbounded regions are handled by exact identities and inequalities valid for
 - **Search is untrusted, verification is not.** The search (sampling and candidate matching) is untrusted, but every accepted case passes exact checks (a)–(d).
 - **History.** An earlier version (runs 1–2) omitted check (c). This was found in self-review and fixed; run 3 is the valid one.
 - **Cross-check.** The classification reproduces the exact table: all 81,844 even n ≤ 2·10⁹ of level ≤ 3, with exact levels and 0 mismatches (`level3_table_crosscheck.py`).
-- **What remains.** An independent re-implementation of the closure check, or a Lean formalization via a generator, would raise confidence.
+- **Second arithmetic core.** A from-scratch exact polynomial class with no sympy (`level3_closure_verify2.py`) reproduces run 3 exactly, with 0 failures, and passes a mutation test.
+- **What remains.** Independent human review of the case structure, and a Lean formalization.
