@@ -14,3 +14,4 @@ The registry records the evidence classification and provenance for each package
 - [Reproduce: Exploratory level-4 2-complexity enumeration](AX-REP-000020/evidence.md) · exploratory experiment
 - [Reproduce: Exploratory level-4 2-complexity enumeration](AX-REP-000021/evidence.md) · exploratory experiment
 - [Reproduce: Gamma-bound box checks through nine factors](AX-REP-000022/evidence.md) · exploratory experiment
+- [Reproduce: Level-3 enumeration and bounded product regrouping](AX-REP-000023/evidence.md) · exploratory experiment
