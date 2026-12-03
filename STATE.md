@@ -38,6 +38,12 @@
 - **Next frontier for AX-IC-0006:** a level-3 classification (it would extend the induction to Λ = 4, i.e. r = 13 for 6^r and r = 8 for 10^r).
 - **Q4 for u ≥ 5:** no counterexample found. A uniform disproof is not available (see the RESEARCH_LOG).
 
+## Latest (2026-12-02, l)
+- **Independent sympy-free core:** reproduces the level-3 closure check exactly.
+- **New goal:** settle r = 15 (6^r) and r = 9 (10^r), i.e. the exact least failing exponents. Reduced to **T4** (wt ≥ 17 ⇒ level ≥ 5) plus finite checks. See `results/2026-12-02-level4-plan.md`.
+- **Level-4 data:** 57 shapes, saturated by n = 2.4·10⁶.
+- **BLOCKED on approval:** the level-4 pipeline is a multi-day compute (see the estimate in the plan). Reductions to try first are listed there.
+
 ## Latest (2026-12-02, k)
 - **AX-IC-0010 has a computer-assisted proof** (run 3, 0 failures; `proofs/informal/level3_classification.md`).
   - Gives T3 without Thurber, and so the 6^r (r ≤ 14) and 10^r (r ≤ 8) exact values computer-assisted (via the Lean hypothesis ThurberT3).
