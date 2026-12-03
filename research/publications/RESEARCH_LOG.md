@@ -16,3 +16,4 @@ The registry records the evidence classification and provenance for each package
 - [Reproduce: Gamma-bound box checks through nine factors](AX-REP-000022/evidence.md) · exploratory experiment
 - [Reproduce: Level-3 enumeration and bounded product regrouping](AX-REP-000023/evidence.md) · exploratory experiment
 - [Reproduce: Residual product cases through 60 leaves](AX-REP-000024/evidence.md) · exploratory experiment
+- [Reproduce: Finite test of the H-AF half-bound](AX-REP-000025/evidence.md) · exploratory experiment
