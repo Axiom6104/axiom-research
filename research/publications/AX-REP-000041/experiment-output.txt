@@ -1,0 +1,27 @@
+=== tight_census: Gamma-tight Fermat products, exact, box A_j ===
+GUARD CONST PASS []
+GUARD DSS PASS (wt=2^j <=> distinct subset sums, j<=6, a<=12; bad=0 first=None) t=0.3s
+GUARDS-EARLY PASS
+J  j  A  n  tight  tight_m0  tight_m>=1  TEL1viol  HERviol  noG1tight  kmax_hist  m_hist
+J 1 64 64 64 64 0 0 0 0 {} {} t=0.3s
+J 2 64 2080 2017 2016 1 0 0 1 {1: 1} {1: 1} t=0.3s
+J 3 64 45760 40737 40672 65 0 0 2 {1: 62, 2: 3} {1: 65} t=0.3s
+J 4 48 249900 161351 160224 1127 0 0 5 {1: 992, 2: 128, 3: 7} {1: 1126, 2: 1} t=0.5s
+J 5 32 376992 58592 54889 3703 0 0 8 {1: 2836, 2: 710, 3: 142, 4: 15} {1: 3676, 2: 27} t=0.7s
+J 6 20 177100 288 0 288 0 1 6 {1: 181, 2: 63, 3: 16, 4: 8, 5: 20} {1: 233, 2: 54, 3: 1} t=0.9s
+J 7 14 77520 4 0 4 0 0 0 {2: 4} {3: 4} t=0.9s
+J 8 11 43758 0 0 0 0 0 0 {} {} t=1.0s
+J 9 9 24310 0 0 0 0 0 0 {} {} t=1.0s
+J 10 8 19448 0 0 0 0 0 0 {} {} t=1.0s
+GAMMA viol=0 first=[]
+TEL1 viol first=[]
+HER viol first=[((1, 1, 1, 1, 1, 2), 8, 3, 'noG1')]
+NOG1 j=2 ex=[((1, 1), 2, 1)]
+NOG1 j=3 ex=[((1, 2, 2), 4, 1), ((1, 2, 3), 4, 1)]
+NOG1 j=4 ex=[((1, 1, 1, 2), 4, 2), ((1, 2, 4, 4), 8, 1), ((1, 2, 4, 5), 8, 1), ((1, 2, 4, 6), 8, 1), ((1, 2, 4, 7), 8, 1)]
+NOG1 j=5 ex=[((1, 2, 4, 8, 8), 16, 1), ((1, 2, 4, 8, 9), 16, 1), ((1, 2, 4, 8, 10), 16, 1), ((1, 2, 4, 8, 11), 16, 1), ((1, 2, 4, 8, 12), 16, 1), ((1, 2, 4, 8, 13), 16, 1)]
+NOG1 j=6 ex=[((1, 1, 1, 1, 1, 2), 8, 3), ((1, 2, 4, 8, 16, 16), 32, 1), ((1, 2, 4, 8, 16, 17), 32, 1), ((1, 2, 4, 8, 16, 18), 32, 1), ((1, 2, 4, 8, 16, 19), 32, 1), ((1, 2, 4, 8, 16, 20), 32, 1)]
+GUARD G1HER PASS first=[]
+GUARD GAMMA_report PASS (informational: viol=0; >0 = counterexample candidate, re-verify)
+GUARDS PASS
+DONE t=1.0s. Exact complete census inside the box; finite evidence only, not a proof.
