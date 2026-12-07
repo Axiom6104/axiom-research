@@ -20,3 +20,4 @@ The registry records the evidence classification and provenance for each package
 - [Reproduce: Minimal-factorization regrouping test](AX-REP-000026/evidence.md) · exploratory experiment
 - [Reproduce: Guarded finite checks of the Gamma-bound and H-AF](AX-REP-000027/evidence.md) · exploratory experiment
 - [Reproduce: Finite census of Gamma-tight Fermat products](AX-REP-000041/evidence.md) · exploratory experiment
+- [Reproduce: Finite adaptive-policy certificate checks for mixed integer complexity](AX-REP-000137/evidence.md) · exploratory experiment

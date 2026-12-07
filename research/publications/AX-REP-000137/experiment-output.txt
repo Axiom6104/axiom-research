@@ -1,0 +1,39 @@
+NMAX=8192 CMAX=12 NB=64 D=1000000 Q=65536 TBUDGET=720.0
+E1 PASS  E2 PASS  E4 PASS  E5 PASS  t=0.7s
+X4 spine soundness/reconstruction: PASS
+PART III  k | mean B | mean S(a,c<=24) | mean S23(borrow) | mean S23(canon) | frac S==B | frac S23==B
+   6 | 7.1562 | 7.1562 | 7.1562 | 7.1562 | 1.0000 | 1.0000
+   7 | 8.4688 | 8.4688 | 8.5312 | 8.5312 | 1.0000 | 0.9375 | dB 1.3125 dS 1.3125 dS23 1.3750 dS23c 1.3750
+   8 | 9.7734 | 9.7734 | 9.9062 | 9.9062 | 1.0000 | 0.8672 | dB 1.3047 dS 1.3047 dS23 1.3750 dS23c 1.3750
+   9 | 11.0781 | 11.0781 | 11.2617 | 11.2617 | 1.0000 | 0.8320 | dB 1.3047 dS 1.3047 dS23 1.3555 dS23c 1.3555
+  10 | 12.3613 | 12.3633 | 12.6133 | 12.6133 | 0.9980 | 0.7695 | dB 1.2832 dS 1.2852 dS23 1.3516 dS23c 1.3516
+  11 | 13.6475 | 13.6602 | 13.9697 | 13.9697 | 0.9873 | 0.7139 | dB 1.2861 dS 1.2969 dS23 1.3564 dS23c 1.3564
+  12 | 14.9243 | 14.9468 | 15.3184 | 15.3184 | 0.9775 | 0.6631 | dB 1.2769 dS 1.2866 dS23 1.3486 dS23c 1.3486
+  13 | 16.1865 | 16.2283 | 16.6648 | 16.6648 | 0.9597 | 0.6052 | dB 1.2622 dS 1.2815 dS23 1.3464 dS23c 1.3464
+PART II  full-information spine oracle (V0 canon {2,3}; V1 borrow {2,3}, c<=12; V2 borrow {2,3,5})
+  k=64 samples=30 mean log2n=63.54  V0/lg=1.3310  V1/lg=1.3310  base6/lg=1.3835  V1-V2 mean (n=30)=2.533  max states=10480  t=11.4s
+  k=128 samples=16 mean log2n=127.54  V0/lg=1.3270  V1/lg=1.3270  base6/lg=1.4128  V1-V2 mean (n=3)=5.333  max states=51505  t=27.4s
+  k=256 samples=8 mean log2n=255.53  V0/lg=1.3325  V1/lg=1.3325  base6/lg=1.4275  V1-V2 mean (n=0)=0.000  max states=226463  t=35.2s
+  k=384 samples=4 mean log2n=383.42  V0/lg=1.3275  V1/lg=1.3275  base6/lg=1.4058  V1-V2 mean (n=0)=0.000  max states=524627  t=45.3s
+X2 oracle chain reconstruction: PASS;  X3 dominance V2<=V1<=V0<=base6: PASS
+ORACLE slope V0 canon: [64->128] 1.3231+-0.0103  [128->256] 1.3381+-0.0090  [256->384] 1.3174+-0.0116
+ORACLE slope V1 borrow: [64->128] 1.3231+-0.0103  [128->256] 1.3381+-0.0090  [256->384] 1.3174+-0.0116
+ORACLE slope base6: [64->128] 1.4419+-0.0182  [128->256] 1.4421+-0.0227  [256->384] 1.3624+-0.0362
+[canon L=3456] MDP ratio in (1.359306,1.359314]  E6 exact certificate PASS lam_cert=1359334/1000000  t=45.4s
+[canon L=3456] E7 exact-policy chains on (64,8192]: PASS
+[canon L=3456] E8 MC 6000-bit: mean 1.35906 min 1.35069 max 1.36776; borrow steps per sample 0.0
+[canon L=3456] action usage (state count): [((2, 0), 1685), ((2, 1), 1143), ((3, 0), 455), ((3, 2), 132), ((3, 1), 41)]
+[borrow L=3456] MDP ratio in (1.359306,1.359314]  E6 exact certificate PASS lam_cert=1359334/1000000  t=47.1s
+[borrow L=3456] E7 exact-policy chains on (64,8192]: PASS
+[borrow L=3456] E8 MC 6000-bit: mean 1.35881 min 1.34786 max 1.37109; borrow steps per sample 0.0
+[borrow L=3456] action usage (state count): [((2, 0), 1685), ((2, 1), 1143), ((3, 0), 455), ((3, 2), 132), ((3, 1), 41)]
+[borrow L=20736] MDP ratio in (1.355255,1.355263]  E6 exact certificate PASS lam_cert=1355283/1000000  t=50.8s
+[borrow L=20736] E7 exact-policy chains on (64,8192]: PASS
+[borrow L=20736] E8 MC 6000-bit: mean 1.35543 min 1.34788 max 1.36680; borrow steps per sample 0.0
+[borrow L=20736] action usage (state count): [((2, 0), 10143), ((2, 1), 6952), ((3, 0), 2679), ((3, 2), 762), ((3, 1), 200)]
+[borrow L=62208] MDP ratio in (1.354019,1.354027]  E6 exact certificate PASS lam_cert=1354047/1000000  t=59.3s
+[borrow L=62208] E7 exact-policy chains on (64,8192]: PASS
+[borrow L=62208] E8 MC 6000-bit: mean 1.35469 min 1.34654 max 1.36867; borrow steps per sample 0.0
+[borrow L=62208] action usage (state count): [((2, 0), 30561), ((2, 1), 20980), ((3, 0), 7947), ((3, 2), 2229), ((3, 1), 491)]
+[certificates] [('canon', 3456, 1.359334), ('borrow', 3456, 1.359334), ('borrow', 20736, 1.355283), ('borrow', 62208, 1.354047)]
+SUMMARY checks_passed=True certified=[('canon', 3456, 1.359334), ('borrow', 3456, 1.359334), ('borrow', 20736, 1.355283), ('borrow', 62208, 1.354047)] elapsed=60.8s
